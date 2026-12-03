@@ -54,3 +54,37 @@ Wrote 10, killed 7. The "5" is the count of live decisions listed in angle #1 (e
    - Why it stops: the reader hears their own inner voice in the first line and recognises every question.
 3. **เทรดแล้วเครียด เพราะเราตัดสินใจตอนราคาวิ่ง ในเรื่องที่ควรตัดสินใจไว้ตั้งแต่ก่อนตลาดเปิด**
    - Why it stops: it flips the problem from "during" to "before", an angle most stress posts never take.
+
+## Reel hooks
+Owner: hook-writer. Written Thu 3 Dec 2026. Source: tasks/reel-ideas.md, angle #1 for each reel. Hand-off: script-writer (hooks only, no script here).
+Each reel: wrote 10, killed 7. Every hook is a spoken line (first 2s) plus on-screen text. No numbers are used: neither angle has a verified number, so each hook leads with the specific claim the reel pays off instead. Nothing invented.
+
+### Reel A — Sat 5 Dec, 10:00 · เทรดเดอร์ใจนิ่ง
+Payoff the script must deliver: you can still feel fear or excitement; calm means the decision was made before the feeling arrived, so the feeling doesn't press the button.
+
+1. **(#1 PICK)** Spoken: "ถ้าตอนเทรดคุณยังกลัวอยู่ ไม่ได้แปลว่าคุณใจไม่นิ่งนะ"
+   On-screen: ยังกลัวอยู่ ≠ ใจไม่นิ่ง
+   - Why it stops: it lifts the viewer's private shame in the first breath.
+2. Spoken: "ใจนิ่ง ไม่ได้แปลว่าไม่รู้สึกอะไร แต่แปลว่าความรู้สึกไม่ได้เป็นคนกดปุ่ม"
+   On-screen: ความรู้สึกไม่ได้เป็นคนกดปุ่ม
+   - Why it stops: it breaks the definition of "calm" everyone has been chasing.
+3. Spoken: "เทรดเดอร์ใจนิ่ง ก็ใจเต้นตอนกราฟวิ่งเหมือนเรานี่แหละ ต่างกันแค่ใครเป็นคนกดปุ่ม"
+   On-screen: ใจเต้นเหมือนกัน ต่างกันแค่ใครกดปุ่ม
+   - Why it stops: it opens a gap ("who presses it then?") the viewer stays to close.
+
+Killed: "เลิกพยายามไม่รู้สึกได้แล้ว" (preachy command) · "ใจนิ่งจริงๆ คือรู้สึกได้ แต่มือไม่ขยับ" (weaker twin of #2) · "คนที่ใจนิ่งที่สุดที่ผมรู้จักยังใจเต้น" (unverified personal claim) · "ความรู้สึกมาได้ แต่ห้ามให้มันกดปุ่ม" (ห้าม = discipline tone) · "ทำไมยิ่งพยายามใจนิ่ง ยิ่งเทรดพัง" (claim the reel doesn't prove) · "ใจนิ่งไม่ใช่ไม่กลัว แต่คือตัดสินใจไว้ก่อนความกลัวจะมา" (gives away the payoff, too long spoken) · "ผมยังกลัวทุกครั้งที่กราฟวิ่ง" (needs owner to confirm in his own words).
+
+### Reel B — Wed 9 Dec, 19:30 · กลัวตกรถ (FOMO)
+Payoff the script must deliver: missing a move outside your system is the system working; your "bus" is the A+ Setup waiting at the stop (light callback to Mon 7, don't re-teach the checklist). No CPI predictions.
+
+1. **(#1 PICK)** Spoken: "กราฟวิ่งไปแล้ว แล้วเราไม่ได้เข้า... ไม่ต้องวิ่งไล่นะ คันนั้นไม่ใช่รถของเรา"
+   On-screen: คันนั้นไม่ใช่รถของเรา
+   - Why it stops: it names the exact second the viewer is living the night before CPI, then gives relief.
+2. Spoken: "รถที่เราวิ่งไล่ ไม่เคยเป็นรถของเรา รถของเราจอดรออยู่ตรงป้าย"
+   On-screen: รถของเราจอดรออยู่ตรงป้าย
+   - Why it stops: a clean visual metaphor that sounds like a line worth saving.
+3. Spoken: "ตกรถรอบนี้ ไม่ได้แปลว่าเราพลาด อาจแปลว่าระบบเรากำลังทำงานอยู่"
+   On-screen: ตกรถ = ระบบทำงาน?
+   - Why it stops: it flips "I failed" into "my system worked", which the viewer doesn't expect.
+
+Killed: "ทุกคนได้กันหมด ยกเว้นเรา" (hints at others' profits) · "พรุ่งนี้ข่าวใหญ่ FOMO จะดังที่สุด" (reads like news commentary, owns angle #3) · "หยุดวิ่งไล่กราฟ" (preachy command) · "ถ้าเข้าไม่ทันแล้วรู้สึกแย่ ฟังนี่ก่อน" (generic) · "กราฟวิ่งไปไม่รอเรา ดีแล้ว" (sounds dismissive) · "เห็นกราฟวิ่งแล้วอยากกระโดดขึ้นรถ ลองถามก่อนว่ารถเราไหม" (too long for 2s) · "รถของเราไม่วิ่งหนี" (unclear without context).
