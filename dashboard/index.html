@@ -156,7 +156,7 @@ form.say input{flex:1}
       <form class="say" id="say"><input id="q" placeholder="พิมพ์ถามเลขา..." autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
     </aside>
   </div>
-  <p class="foot">งานที่ตีกลับจะถูกส่งให้หัวหน้าทีมใน Claude Code รอบถัดไป: บอก Claude ว่า "เช็กงานที่ตีกลับใน Office"</p>
+  <p class="foot">กดตีกลับแล้วหัวหน้าทีมจะแก้ตามโน้ตให้ทันที แล้วส่งกลับมาที่ "รอคุณตรวจ" ถ้าแก้ในหน้านี้ไม่ได้ ทีมจะแก้ให้ในรอบ 8 โมงเช้า</p>
 </div>
 
 <script>
@@ -402,12 +402,54 @@ async function decide(id,verdict,note){
   if(!db){say("sys","บันทึกไม่ได้ตอนนี้ (ยังไม่ได้เชื่อมฐานข้อมูล)");return "error: no db"}
   if(!pieces.find(x=>x.id===id))return "error: piece not found";
   const at=new Date().toISOString();
-  try{await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
+  try{const fref=await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
     await db.doc("pieces/"+id).update({status:verdict==="approve"?"approved":"sent_back",updated:at});
-    const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว ทีมจะรับไปแก้รอบถัดไป";return "ok"}
+    const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว หัวหน้าทีมกำลังแก้ให้...";
+    if(verdict==="send_back")autoFix(id,note,fref&&fref.id);return "ok"}
   catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
 }
 $("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"nearest"})});
+
+/* ---------- auto fix on send back ---------- */
+const RULES=`แบรนด์ northh.fx: เทรดเดอร์ swing (ดัชนีและฟอเร็กซ์) ระบบเรียบง่ายจากแท่งเทียน เนื้อหาเน้นจิตวิทยาการเทรด
+เสียง: สบายๆ จริงใจ เหมือนเพื่อนคุยกับเพื่อน ไม่อวด ไม่สั่งสอน พูดออกเสียงแล้วลื่น
+คนดู: เทรดเดอร์ที่มีประสบการณ์แต่ติดอยู่ ไม่ใช่มือใหม่หรือคนอยากรวยเร็ว
+กฎเหล็ก: ให้ความรู้ ไม่ให้สัญญาณ ไม่อวดกำไร ไม่แต่งตัวเลขหรืองานวิจัยใหม่ (ใช้ได้เฉพาะข้อเท็จจริงที่มีอยู่แล้วในงานเดิม) ไม่เทศนาเรื่องวินัย
+Hook ต้องได้คำตอบในเนื้อหาจริง CTA นุ่มๆ (เซฟ/คอมเมนต์) ไม่ขายของ
+แคปชัน: ห้ามใช้ขีดยาว (em dash, en dash) ต้องมีบรรทัด disclaimer แฮชแท็กไม่เกิน 5
+คลิป/รีล: ส่งแค่ ไอเดีย hook สคริปต์ (บทพูด + ตัวหนังสือบนจอ) CTA แคปชัน ไม่ต้องมีปกหรือ shot list`;
+const fixing=new Set();
+async function setTeam(id,now){try{await db.doc("team/"+id).update({now,state:"working"})}catch(e){}}
+async function autoFix(id,note,fbId){
+  const p=pieces.find(x=>x.id===id);if(!p||fixing.has(id))return;
+  if(!sample){say("sys","ตีกลับ "+p.title+" แล้ว ทีมจะแก้ให้ในรอบ 8 โมงเช้า");return}
+  fixing.add(id);
+  try{await db.doc("pieces/"+id).update({status:"editor",editorNote:"กำลังแก้ตามโน้ตของคุณ: "+note,updated:new Date().toISOString()})}catch(e){}
+  setTeam("editor","แก้งานที่คุณตีกลับ: "+p.title);setTeam("script-writer","เขียนใหม่ตามโน้ต: "+p.title);
+  const prompt=`คุณคือทีมคอนเทนต์ของ northh.fx (คนเขียน + หัวหน้าทีมตรวจ) เจ้าของตีกลับงานชิ้นนี้พร้อมโน้ต ให้แก้ตามโน้ตให้ครบ คงส่วนที่ดีอยู่แล้วไว้ แล้วตรวจกับกฎแบรนด์ก่อนส่ง
+${RULES}
+
+งาน: ${p.title} (${p.kind} · ${p.pillar} · ${p.slot})
+โน้ตจากเจ้าของ: ${note}
+เนื้อหาเดิม (JSON): ${JSON.stringify(p.sections||[])}
+
+ตอบเป็น JSON อย่างเดียว ไม่มีข้อความอื่น รูปแบบ:
+{"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ภาษาไทยว่าแก้อะไรตามโน้ต และมีอะไรที่เจ้าของควรเช็กเอง"}
+ใช้ label ชุดเดิม ข้อความใน text เป็นภาษาไทย`;
+  try{
+    const j=await sample.json([{role:"user",content:prompt}],{cache:false,modelTier:"complex"})||{};
+    if(!Array.isArray(j.sections)||!j.sections.length)throw {code:"bad_output"};
+    const secs=j.sections.map(x=>({label:String(x.label||""),text:String(x.text||"")})).filter(x=>x.text);
+    await db.doc("pieces/"+id).update({sections:secs,editorNote:"แก้ตามที่คุณตีกลับแล้ว: "+String(j.editorNote||""),status:"review",updated:new Date().toISOString()});
+    if(fbId)try{await db.doc("feedback/"+fbId).update({handled:true,fixedBy:"office-auto"})}catch(e){}
+    setTeam("editor","ตรวจงานที่แก้แล้ว ส่ง "+p.title+" กลับให้คุณ");setTeam("script-writer","แก้ "+p.title+" ตามโน้ตเสร็จแล้ว");
+    say("sys","หัวหน้าทีมแก้ "+p.title+" ตามโน้ตแล้ว กลับมาอยู่ที่ รอคุณตรวจ");
+  }catch(e){
+    try{await db.doc("pieces/"+id).update({status:"sent_back",editorNote:"ยังแก้ในหน้านี้ไม่ได้ ทีมจะแก้ให้ในรอบ 8 โมงเช้า (โน้ต: "+note+")",updated:new Date().toISOString()})}catch(_){}
+    say("sys","แก้อัตโนมัติไม่สำเร็จ ("+(e&&e.code||"error")+") ทีมจะแก้ "+p.title+" ให้ในรอบ 8 โมงเช้า");
+  }
+  fixing.delete(id);
+}
 
 /* ---------- secretary chat ---------- */
 function say(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("log").appendChild(d);$("log").scrollTop=1e9;return d}

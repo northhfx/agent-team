@@ -15,5 +15,5 @@ No covers, no shot lists, no mockups, no designer step unless asked.
 ## Office dashboard (review board)
 URL: https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E
 - Flow: specialists -> editor review -> piece written to the Office db (`pieces`, status "review") -> owner approves or sends back (writes to `feedback`).
-- When the owner says "เช็กงานที่ตีกลับใน Office": read `feedback` where handled == false, hand each send-back note to the editor, who briefs the right employee, gets it fixed, re-reviews, updates the piece (sections, editorNote, status "review"), and marks the feedback `handled: true`.
+- Send back in the Office: the page fixes the piece right away (Editor rewrites from the owner note via sample, status back to "รอคุณตรวจ", feedback handled=true, fixedBy "office-auto"). If it cannot, the piece stays "ตีกลับ" and the 8:00 shift fixes it. The 8:00 shift also re-checks auto-fixed pieces and saves them to tasks/.
 - Collections: pieces {title, kind, pillar, slot, status: editor|review|sent_back|approved, order, editorNote, sections[{label,text}], updated}; team {order, th, name, now}; feedback {pieceId, verdict: approve|send_back, note, at, handled}.
