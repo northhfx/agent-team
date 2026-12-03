@@ -7,3 +7,7 @@ Run my trading content team for today (Thai time).
 
 Use one subagent per role. Show me only: the manager's assignment list, the
 3 hooks, and the final checklist. Everything else goes to the tasks/ files.
+
+## Reel / clip requests
+For clips the owner shoots and edits himself. Deliver only: idea, hook, script (spoken lines + on-screen text), CTA, caption.
+No covers, no shot lists, no mockups, no designer step unless asked.
