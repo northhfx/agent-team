@@ -8,7 +8,7 @@
    PICTURE the office scene: Content Studio desks, head's desk, your desk with an inbox, lounge, and Product/Finance rooms waiting for next year
    COLOUR night office world fixed: plum-black wall, purple neon #5e17eb/#ad7af8, warm wood desks, yellow #eabf41 for "your turn"
    TYPE DM Sans 800 + Noto Sans Thai
-   LAYOUT scene full width on top; below, review board + open piece left, secretary chat right; phone stacks, scene scrolls sideways */
+   LAYOUT top bar + morning greeting; office scene left with name tags, right rail: decisions waiting + live feed; below, board + piece left, secretary chat right; phone stacks */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#141218,#f5f3ff);--mute:light-dark(#6b6875,#9a98a6);--line:light-dark(#e6e3ee,#26242d);--panel:light-dark(#f6f4fb,#17161c);--pur:#5e17eb;--lav:light-dark(#7c4ef0,#ad7af8);--lavbg:light-dark(#ece3ff,#2a1d47);--yel:#eabf41;--yelbg:light-dark(#fdf3d3,#3a2f10);--red:light-dark(#c2410c,#fb923c);--grn:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -16,15 +16,15 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai","DM S
 .band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
 h1{font:800 clamp(30px,4vw,46px)/1.05 "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:-.02em;margin:0}
 h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
-.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .top p{margin:6px 0 0;color:var(--mute)}
 .tally{display:flex;gap:10px;flex-wrap:wrap}
 .tally div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:88px}
 .tally b{display:block;font:800 26px/1 "DM Sans",sans-serif}
 .tally span{font-size:13px;color:var(--mute)}
 .tally .you{background:var(--yelbg);border-color:var(--yel)}
-.scroll{overflow-x:auto;border-radius:16px;border:1px solid #2a2240;background:#120d1f}
-.office{position:relative;min-width:620px;aspect-ratio:320/200}
+.scroll{overflow-x:auto;border-radius:16px;border:3px solid #1a1220;background:#1a1220;box-shadow:0 10px 30px #5e17eb33}
+.office{position:relative;min-width:680px;aspect-ratio:384/240}
 .office canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
 .ov{position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
 .bub{background:#fff;color:#141218;font:600 13px/1.3 "Noto Sans Thai",sans-serif;padding:5px 9px;border-radius:8px;box-shadow:0 2px 0 #00000055;max-width:220px;white-space:normal;text-align:center}
@@ -32,6 +32,11 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .bub.you{background:var(--yel)}
 .bub.you::after{border-top-color:var(--yel)}
 .sign{transform:translate(-50%,0);font:800 12px/1.2 "DM Sans","Noto Sans Thai",sans-serif;color:#ad7af8;letter-spacing:.02em;text-align:center}
+.lbl{font:800 12px/1 "DM Sans",sans-serif;color:#fff;letter-spacing:.06em;margin-top:1px}
+.lbl.dk{color:#2a1d14}
+.soon{font:700 12px "Noto Sans Thai",sans-serif;color:#fff;background:#1a1220cc;padding:2px 8px;border-radius:6px}
+.tag2{font:700 12px "Noto Sans Thai",sans-serif;color:#eabf41;text-shadow:0 1px 0 #1a1220}
+.tag2.mut{color:#f0d6e4}
 .sign small{display:block;font:600 11px "Noto Sans Thai",sans-serif;color:#eabf41}
 .info{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:10px;font-size:15px;min-height:28px}
 .info b{font-size:16px}
@@ -83,20 +88,60 @@ aside{display:flex;flex-direction:column;background:var(--panel);border:1px soli
 .chips button{font:13px "Noto Sans Thai",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
 form.say{display:flex;gap:8px}
 form.say input{flex:1}
+.bar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font:800 17px "DM Sans",sans-serif;margin-right:auto}
+.brand small{font-weight:600;color:var(--mute)}
+.logo{width:26px;height:26px;border-radius:8px;background:var(--pur);color:#fff;display:grid;place-items:center;font-size:15px}
+.pill{font:600 13px "Noto Sans Thai",sans-serif;padding:4px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.pill.live{color:var(--grn);background:light-dark(#ecfdf3,#0f2a19);border-color:transparent}
+.pill.sm{font-size:12px;padding:2px 9px}
+.clock{font:600 14px "DM Sans",sans-serif;color:var(--mute)}
+.date{color:var(--mute);font-size:14px}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,2.3fr) minmax(300px,1fr)}}
+.side{display:flex;flex-direction:column;gap:14px}
+.side section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.side header small{display:block;color:var(--mute);font-size:13px}
+.b.sm{min-height:36px;padding:6px 12px;font-size:13px;background:var(--ink);color:var(--bg)}
+.ask{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ask small{color:var(--mute);font-size:12px}
+.ask b{display:block;font-size:15px;line-height:1.35;margin:2px 0}
+.ask p{margin:2px 0 8px;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ask .btns{gap:6px}
+.ask button{font:600 13px "Noto Sans Thai",sans-serif;border-radius:8px;padding:6px 12px;min-height:34px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ask button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed{flex:1}
+.ev{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.ev:first-child{border-top:0}
+.ev i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px "DM Sans",sans-serif;color:#fff;font-style:normal;margin-top:1px}
+.ev small{display:block;color:var(--mute);font-size:12px}
+.nm{transform:translate(-50%,-100%);font:700 11px/1 "Noto Sans Thai",sans-serif;background:#ffffffee;color:#1a1220;padding:3px 7px 3px 6px;border-radius:99px;box-shadow:0 1px 0 #1a122066;display:flex;align-items:center;gap:4px}
+.nm i{width:6px;height:6px;border-radius:50%;flex:none}
+.nm.me{background:#eabf41}
 .foot{font-size:13px;color:var(--mute);margin-top:24px}
 </style>
 
 <div class="band">
+  <nav class="bar"><b class="brand"><span class="logo">n</span>northh.fx <small>Office</small></b><span class="pill live" id="live">● ทีม 8 คน</span><span class="clock" id="clock"></span></nav>
   <div class="top">
-    <div><h1>northh.fx Office</h1><p>ทีม AI ทำงานอยู่ในออฟฟิศ กดที่ตัวละครเพื่อดูว่าใครทำอะไร งานที่หัวหน้าตรวจแล้วจะไปกองที่โต๊ะคุณ</p></div>
+    <div><small class="date" id="date"></small><h1 id="hello">อรุณสวัสดิ์ครับ</h1><p id="sum">กำลังโหลดสรุปงาน...</p></div>
     <div class="tally" id="tally"></div>
   </div>
-  <div class="scroll"><div class="office" id="office"><canvas id="cv" aria-label="ออฟฟิศทีม AI แบบพิกเซล"></canvas><div id="ovs"></div></div></div>
-  <div class="info" id="info">กดที่ตัวละครในออฟฟิศ หรือโต๊ะของคุณ (มุมขวา) เพื่อดูงานที่รอตรวจ</div>
+  <div class="hero">
+    <div>
+      <div class="scroll"><div class="office" id="office"><canvas id="cv" aria-label="ออฟฟิศทีม AI แบบพิกเซล"></canvas><div id="ovs"></div></div></div>
+      <div class="info" id="info">กดที่ตัวละครเพื่อดูว่ากำลังทำอะไร หรือกดโต๊ะคุณเพื่อดูงานที่รอตรวจ</div>
+    </div>
+    <div class="side">
+      <section class="asks"><header><div><b>หัวหน้าทีมขอให้คุณตัดสิน</b><small id="askn">0 งานรออยู่</small></div><button class="b sm" id="okall" hidden>อนุมัติทั้งหมด</button></header><div id="asks"></div></section>
+      <section class="feed"><header><b>ทีมเพิ่งทำอะไร</b><span class="pill live sm">● Live</span></header><div id="feed"></div></section>
+    </div>
+  </div>
 
   <div class="grid">
     <main>
-      <h2 id="boardh">บอร์ดงาน</h2>
+      <h2 id="boardh">บอร์ดงานทั้งหมด</h2>
       <div class="board" id="board"><p class="empty">กำลังโหลดงาน...</p></div>
       <section class="piece" id="piece" hidden></section>
     </main>
@@ -121,106 +166,160 @@ const TAGC={review:"review",sent_back:"back",approved:"ok"};
 let pieces=[],teamDb={},feedback=[],sel=null,db=null,me=null,chat=[];
 
 /* ---------- pixel office ---------- */
-const W=320,H=200,cv=$("cv"),cx=cv.getContext("2d");
+const W=384,H=240,cv=$("cv"),cx=cv.getContext("2d");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DESKS={manager:[20,58],researcher:[62,58],"hook-writer":[104,58],"script-writer":[146,58],designer:[20,112],publisher:[62,112],analyst:[104,112],spare:[146,112],editor:[194,58],you:[194,112]};
-const CAST=[
- ["editor","หัวหน้าทีม","#1d1a22","#eabf41"],["manager","ผู้จัดการ","#3b2a1a","#5e17eb"],["researcher","นักวิจัย","#141414","#3aa0a8"],["hook-writer","คนเขียน hook","#8a4a2a","#e05a7a"],
- ["script-writer","คนเขียนสคริปต์","#222","#ad7af8"],["designer","ดีไซเนอร์","#d9b26a","#f08a3c"],["publisher","คนเตรียมโพสต์","#2b2b2b","#4caf6d"],["analyst","นักวิเคราะห์","#5a5a5a","#4f7be0"]];
-const seat=id=>{const d=DESKS[id],w=id==="editor"||id==="you"?40:34;return{x:d[0]+w/2,y:d[1]+3}};
-const front=id=>{const d=DESKS[id],w=id==="editor"||id==="you"?40:34;return{x:d[0]+w/2,y:d[1]+30}};
-const agents=CAST.map(([id,th,hair,shirt],i)=>{const s=seat(id);return{id,th,hair,shirt,x:s.x,y:s.y,path:[],mode:"sit",wait:2+i*1.3,carry:false,face:1,step:0}});
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function aisle(y){return y<100?88:146}
-function route(a,t){const p=[],ay=aisle(a.y),ty=aisle(t.y);p.push({x:a.x,y:ay});if(ay!==ty){p.push({x:a.x<180?172:a.x,y:ay});p.push({x:a.x<180?172:a.x,y:ty})}p.push({x:t.x,y:ty});p.push({x:t.x,y:t.y});return p}
+const OL="#1a1220";
+/* desks: [x,y,w,screen] ; agent sits below the desk, back to camera, facing the screens */
+const DESKS={researcher:[18,52,40,"web"],"hook-writer":[68,52,40,"text"],"script-writer":[118,52,40,"doc"],designer:[168,52,40,"art"],
+ publisher:[18,102,40,"grid"],analyst:[68,102,40,"bars"],manager:[118,102,40,"cal"],editor:[170,100,52,"check"],you:[150,176,56,"you"]};
+const CAST=[["editor","หัวหน้าทีม","#2a1d14","#eabf41","short"],["manager","ผู้จัดการ","#3b2a1a","#5e17eb","side"],["researcher","นักวิจัย","#141414","#2f9aa3","bun"],["hook-writer","คนเขียน hook","#9a4b24","#e0587a","long"],
+ ["script-writer","คนเขียนสคริปต์","#222028","#a77af5","short"],["designer","ดีไซเนอร์","#e2b866","#f08a3c","bob"],["publisher","คนเตรียมโพสต์","#2b2b2b","#3fae6a","cap"],["analyst","นักวิเคราะห์","#6b6b72","#4f7be0","side"]];
+const seat=id=>{const d=DESKS[id];return{x:d[0]+d[2]/2,y:d[1]+34}};
+const GAPS=[11,63,113,163,232];
+const nearGap=x=>GAPS.reduce((b,g)=>Math.abs(g-x)<Math.abs(b-x)?g:b,GAPS[0]);
+const agents=CAST.map(([id,th,hair,shirt,style],i)=>{const s=seat(id);return{id,th,hair,shirt,style,x:s.x,y:s.y,path:[],mode:"sit",wait:2+i*1.4,carry:false,face:1,step:0,dir:"up"}});
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function route(a,t){const C=150,g1=nearGap(a.x),p=[];
+  if(a.y<C){p.push({x:g1,y:a.y},{x:g1,y:C})}else p.push({x:a.x,y:Math.max(a.y,C)});
+  if(t.y<C){const g2=nearGap(t.x);p.push({x:g2,y:C},{x:g2,y:t.y},{x:t.x,y:t.y})}else p.push({x:t.x,y:C},{x:t.x,y:t.y});
+  return p}
 function plan(a){
-  const st=(teamDb[a.id]||{}).state||"working";
-  if(st==="rest"){a.mode="walk";a.path=route(a,{x:30+rnd()*24,y:178});a.next="lounge";return}
-  const r=rnd();
-  if(a.id==="editor"&&pieces.some(p=>p.status==="review")&&r<.45){const f=front("you");a.path=route(a,{x:f.x-6,y:f.y});a.next="drop";a.carry=true}
-  else if(a.id!=="editor"&&r<.28){const f=front("editor");a.path=route(a,{x:f.x+(rnd()*12-6),y:f.y});a.next="hand";a.carry=true}
-  else if(r<.5){a.path=route(a,{x:182+rnd()*10,y:174});a.next="coffee"}
-  else{a.mode="sit";a.wait=5+rnd()*9;return}
-  a.mode="walk";
+  const st=(teamDb[a.id]||{}).state||"working",r=rnd();a.mode="walk";
+  if(st==="rest"){a.path=route(a,{x:62+rnd()*40,y:212});a.next="lounge";return}
+  if(a.id==="editor"&&pieces.some(p=>p.status==="review")&&r<.45){a.path=route(a,{x:212,y:206});a.next="drop";a.carry=true;return}
+  if(a.id!=="editor"&&r<.3){a.path=route(a,{x:162+rnd()*6,y:140});a.next="hand";a.carry=true;return}
+  if(r<.52){a.path=route(a,{x:26+rnd()*8,y:206});a.next="coffee";return}
+  if(r<.6){a.path=route(a,{x:118+rnd()*16,y:168+rnd()*10});a.next="window";return}
+  a.mode="sit";a.wait=6+rnd()*10;
 }
 function tick(dt){
   for(const a of agents){
     if(a.mode==="walk"){
-      const t=a.path[0];if(!t){a.mode="idle";a.wait=a.next==="lounge"?8+rnd()*8:2+rnd()*3;continue}
-      const dx=t.x-a.x,dy=t.y-a.y,d=Math.hypot(dx,dy),v=26*dt;
-      if(d<=v){a.x=t.x;a.y=t.y;a.path.shift()}else{a.x+=dx/d*v;a.y+=dy/d*v;if(Math.abs(dx)>.5)a.face=dx>0?1:-1}
-      a.step+=dt*8;
+      const t=a.path[0];
+      if(!t){if(a.next==="home"){a.mode="sit";a.dir="up";a.wait=7+rnd()*10}else{a.mode="idle";a.wait=a.next==="lounge"?10+rnd()*8:2.5+rnd()*3}continue}
+      const dx=t.x-a.x,dy=t.y-a.y,d=Math.hypot(dx,dy),v=28*dt;
+      if(Math.abs(dx)>Math.abs(dy))a.dir=dx>0?"right":"left";else a.dir=dy>0?"down":"up";
+      if(d<=v){a.x=t.x;a.y=t.y;a.path.shift()}else{a.x+=dx/d*v;a.y+=dy/d*v}
+      a.step+=dt*7;
     }else{
       a.wait-=dt;
       if(a.wait<=0){
-        if(a.mode==="idle"){if(a.next==="hand"||a.next==="drop")a.carry=false;const s=seat(a.id);a.path=route(a,s);a.mode="walk";a.next="home"}
-        else if(a.mode==="sit")plan(a);
+        if(a.mode==="idle"){if(a.next==="hand"||a.next==="drop")a.carry=false;a.path=route(a,seat(a.id));a.mode="walk";a.next="home"}
+        else plan(a);
       }
-      if(a.mode==="walk"&&a.next==="home"&&!a.path.length){}
     }
-    if(a.mode==="idle"&&a.next==="home"){a.mode="sit";a.wait=6+rnd()*10}
   }
 }
 const R=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),w,h)};
-function drawRoom(t){
-  R(0,0,W,H,"#1a1428");
-  for(let y=26;y<H;y+=10)for(let x=0;x<248;x+=10)R(x,y,10,10,((x+y)/10)%2?"#221a33":"#251d38");
-  R(0,0,W,26,"#2a2142");R(0,24,248,2,"#5e17eb");R(0,23,248,1,"#ad7af8");
-  R(96,5,70,14,"#0c0a18");for(let i=0;i<9;i++){R(99+i*7,19-((i*37)%11)-3,5,((i*37)%11)+3,"#2b2350");if(i%2)R(100+i*7,12,1,1,"#eabf41")}
-  R(130,6,1,13,"#3a2f5c");R(96,12,70,1,"#3a2f5c");
-  R(14,8,58,10,"#5e17eb");R(15,9,56,8,"#120d1f");
-  R(250,26,70,174,"#1c1630");
-  for(const [y0,y1] of [[28,108],[114,196]]){R(250,y0,68,y1-y0,"#ad7af80d");R(250,y0,68,1,"#ad7af866");R(250,y1,68,1,"#ad7af866");R(317,y0,1,y1-y0,"#ad7af866");R(250,y0,1,20,"#ad7af866");R(250,y0+36,1,y1-y0-36,"#ad7af866")}
-  for(const [x,y] of [[262,52],[286,52],[262,80],[262,138],[286,138],[262,166]]){R(x,y,20,8,"#3a2c22");R(x+7,y-4,6,4,"#14121c")}
-  const sx=24,sy=168;R(sx,sy,40,6,"#4a3b6b");R(sx,sy+6,40,10,"#5b4a85");R(sx-3,sy+2,4,14,"#4a3b6b");R(sx+39,sy+2,4,14,"#4a3b6b");
-  R(178,160,14,16,"#30303a");R(180,163,10,4,"#0b0b10");R(183,170,4,4,"#ad7af8");R(181,176,8,2,"#14121c");
-  for(const [x,y] of [[4,28],[236,28],[236,184],[150,182]]){R(x,y+8,8,6,"#5a3d2b");R(x-1,y+2,10,7,"#2f7a4a");R(x+1,y,6,4,"#3f9a5d");R(x+3,y-2,2,3,"#4fb56e")}
+const box=(x,y,w,h,c)=>{R(x-1,y-1,w+2,h+2,OL);R(x,y,w,h,c)};
+function plant(x,y,big){R(x+1,y+9,8,6,OL);R(x+2,y+9,6,5,"#b0643a");R(x+2,y+9,6,1,"#d0804e");const L=["#2f7a4a","#3f9a5d","#58b873"];
+  for(let i=0;i<(big?7:5);i++){const dx=[0,5,2,-2,7,3,1][i],dy=[2,1,-2,0,-1,-4,4][i];R(x+dx,y+dy,4,4,OL);R(x+dx,y+dy,3,3,L[i%3])}}
+function carpet(x,y,w,h,c,b){R(x,y,w,h,b);R(x+2,y+2,w-4,h-4,c);for(let i=x+6;i<x+w-6;i+=6)R(i,y+4,2,h-8,c==="#46288a"?"#4d2f94":"#00000010")}
+function screen(x,y,kind,on){
+  box(x,y,14,9,"#0b0b10");const s=on?1:0;
+  const c={web:"#cfe8ff",text:"#fff4e0",doc:"#f4f1ff",art:"#ffd6a5",grid:"#d9f7e3",bars:"#0f1730",cal:"#efe9ff",check:"#fff7d6"}[kind]||"#222";
+  R(x+1,y+1,12,7,on?c:"#2a2440");if(!s)return;
+  if(kind==="bars"){R(x+3,y+5,2,2,"#4f7be0");R(x+6,y+3,2,4,"#eabf41");R(x+9,y+2,2,5,"#3fae6a")}
+  else if(kind==="art"){R(x+2,y+2,4,4,"#f08a3c");R(x+7,y+4,4,3,"#a77af5")}
+  else if(kind==="grid"){for(let i=0;i<3;i++)for(let j=0;j<2;j++)R(x+2+i*4,y+2+j*3,3,2,["#3fae6a","#a77af5","#eabf41"][(i+j)%3])}
+  else if(kind==="cal"){for(let i=0;i<4;i++)for(let j=0;j<2;j++)R(x+2+i*3,y+2+j*3,2,2,(i+j)%3?"#c9b8ff":"#5e17eb")}
+  else if(kind==="check"){for(let j=0;j<3;j++){R(x+2,y+2+j*2,1,1,"#3fae6a");R(x+4,y+2+j*2,7,1,"#8a7a50")}}
+  else{const t=(Date.now()/500|0);for(let j=0;j<3;j++)R(x+2,y+2+j*2,4+((j*5+t)%7),1,"#6b6880")}
 }
-function drawDesk(id,glow){
-  const [x,y]=DESKS[id],w=id==="editor"||id==="you"?40:34;
-  R(x,y+4,w,10,"#8a6040");R(x,y+4,w,1,"#a77a52");R(x,y+14,w,5,"#5e4030");R(x+1,y+19,2,5,"#3a281e");R(x+w-3,y+19,2,5,"#3a281e");
-  if(id==="spare"){R(x+w/2-6,y+7,12,4,"#6d4c35");return}
-  R(x+w/2-6,y,12,7,"#0b0b10");R(x+w/2-5,y+1,10,5,glow?"#7c5cff":"#2a2440");R(x+w/2-1,y+7,2,2,"#0b0b10");
-  if(id==="editor"){R(x+3,y+2,2,5,"#eabf41");R(x+2,y+1,4,2,"#f5d77a")}
-  if(id==="you"){const n=pieces.filter(p=>p.status==="review").length;R(x+w-12,y+6,9,6,"#4a3a2a");for(let i=0;i<Math.min(n,4);i++)R(x+w-11,y+5-i*2,7,2,i%2?"#f3efe6":"#ffffff");if(n){const pulse=(Date.now()/400|0)%2;R(x+w-13,y+3-Math.min(n,4)*2,1,1,pulse?"#eabf41":"#1a1428")}}
+function drawRoom(){
+  R(0,0,W,H,"#6e4a32");
+  for(let y=30;y<H;y+=6){R(0,y,W,1,"#5e3e2a");for(let x=((y/6)%3)*14;x<W;x+=42)R(x,y,1,6,"#5e3e2a")}
+  /* wall + dusk windows */
+  R(0,0,W,30,"#2b2142");R(0,28,W,2,"#1a1220");
+  for(let i=0;i<6;i++){const wx=10+i*62;box(wx,4,52,20,"#3a2a64");
+    for(let k=0;k<20;k++)R(wx,4+k,52,1,["#ff9a8b","#e88aa6","#b986c9","#8a76d1","#5e5bc2"][Math.min(4,k/4|0)]);
+    for(let b=0;b<6;b++){const bh=5+((i*7+b*13)%9);R(wx+2+b*8,24-bh,7,bh,"#2b2350");if((i+b)%2)R(wx+4+b*8,24-bh+2,1,1,"#ffd77a")}
+    R(wx+25,4,2,20,"#2b2142");}
+  R(0,30,W,2,"#00000030");
+  /* zones */
+  carpet(6,36,232,108,"#46288a","#5e17eb");
+  carpet(244,36,134,96,"#b8862a","#eabf41");
+  carpet(244,138,134,96,"#2c7469","#48a99a");
+  carpet(6,158,90,76,"#7a3d63","#a8577f");
+  /* signs */
+  for(const [x,y,w,c] of [[86,38,72,"#5e17eb"],[278,38,66,"#eabf41"],[278,140,66,"#48a99a"]]){box(x,y,w,9,c);R(x+2,y+2,w-4,5,"#00000025")}
+  /* product room: course board, shelves, empty desks */
+  box(254,52,30,18,"#f5f3ff");R(257,55,12,2,"#5e17eb");R(257,59,22,1,"#9a98a6");R(257,62,18,1,"#9a98a6");R(257,65,20,1,"#9a98a6");
+  box(352,50,18,34,"#7a4f30");for(let s=0;s<4;s++){R(353,52+s*8,16,1,"#5a3a24");for(let b=0;b<5;b++)R(354+b*3,53+s*8,2,6,["#e0587a","#4f7be0","#eabf41","#3fae6a","#a77af5"][(s+b)%5])}
+  for(const [x,y] of [[262,86],[306,86],[262,110]]){box(x,y,36,10,"#a8774f");R(x,y,36,2,"#c48e60");box(x+11,y-6,14,7,"#0b0b10")}
+  /* finance room: chart board, safe, desks */
+  box(254,154,32,18,"#f5f3ff");R(257,166,3,3,"#48a99a");R(262,163,3,6,"#48a99a");R(267,160,3,9,"#eabf41");R(272,157,3,12,"#3fae6a");
+  box(354,156,16,18,"#4a4f5a");R(361,163,3,3,"#c9ccd6");
+  for(const [x,y] of [[262,188],[306,188],[306,212]]){box(x,y,36,10,"#a8774f");R(x,y,36,2,"#c48e60");box(x+4,y+2,6,5,"#d8d3c5")}
+  R(244,36,134,198,"#12091f55");
+  /* lounge: sofa, coffee bar, shelf */
+  box(52,214,40,8,"#5b4a85");box(52,207,40,8,"#6d5a9e");box(48,207,5,15,"#5b4a85");box(91,207,5,15,"#5b4a85");
+  box(12,192,22,14,"#3a3a46");R(15,195,6,4,"#0b0b10");R(24,195,6,6,"#a77af5");R(17,202,4,2,"#f5f3ff");
+  box(60,168,30,8,"#7a4f30");for(let b=0;b<8;b++)R(62+b*3,164,2,5,["#e0587a","#4f7be0","#eabf41","#3fae6a"][b%4]);
+  /* plants */
+  for(const [x,y,b] of [[8,34,1],[226,34,1],[100,142,0],[236,146,1],[100,220,1],[228,220,1],[246,34,0],[364,226,0]])plant(x,y,b);
+}
+function drawDesk(id){
+  const [x,y,w,kind]=DESKS[id];
+  box(x,y+10,w,12,"#a8774f");R(x,y+10,w,2,"#c48e60");R(x,y+21,w,1,"#7a4f30");R(x+2,y+22,2,4,OL);R(x+w-4,y+22,2,4,OL);
+  const sitting=agents.some(a=>a.id===id&&a.mode==="sit");
+  if(id==="you"){
+    screen(x+6,y+1,"text",false);box(x+24,y+5,12,6,"#e8e2d0");R(x+26,y+7,8,1,"#9a98a6");
+    const n=pieces.filter(p=>p.status==="review").length;box(x+40,y+8,12,6,"#5a3a24");
+    for(let i=0;i<Math.min(n,5);i++)R(x+41,y+7-i*2,10,2,i%2?"#f3efe6":"#ffffff");
+    box(x+w/2-5,y+28,10,8,"#3a3448");return}
+  const two=w>45;screen(x+w/2-(two?16:7),y+1,kind,sitting);if(two)screen(x+w/2+2,y+1,"bars",sitting);
+  if(id==="editor"){box(x+3,y+3,2,7,"#eabf41");R(x+1,y+2,6,2,"#ffe08a");box(x+w-9,y+13,6,4,"#f5f3ff")}
+  else{box(x+w-8,y+14,4,4,"#f5f3ff");R(x+w-7,y+15,2,2,"#7a4f30")}
+  box(x+w/2-5,y+28,10,8,"#3a3448");
+}
+function hair(a,x,top,back){
+  const h=a.hair;R(x-4,top,8,3,h);
+  if(back)R(x-4,top,8,6,h);else{R(x-4,top+3,1,2,h);R(x+3,top+3,1,2,h)}
+  if(a.style==="long")R(x-4,top+3,8,back?6:4,h);
+  if(a.style==="bun")R(x-1,top-2,3,2,h);
+  if(a.style==="bob")R(x-5,top+1,10,back?7:4,h);
+  if(a.style==="cap"){R(x-4,top-1,8,2,"#3fae6a");if(!back)R(x-4,top+1,10,1,"#2c8a52")}
 }
 function drawAgent(a){
-  const sit=a.mode==="sit",x=Math.round(a.x),y=Math.round(a.y),leg=(a.step|0)%2;
-  R(x-3,y-1,6,2,"#00000055");
-  if(!sit){R(x-2,y-4,2,4,"#1d1d26");R(x,y-4,2,4,"#1d1d26");if(leg){R(x-2,y-4,2,3,"#1d1d26");R(x,y-3,2,3,"#2a2a36")}}
-  const by=sit?y-8:y-9;
-  R(x-3,by,6,5,a.shirt);R(x-4,by+1,1,3,a.shirt);R(x+3,by+1,1,3,a.shirt);
-  R(x-3,by-6,6,6,"#f1c7a0");R(x-3,by-7,6,3,a.hair);R(a.face>0?x-3:x+2,by-5,1,2,a.hair);
-  R(a.face>0?x:x-2,by-3,1,1,"#2a1d14");R(a.face>0?x+2:x-1,by-3,1,1,"#2a1d14");
-  if(a.id==="researcher"){R(x-2,by-3,5,1,"#e9e9f2")}
-  if(a.carry)R(x+(a.face>0?3:-6),by+1,4,5,"#ffffff");
-  if(sit&&!still&&((Date.now()/220+a.x)|0)%2)R(x-1,by+5,2,1,"#f1c7a0");
+  const x=Math.round(a.x),y=Math.round(a.y),sit=a.mode==="sit",leg=(a.step|0)%2,back=a.dir==="up"||sit;
+  R(x-4,y,8,2,"#00000040");
+  if(!sit){R(x-3,y-4,3,4,OL);R(x,y-4,3,4,OL);R(x-2,y-4,2,leg?3:4,"#2b2f45");R(x+1,y-4,2,leg?4:3,"#2b2f45")}
+  const by=sit?y-9:y-11;
+  R(x-5,by-1,10,8,OL);R(x-4,by,8,7,a.shirt);R(x-4,by+5,8,2,"#00000022");
+  R(x-5,by+1,1,5,a.shirt);R(x+4,by+1,1,5,a.shirt);
+  const top=by-8;R(x-5,top-1,10,9,OL);R(x-4,top,8,8,"#f1c7a0");
+  hair(a,x,top,back);
+  if(!back){const fx=a.dir==="left"?-1:a.dir==="right"?1:0;R(x-2+fx,top+5,1,1,OL);R(x+1+fx,top+5,1,1,OL);if(a.id==="researcher"){R(x-3,top+4,3,1,"#e9e9f2");R(x+1,top+4,3,1,"#e9e9f2")}}
+  if(a.carry)box(x+5,by+1,5,6,"#ffffff");
+  if(sit&&!still&&((Date.now()/240+x)|0)%2){R(x-6,by-1,2,2,"#f1c7a0")}else if(sit)R(x+4,by-1,2,2,"#f1c7a0");
 }
 function draw(){
   cx.setTransform(S,0,0,S,0,0);cx.imageSmoothingEnabled=false;drawRoom();
-  const items=[];
-  for(const id in DESKS)items.push({y:DESKS[id][1]+6,f:()=>drawDesk(id,agents.some(a=>a.id===id&&a.mode==="sit"))});
-  for(const a of agents)items.push({y:a.mode==="sit"?a.y-1:a.y+2,f:()=>drawAgent(a)});
+  const items=[];for(const id in DESKS)items.push({y:DESKS[id][1]+22,f:()=>drawDesk(id)});
+  for(const a of agents)items.push({y:a.y,f:()=>drawAgent(a)});
   items.sort((p,q)=>p.y-q.y).forEach(i=>i.f());
 }
-let S=4;function fit(){const r=cv.getBoundingClientRect();S=Math.max(2,Math.ceil(r.width/W*(devicePixelRatio||1)));cv.width=W*S;cv.height=H*S;draw();place()}
+let S=4;function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;S=Math.max(2,Math.ceil(r.width/W*(devicePixelRatio||1)));cv.width=W*S;cv.height=H*S;draw();place()}
 new ResizeObserver(fit).observe($("office"));
-
 let shown=null,shownT=0,picked=null;
 const pct=(x,y)=>`left:${x/W*100}%;top:${y/H*100}%`;
 function place(){
-  const n=pieces.filter(p=>p.status==="review").length,y=front("you");
-  let h=`<div class="ov sign" style="${pct(284,30)}">PRODUCT<small>เปิดปีหน้า · คอร์ส</small></div><div class="ov sign" style="${pct(284,116)}">FINANCE<small>เปิดปีหน้า</small></div><div class="ov sign" style="${pct(43,9)};color:#f5f3ff">CONTENT STUDIO</div><div class="ov sign" style="${pct(214,84)};color:#eabf41">หัวหน้าทีม</div><div class="ov sign" style="${pct(214,138)};color:#eabf41">โต๊ะคุณ</div><div class="ov sign" style="${pct(44,188)};color:#9a98a6">มุมพัก</div>`;
-  if(n)h+=`<div class="ov" style="${pct(DESKS.you[0]+20,DESKS.you[1]-2)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
+  const n=pieces.filter(p=>p.status==="review").length;
+  let h=`<div class="ov sign lbl" style="${pct(122,38)}">CONTENT STUDIO</div><div class="ov sign lbl dk" style="${pct(311,38)}">PRODUCT · คอร์ส</div><div class="ov sign lbl" style="${pct(311,140)}">FINANCE</div>`
+   +`<div class="ov sign soon" style="${pct(311,120)}">เปิดปีหน้า</div><div class="ov sign soon" style="${pct(311,222)}">เปิดปีหน้า</div>`
+   +`<div class="ov sign tag2" style="${pct(178,214)}">โต๊ะคุณ</div><div class="ov sign tag2 mut" style="${pct(50,226)}">มุมพัก</div>`;
+  if(n)h+=`<div class="ov" style="${pct(196,176)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
+  for(const z of agents){if(z.id===(picked||shown))continue;h+=`<div class="ov nm" style="${pct(z.x,z.y-(z.mode==="sit"?18:21))}"><i style="background:${z.shirt}"></i>${esc(z.th)}</div>`}
   const a=agents.find(z=>z.id===(picked||shown));
-  if(a){const t=(teamDb[a.id]||{}).now||"";h+=`<div class="ov" style="${pct(a.x,a.y-(a.mode==="sit"?17:18))}"><div class="bub"><b>${esc(a.th)}</b>${t?"<br>"+esc(t):""}</div></div>`}
+  if(a){const t=(teamDb[a.id]||{}).now||"";h+=`<div class="ov" style="${pct(a.x,a.y-(a.mode==="sit"?18:21))}"><div class="bub"><b>${esc(a.th)}</b>${t?"<br>"+esc(t):""}</div></div>`}
   $("ovs").innerHTML=h;
 }
 cv.addEventListener("click",e=>{
   const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
-  const d=DESKS.you;if(x>d[0]-2&&x<d[0]+42&&y>d[1]-4&&y<d[1]+26){picked=null;$("info").innerHTML="<b>โต๊ะของคุณ</b> งานที่หัวหน้าตรวจผ่านแล้วกองอยู่ตรงนี้";$("boardh").scrollIntoView({behavior:"smooth"});place();return}
-  if(x>250){picked=null;$("info").innerHTML=`<b>${y<110?"Product":"Finance"}</b> แผนกนี้จะเปิดเมื่อเริ่มทำคอร์สปีหน้า: ${y<110?"ออกแบบหลักสูตร บทเรียน และหน้าขาย":"ตั้งราคา ติดตามรายรับรายจ่าย"}`;place();return}
-  let best=null,bd=14;for(const a of agents){const dd=Math.hypot(a.x-x,a.y-6-y);if(dd<bd){bd=dd;best=a}}
+  const d=DESKS.you;if(x>d[0]-2&&x<d[0]+d[2]+2&&y>d[1]&&y<d[1]+38){picked=null;$("info").innerHTML="<b>โต๊ะของคุณ</b> งานที่หัวหน้าตรวจผ่านแล้วกองอยู่ตรงนี้";$("boardh").scrollIntoView({behavior:"smooth"});place();return}
+  if(x>242){picked=null;const p=y<135;$("info").innerHTML=`<b>${p?"Product":"Finance"}</b> แผนกนี้เปิดเมื่อเริ่มทำคอร์สปีหน้า: ${p?"ออกแบบหลักสูตร บทเรียน และหน้าขาย":"ตั้งราคา ติดตามรายรับรายจ่าย"}`;place();return}
+  let best=null,bd=16;for(const a of agents){const dd=Math.hypot(a.x-x,a.y-9-y);if(dd<bd){bd=dd;best=a}}
   picked=best?best.id:null;
   if(best){const t=teamDb[best.id]||{};$("info").innerHTML=`<span><span class="dot" style="background:${best.shirt}"></span><b>${esc(best.th)}</b> · ${esc(t.name||best.id)}</span><span>${esc(t.now||"")}</span>`}
   place();
@@ -257,7 +356,31 @@ function renderPiece(){
   $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim());
   $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}decide(p.id,"send_back",n)};
 }
-function renderAll(){renderTally();renderBoard();renderPiece();place()}
+function renderSide(){
+  const rv=pieces.filter(p=>p.status==="review");
+  $("askn").textContent=rv.length?rv.length+" งานรออยู่":"ไม่มีงานค้าง";$("okall").hidden=rv.length<2;
+  $("asks").innerHTML=rv.length?rv.map(p=>`<div class="ask"><small>${esc(p.kind)} · ${esc(p.slot)}</small><b>${esc(p.title)}</b>${p.editorNote?`<p>${esc(p.editorNote)}</p>`:""}<div class="btns"><button class="go" data-ok="${esc(p.id)}">อนุมัติ</button><button data-open="${esc(p.id)}">เปิดดู / ตีกลับ</button></div></div>`).join(""):'<p class="empty">ตอนนี้ไม่มีอะไรรอคุณ ทีมจะส่งงานใหม่ตอน 8 โมงเช้า</p>';
+  const col=Object.fromEntries(CAST.map(c=>[c[0],c[3]])),thn=Object.fromEntries(CAST.map(c=>[c[0],c[1]]));
+  const ev=[];
+  feedback.forEach(f=>{const p=pieces.find(x=>x.id===f.pieceId);ev.push({at:String(f.at||""),c:"#eabf41",t:"คุณ",x:`${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} ${p?p.title:f.pieceId}${f.handled?" · ทีมรับไปแล้ว":""}`})});
+  pieces.filter(p=>p.status==="review").forEach(p=>ev.push({at:String(p.updated||""),c:col.editor,t:"หัวหน้าทีม",x:`ตรวจผ่าน ส่ง ${p.title} มาให้คุณ`}));
+  ev.sort((a,b)=>b.at.localeCompare(a.at));
+  const now=CAST.filter(c=>(teamDb[c[0]]||{}).now).map(c=>({c:c[3],t:c[1],x:teamDb[c[0]].now,at:""}));
+  const all=[...ev.slice(0,6),...now].slice(0,9);
+  $("feed").innerHTML=all.length?all.map(e=>`<div class="ev"><i style="background:${e.c}">${esc([...e.t][0])}</i><div>${esc(e.x)}<small>${esc(e.t)}${e.at?" · "+esc(when(e.at)):""}</small></div></div>`).join(""):'<p class="empty">ยังไม่มีความเคลื่อนไหว</p>';
+  const d=new Date(),th=new Intl.DateTimeFormat("th-TH",{timeZone:"Asia/Bangkok",weekday:"long",day:"numeric",month:"long"}).format(d);
+  const hr=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",hour12:false}).format(d);
+  $("date").textContent=th;$("hello").textContent=hr<12?"อรุณสวัสดิ์ครับ":hr<17?"สวัสดีตอนบ่ายครับ":"สวัสดีตอนเย็นครับ";
+  const ap=pieces.filter(p=>p.status==="approved").length,sb=pieces.filter(p=>p.status==="sent_back").length;
+  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${ap?` · อนุมัติแล้ว ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 8 คนพร้อมทำงาน งานใหม่จะมาถึงทุก 8 โมงเช้า";
+}
+function tickClock(){$("clock").textContent=new Intl.DateTimeFormat("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"}).format(new Date())+" น."}
+tickClock();setInterval(tickClock,30000);
+$("asks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.ok)decide(b.dataset.ok,"approve","");
+  else if(b.dataset.open){sel=b.dataset.open;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("okall").onclick=async()=>{for(const p of pieces.filter(p=>p.status==="review"))await decide(p.id,"approve","")};
+function renderAll(){renderTally();renderBoard();renderPiece();renderSide();place()}
 async function decide(id,verdict,note){
   if(!db){say("sys","บันทึกไม่ได้ตอนนี้ (ยังไม่ได้เชื่อมฐานข้อมูล)");return "error: no db"}
   if(!pieces.find(x=>x.id===id))return "error: piece not found";
@@ -300,8 +423,8 @@ renderAll();
   if(!db){$("board").innerHTML='<p class="empty">ต้องล็อกอิน claude.ai ก่อนถึงจะเห็นงาน</p>';return}
   const t=setTimeout(()=>{if(!pieces.length)$("board").innerHTML='<p class="empty">ยังไม่มีงานในบอร์ด หรือโหลดไม่ขึ้น ลองรีเฟรช</p>'},10000);
   db.collection("pieces").orderBy("order").onSnapshot(s=>{clearTimeout(t);pieces=s.docs.map(d=>({id:d.id,...d.data()}));if(!sel){const r=pieces.find(p=>p.status==="review");sel=r?r.id:null}renderAll()},()=>{clearTimeout(t);$("board").innerHTML='<p class="empty">โหลดงานไม่สำเร็จ</p>'});
-  db.collection("team").onSnapshot(s=>{teamDb={};s.docs.forEach(d=>{teamDb[d.id]=d.data()});place()},()=>{});
-  db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece()},()=>{});
+  db.collection("team").onSnapshot(s=>{teamDb={};s.docs.forEach(d=>{teamDb[d.id]=d.data()});renderSide();place()},()=>{});
+  db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece();renderSide()},()=>{});
 })();
 }
 </script>
