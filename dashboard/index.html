@@ -3,31 +3,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an office board for one creator and his 8 AI staff
-   IDEA the review tray on an editor's desk: pieces arrive, get signed off or sent back with a note
-   PICTURE the pipeline board, four trays of cards, the work itself
-   COLOUR brand: near-black ground (white in light), purple #5e17eb leads, light purple #ad7af8 marks, yellow #eabf41 for "your turn"
+/* VOICE everyday-occasion: a living pixel office for one creator and his AI staff
+   IDEA his real night desk, purple light, as a top-down pixel office where each agent is a character at work
+   PICTURE the office scene: Content Studio desks, head's desk, your desk with an inbox, lounge, and Product/Finance rooms waiting for next year
+   COLOUR night office world fixed: plum-black wall, purple neon #5e17eb/#ad7af8, warm wood desks, yellow #eabf41 for "your turn"
    TYPE DM Sans 800 + Noto Sans Thai
-   LAYOUT laptop: board + open piece left, secretary chat right; phone: board, piece, chat, team */
+   LAYOUT scene full width on top; below, review board + open piece left, secretary chat right; phone stacks, scene scrolls sideways */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#141218,#f5f3ff);--mute:light-dark(#6b6875,#9a98a6);--line:light-dark(#e6e3ee,#26242d);--panel:light-dark(#f6f4fb,#17161c);--pur:#5e17eb;--lav:light-dark(#7c4ef0,#ad7af8);--lavbg:light-dark(#ece3ff,#2a1d47);--yel:#eabf41;--yelbg:light-dark(#fdf3d3,#3a2f10);--red:light-dark(#c2410c,#fb923c);--grn:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai","DM Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
 h1{font:800 clamp(30px,4vw,46px)/1.05 "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:-.02em;margin:0}
 h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
-.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:16px}
 .top p{margin:6px 0 0;color:var(--mute)}
 .tally{display:flex;gap:10px;flex-wrap:wrap}
 .tally div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:88px}
 .tally b{display:block;font:800 26px/1 "DM Sans",sans-serif}
 .tally span{font-size:13px;color:var(--mute)}
 .tally .you{background:var(--yelbg);border-color:var(--yel)}
-.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.scroll{overflow-x:auto;border-radius:16px;border:1px solid #2a2240;background:#120d1f}
+.office{position:relative;min-width:620px;aspect-ratio:320/200}
+.office canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.ov{position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
+.bub{background:#fff;color:#141218;font:600 13px/1.3 "Noto Sans Thai",sans-serif;padding:5px 9px;border-radius:8px;box-shadow:0 2px 0 #00000055;max-width:220px;white-space:normal;text-align:center}
+.bub::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub.you{background:var(--yel)}
+.bub.you::after{border-top-color:var(--yel)}
+.sign{transform:translate(-50%,0);font:800 12px/1.2 "DM Sans","Noto Sans Thai",sans-serif;color:#ad7af8;letter-spacing:.02em;text-align:center}
+.sign small{display:block;font:600 11px "Noto Sans Thai",sans-serif;color:#eabf41}
+.info{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:10px;font-size:15px;min-height:28px}
+.info b{font-size:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:24px}
 @media(min-width:1000px){.grid{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}}
 .board{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tray{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:180px}
+.tray{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:150px}
 .tray h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
 .tray.you{border-color:var(--yel)}
 .tray.you h3{color:light-dark(#8a6a00,var(--yel))}
@@ -55,8 +68,6 @@ textarea:focus,input:focus{outline:2px solid var(--lav);outline-offset:1px}
 button.b{font:600 15px "Noto Sans Thai",sans-serif;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
 .b.go{background:var(--pur);color:#fff}
 .b.back{background:transparent;border-color:var(--red);color:var(--red)}
-.b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-button.b:disabled{opacity:.5;cursor:default}
 .hist{margin-top:14px;font-size:14px;color:var(--mute)}
 .hist div{padding:4px 0;border-top:1px solid var(--line)}
 aside{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:420px}
@@ -72,22 +83,21 @@ aside{display:flex;flex-direction:column;background:var(--panel);border:1px soli
 .chips button{font:13px "Noto Sans Thai",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
 form.say{display:flex;gap:8px}
 form.say input{flex:1}
-.team{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:8px}
-.mate{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.mate b{font-size:15px}
-.mate small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
-.mate .now{color:var(--ink);margin-top:4px}
 .foot{font-size:13px;color:var(--mute);margin-top:24px}
 </style>
 
 <div class="band">
   <div class="top">
-    <div><h1>northh.fx Office</h1><p>ทีม AI 8 คน ส่งงานมาที่นี่ หัวหน้าตรวจแล้วถึงมือคุณ อนุมัติหรือตีกลับได้ในที่เดียว</p></div>
+    <div><h1>northh.fx Office</h1><p>ทีม AI ทำงานอยู่ในออฟฟิศ กดที่ตัวละครเพื่อดูว่าใครทำอะไร งานที่หัวหน้าตรวจแล้วจะไปกองที่โต๊ะคุณ</p></div>
     <div class="tally" id="tally"></div>
   </div>
+  <div class="scroll"><div class="office" id="office"><canvas id="cv" aria-label="ออฟฟิศทีม AI แบบพิกเซล"></canvas><div id="ovs"></div></div></div>
+  <div class="info" id="info">กดที่ตัวละครในออฟฟิศ หรือโต๊ะของคุณ (มุมขวา) เพื่อดูงานที่รอตรวจ</div>
+
   <div class="grid">
     <main>
-      <div class="board" id="board"><p class="empty" id="loading">กำลังโหลดงาน...</p></div>
+      <h2 id="boardh">บอร์ดงาน</h2>
+      <div class="board" id="board"><p class="empty">กำลังโหลดงาน...</p></div>
       <section class="piece" id="piece" hidden></section>
     </main>
     <aside>
@@ -97,35 +107,146 @@ form.say input{flex:1}
       <form class="say" id="say"><input id="q" placeholder="พิมพ์ถามเลขา..." autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
     </aside>
   </div>
-  <h2 style="margin-top:28px">ทีม</h2>
-  <div class="team" id="team"></div>
-  <p class="foot">งานที่ตีกลับจะถูกส่งให้หัวหน้าทีม (Editor) ใน Claude Code รอบถัดไป: บอก Claude ว่า "เช็กงานที่ตีกลับใน Office"</p>
+  <p class="foot">งานที่ตีกลับจะถูกส่งให้หัวหน้าทีมใน Claude Code รอบถัดไป: บอก Claude ว่า "เช็กงานที่ตีกลับใน Office"</p>
 </div>
 
 <script>
 {
-const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ"};
-const TRAYS=["editor","review","sent_back","approved"];
-const TAGC={review:"review",sent_back:"back",approved:"ok"};
-let pieces=[],team=[],feedback=[],sel=null,db=null,me=null,chat=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const when=iso=>{try{return new Date(iso).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ"};
+const TRAYS=["editor","review","sent_back","approved"];
+const TAGC={review:"review",sent_back:"back",approved:"ok"};
+let pieces=[],teamDb={},feedback=[],sel=null,db=null,me=null,chat=[];
 
+/* ---------- pixel office ---------- */
+const W=320,H=200,cv=$("cv"),cx=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DESKS={manager:[20,58],researcher:[62,58],"hook-writer":[104,58],"script-writer":[146,58],designer:[20,112],publisher:[62,112],analyst:[104,112],spare:[146,112],editor:[194,58],you:[194,112]};
+const CAST=[
+ ["editor","หัวหน้าทีม","#1d1a22","#eabf41"],["manager","ผู้จัดการ","#3b2a1a","#5e17eb"],["researcher","นักวิจัย","#141414","#3aa0a8"],["hook-writer","คนเขียน hook","#8a4a2a","#e05a7a"],
+ ["script-writer","คนเขียนสคริปต์","#222","#ad7af8"],["designer","ดีไซเนอร์","#d9b26a","#f08a3c"],["publisher","คนเตรียมโพสต์","#2b2b2b","#4caf6d"],["analyst","นักวิเคราะห์","#5a5a5a","#4f7be0"]];
+const seat=id=>{const d=DESKS[id],w=id==="editor"||id==="you"?40:34;return{x:d[0]+w/2,y:d[1]+3}};
+const front=id=>{const d=DESKS[id],w=id==="editor"||id==="you"?40:34;return{x:d[0]+w/2,y:d[1]+30}};
+const agents=CAST.map(([id,th,hair,shirt],i)=>{const s=seat(id);return{id,th,hair,shirt,x:s.x,y:s.y,path:[],mode:"sit",wait:2+i*1.3,carry:false,face:1,step:0}});
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function aisle(y){return y<100?88:146}
+function route(a,t){const p=[],ay=aisle(a.y),ty=aisle(t.y);p.push({x:a.x,y:ay});if(ay!==ty){p.push({x:a.x<180?172:a.x,y:ay});p.push({x:a.x<180?172:a.x,y:ty})}p.push({x:t.x,y:ty});p.push({x:t.x,y:t.y});return p}
+function plan(a){
+  const st=(teamDb[a.id]||{}).state||"working";
+  if(st==="rest"){a.mode="walk";a.path=route(a,{x:30+rnd()*24,y:178});a.next="lounge";return}
+  const r=rnd();
+  if(a.id==="editor"&&pieces.some(p=>p.status==="review")&&r<.45){const f=front("you");a.path=route(a,{x:f.x-6,y:f.y});a.next="drop";a.carry=true}
+  else if(a.id!=="editor"&&r<.28){const f=front("editor");a.path=route(a,{x:f.x+(rnd()*12-6),y:f.y});a.next="hand";a.carry=true}
+  else if(r<.5){a.path=route(a,{x:182+rnd()*10,y:174});a.next="coffee"}
+  else{a.mode="sit";a.wait=5+rnd()*9;return}
+  a.mode="walk";
+}
+function tick(dt){
+  for(const a of agents){
+    if(a.mode==="walk"){
+      const t=a.path[0];if(!t){a.mode="idle";a.wait=a.next==="lounge"?8+rnd()*8:2+rnd()*3;continue}
+      const dx=t.x-a.x,dy=t.y-a.y,d=Math.hypot(dx,dy),v=26*dt;
+      if(d<=v){a.x=t.x;a.y=t.y;a.path.shift()}else{a.x+=dx/d*v;a.y+=dy/d*v;if(Math.abs(dx)>.5)a.face=dx>0?1:-1}
+      a.step+=dt*8;
+    }else{
+      a.wait-=dt;
+      if(a.wait<=0){
+        if(a.mode==="idle"){if(a.next==="hand"||a.next==="drop")a.carry=false;const s=seat(a.id);a.path=route(a,s);a.mode="walk";a.next="home"}
+        else if(a.mode==="sit")plan(a);
+      }
+      if(a.mode==="walk"&&a.next==="home"&&!a.path.length){}
+    }
+    if(a.mode==="idle"&&a.next==="home"){a.mode="sit";a.wait=6+rnd()*10}
+  }
+}
+const R=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),w,h)};
+function drawRoom(t){
+  R(0,0,W,H,"#1a1428");
+  for(let y=26;y<H;y+=10)for(let x=0;x<248;x+=10)R(x,y,10,10,((x+y)/10)%2?"#221a33":"#251d38");
+  R(0,0,W,26,"#2a2142");R(0,24,248,2,"#5e17eb");R(0,23,248,1,"#ad7af8");
+  R(96,5,70,14,"#0c0a18");for(let i=0;i<9;i++){R(99+i*7,19-((i*37)%11)-3,5,((i*37)%11)+3,"#2b2350");if(i%2)R(100+i*7,12,1,1,"#eabf41")}
+  R(130,6,1,13,"#3a2f5c");R(96,12,70,1,"#3a2f5c");
+  R(14,8,58,10,"#5e17eb");R(15,9,56,8,"#120d1f");
+  R(250,26,70,174,"#1c1630");
+  for(const [y0,y1] of [[28,108],[114,196]]){R(250,y0,68,y1-y0,"#ad7af80d");R(250,y0,68,1,"#ad7af866");R(250,y1,68,1,"#ad7af866");R(317,y0,1,y1-y0,"#ad7af866");R(250,y0,1,20,"#ad7af866");R(250,y0+36,1,y1-y0-36,"#ad7af866")}
+  for(const [x,y] of [[262,52],[286,52],[262,80],[262,138],[286,138],[262,166]]){R(x,y,20,8,"#3a2c22");R(x+7,y-4,6,4,"#14121c")}
+  const sx=24,sy=168;R(sx,sy,40,6,"#4a3b6b");R(sx,sy+6,40,10,"#5b4a85");R(sx-3,sy+2,4,14,"#4a3b6b");R(sx+39,sy+2,4,14,"#4a3b6b");
+  R(178,160,14,16,"#30303a");R(180,163,10,4,"#0b0b10");R(183,170,4,4,"#ad7af8");R(181,176,8,2,"#14121c");
+  for(const [x,y] of [[4,28],[236,28],[236,184],[150,182]]){R(x,y+8,8,6,"#5a3d2b");R(x-1,y+2,10,7,"#2f7a4a");R(x+1,y,6,4,"#3f9a5d");R(x+3,y-2,2,3,"#4fb56e")}
+}
+function drawDesk(id,glow){
+  const [x,y]=DESKS[id],w=id==="editor"||id==="you"?40:34;
+  R(x,y+4,w,10,"#8a6040");R(x,y+4,w,1,"#a77a52");R(x,y+14,w,5,"#5e4030");R(x+1,y+19,2,5,"#3a281e");R(x+w-3,y+19,2,5,"#3a281e");
+  if(id==="spare"){R(x+w/2-6,y+7,12,4,"#6d4c35");return}
+  R(x+w/2-6,y,12,7,"#0b0b10");R(x+w/2-5,y+1,10,5,glow?"#7c5cff":"#2a2440");R(x+w/2-1,y+7,2,2,"#0b0b10");
+  if(id==="editor"){R(x+3,y+2,2,5,"#eabf41");R(x+2,y+1,4,2,"#f5d77a")}
+  if(id==="you"){const n=pieces.filter(p=>p.status==="review").length;R(x+w-12,y+6,9,6,"#4a3a2a");for(let i=0;i<Math.min(n,4);i++)R(x+w-11,y+5-i*2,7,2,i%2?"#f3efe6":"#ffffff");if(n){const pulse=(Date.now()/400|0)%2;R(x+w-13,y+3-Math.min(n,4)*2,1,1,pulse?"#eabf41":"#1a1428")}}
+}
+function drawAgent(a){
+  const sit=a.mode==="sit",x=Math.round(a.x),y=Math.round(a.y),leg=(a.step|0)%2;
+  R(x-3,y-1,6,2,"#00000055");
+  if(!sit){R(x-2,y-4,2,4,"#1d1d26");R(x,y-4,2,4,"#1d1d26");if(leg){R(x-2,y-4,2,3,"#1d1d26");R(x,y-3,2,3,"#2a2a36")}}
+  const by=sit?y-8:y-9;
+  R(x-3,by,6,5,a.shirt);R(x-4,by+1,1,3,a.shirt);R(x+3,by+1,1,3,a.shirt);
+  R(x-3,by-6,6,6,"#f1c7a0");R(x-3,by-7,6,3,a.hair);R(a.face>0?x-3:x+2,by-5,1,2,a.hair);
+  R(a.face>0?x:x-2,by-3,1,1,"#2a1d14");R(a.face>0?x+2:x-1,by-3,1,1,"#2a1d14");
+  if(a.id==="researcher"){R(x-2,by-3,5,1,"#e9e9f2")}
+  if(a.carry)R(x+(a.face>0?3:-6),by+1,4,5,"#ffffff");
+  if(sit&&!still&&((Date.now()/220+a.x)|0)%2)R(x-1,by+5,2,1,"#f1c7a0");
+}
+function draw(){
+  cx.setTransform(S,0,0,S,0,0);cx.imageSmoothingEnabled=false;drawRoom();
+  const items=[];
+  for(const id in DESKS)items.push({y:DESKS[id][1]+6,f:()=>drawDesk(id,agents.some(a=>a.id===id&&a.mode==="sit"))});
+  for(const a of agents)items.push({y:a.mode==="sit"?a.y-1:a.y+2,f:()=>drawAgent(a)});
+  items.sort((p,q)=>p.y-q.y).forEach(i=>i.f());
+}
+let S=4;function fit(){const r=cv.getBoundingClientRect();S=Math.max(2,Math.ceil(r.width/W*(devicePixelRatio||1)));cv.width=W*S;cv.height=H*S;draw();place()}
+new ResizeObserver(fit).observe($("office"));
+
+let shown=null,shownT=0,picked=null;
+const pct=(x,y)=>`left:${x/W*100}%;top:${y/H*100}%`;
+function place(){
+  const n=pieces.filter(p=>p.status==="review").length,y=front("you");
+  let h=`<div class="ov sign" style="${pct(284,30)}">PRODUCT<small>เปิดปีหน้า · คอร์ส</small></div><div class="ov sign" style="${pct(284,116)}">FINANCE<small>เปิดปีหน้า</small></div><div class="ov sign" style="${pct(43,9)};color:#f5f3ff">CONTENT STUDIO</div><div class="ov sign" style="${pct(214,84)};color:#eabf41">หัวหน้าทีม</div><div class="ov sign" style="${pct(214,138)};color:#eabf41">โต๊ะคุณ</div><div class="ov sign" style="${pct(44,188)};color:#9a98a6">มุมพัก</div>`;
+  if(n)h+=`<div class="ov" style="${pct(DESKS.you[0]+20,DESKS.you[1]-2)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
+  const a=agents.find(z=>z.id===(picked||shown));
+  if(a){const t=(teamDb[a.id]||{}).now||"";h+=`<div class="ov" style="${pct(a.x,a.y-(a.mode==="sit"?17:18))}"><div class="bub"><b>${esc(a.th)}</b>${t?"<br>"+esc(t):""}</div></div>`}
+  $("ovs").innerHTML=h;
+}
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  const d=DESKS.you;if(x>d[0]-2&&x<d[0]+42&&y>d[1]-4&&y<d[1]+26){picked=null;$("info").innerHTML="<b>โต๊ะของคุณ</b> งานที่หัวหน้าตรวจผ่านแล้วกองอยู่ตรงนี้";$("boardh").scrollIntoView({behavior:"smooth"});place();return}
+  if(x>250){picked=null;$("info").innerHTML=`<b>${y<110?"Product":"Finance"}</b> แผนกนี้จะเปิดเมื่อเริ่มทำคอร์สปีหน้า: ${y<110?"ออกแบบหลักสูตร บทเรียน และหน้าขาย":"ตั้งราคา ติดตามรายรับรายจ่าย"}`;place();return}
+  let best=null,bd=14;for(const a of agents){const dd=Math.hypot(a.x-x,a.y-6-y);if(dd<bd){bd=dd;best=a}}
+  picked=best?best.id:null;
+  if(best){const t=teamDb[best.id]||{};$("info").innerHTML=`<span><span class="dot" style="background:${best.shirt}"></span><b>${esc(best.th)}</b> · ${esc(t.name||best.id)}</span><span>${esc(t.now||"")}</span>`}
+  place();
+});
+let last=performance.now(),acc=0,cyc=0;
+function loop(t){
+  const dt=Math.min(.1,(t-last)/1000);last=t;
+  if(!still)tick(dt);
+  acc+=dt;if(acc>1/12){acc=0;draw()}
+  cyc+=dt;if(cyc>4){cyc=0;shownT++;shown=agents[shownT%agents.length].id}
+  place();requestAnimationFrame(loop);
+}
+document.fonts&&document.fonts.ready.then(fit);
+requestAnimationFrame(loop);
+
+/* ---------- board ---------- */
 function renderTally(){
   const n=k=>pieces.filter(p=>p.status===k).length;
   $("tally").innerHTML=`<div class="you"><b>${n("review")}</b><span>รอคุณตรวจ</span></div><div><b>${n("editor")}</b><span>ทีมกำลังทำ</span></div><div><b>${n("sent_back")}</b><span>ตีกลับ</span></div><div><b>${n("approved")}</b><span>อนุมัติ</span></div>`;
 }
 function renderBoard(){
-  $("board").innerHTML=TRAYS.map(t=>{
-    const list=pieces.filter(p=>p.status===t);
-    return `<div class="tray ${t==="review"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`;
-  }).join("");
+  $("board").innerHTML=TRAYS.map(t=>{const list=pieces.filter(p=>p.status===t);
+    return `<div class="tray ${t==="review"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
 }
 function renderPiece(){
-  const p=pieces.find(x=>x.id===sel);const el=$("piece");
-  if(!p){el.hidden=true;return}
-  el.hidden=false;
+  const p=pieces.find(x=>x.id===sel),el=$("piece");if(!p){el.hidden=true;return}el.hidden=false;
   const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></header>
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
@@ -136,30 +257,23 @@ function renderPiece(){
   $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim());
   $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}decide(p.id,"send_back",n)};
 }
-function renderTeam(){
-  $("team").innerHTML=team.length?team.map(m=>`<div class="mate"><b>${esc(m.th)}</b><small>${esc(m.name)}</small><small class="now">${esc(m.now)}</small></div>`).join(""):`<p class="empty">ยังไม่มีข้อมูลทีม</p>`;
-}
-function renderAll(){renderTally();renderBoard();renderPiece();renderTeam()}
-
+function renderAll(){renderTally();renderBoard();renderPiece();place()}
 async function decide(id,verdict,note){
   if(!db){say("sys","บันทึกไม่ได้ตอนนี้ (ยังไม่ได้เชื่อมฐานข้อมูล)");return "error: no db"}
-  const p=pieces.find(x=>x.id===id);if(!p)return "error: piece not found";
+  if(!pieces.find(x=>x.id===id))return "error: piece not found";
   const at=new Date().toISOString();
-  try{
-    await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
+  try{await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
     await db.doc("pieces/"+id).update({status:verdict==="approve"?"approved":"sent_back",updated:at});
-    const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว ทีมจะรับไปแก้รอบถัดไป";
-    return "ok";
-  }catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
+    const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว ทีมจะรับไปแก้รอบถัดไป";return "ok"}
+  catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
 }
-
 $("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"nearest"})});
 
+/* ---------- secretary chat ---------- */
 function say(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
 let sample=null,busy=false;
 async function ask(q){
-  if(busy||!q)return;
-  say("me",q);
+  if(busy||!q)return;say("me",q);
   if(!sample){say("sys","แชทกับเลขายังใช้ไม่ได้ในหน้านี้ ใช้ปุ่มอนุมัติ/ตีกลับบนการ์ดแทนได้");return}
   busy=true;const out=say("ai","กำลังคิด...");
   const ctx=pieces.map(p=>({id:p.id,title:p.title,kind:p.kind,slot:p.slot,status:ST[p.status]||p.status,editorNote:p.editorNote||"",hook:(p.sections||[]).find(s=>/hook/i.test(s.label))?.text||""}));
@@ -169,12 +283,9 @@ async function ask(q){
   if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
   const tools=[
     {name:"approve",description:"อนุมัติงานตาม id",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id"]},execute:async i=>decide(String(i.id),"approve",String(i.note||""))},
-    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))}
-  ];
-  try{
-    const r=await sample(msgs,{tools,cache:false,onText:({text})=>{out.textContent=text||"กำลังคิด..."}});
-    out.textContent=r.text;chat.push({role:"assistant",content:r.text});
-  }catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
+    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))}];
+  try{const r=await sample(msgs,{tools,cache:false,onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
+  catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
   busy=false;
 }
 $("say").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();$("q").value="";ask(q)});
@@ -189,7 +300,7 @@ renderAll();
   if(!db){$("board").innerHTML='<p class="empty">ต้องล็อกอิน claude.ai ก่อนถึงจะเห็นงาน</p>';return}
   const t=setTimeout(()=>{if(!pieces.length)$("board").innerHTML='<p class="empty">ยังไม่มีงานในบอร์ด หรือโหลดไม่ขึ้น ลองรีเฟรช</p>'},10000);
   db.collection("pieces").orderBy("order").onSnapshot(s=>{clearTimeout(t);pieces=s.docs.map(d=>({id:d.id,...d.data()}));if(!sel){const r=pieces.find(p=>p.status==="review");sel=r?r.id:null}renderAll()},()=>{clearTimeout(t);$("board").innerHTML='<p class="empty">โหลดงานไม่สำเร็จ</p>'});
-  db.collection("team").orderBy("order").onSnapshot(s=>{team=s.docs.map(d=>d.data());renderTeam()},()=>{});
+  db.collection("team").onSnapshot(s=>{teamDb={};s.docs.forEach(d=>{teamDb[d.id]=d.data()});place()},()=>{});
   db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece()},()=>{});
 })();
 }
