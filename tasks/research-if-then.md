@@ -48,6 +48,12 @@
 - บทคัดย่อ (คำต่อคำ): "(N = 287,228) showing that facilitating the formation of a voting plan (i.e., implementation intentions) can increase turnout by 4.1 percentage points among those contacted, but a standard encouragement call and self-prediction have no significant impact. Among single-eligible-voter households, the formation of a voting plan increased turnout among persons contacted by 9.1 percentage points, whereas those in multiple-eligible-voter households were unaffected by all scripts."
 - แหล่ง: Nickerson & Rogers (2010) Psychological Science 21(2):194-199, DOI 10.1177/0956797609359326 — https://toddrogers.scholars.harvard.edu/publications/do-you-have-voting-plan-implementation-intentions-voter-turnout-and-organic
 
+### ง. ออกกำลังกาย: Milne, Orbell & Sheeran 2002 (VERIFIED เฉพาะบทคัดย่อ อ่านเองจาก PubMed 14596707 — เปอร์เซ็นต์ต่อกลุ่มยังตรวจไม่ได้)
+- กลุ่ม (จากบทคัดย่อ): ผู้เข้าร่วม N = 248 สุ่มเป็น (1) กลุ่มควบคุม (2) กลุ่มแรงจูงใจ: ได้ข้อมูลตามทฤษฎี protection motivation (PMT) ครั้งที่ 1 (3) กลุ่มแรงจูงใจ + แผน if-then: ได้ PMT แล้วครั้งที่ 2 เพิ่มการวางแผน implementation intention วัด 3 ครั้งในช่วง 2 สัปดาห์
+- บทคัดย่อ (คำต่อคำ): "Participants (N=248) were randomly allocated to a control group or one of two intervention groups. Cognitions and exercise behaviour were measured at three time-points over a 2-week period." / "The motivational intervention significantly increased threat and coping appraisal and intentions to engage in exercise but did not bring about a significant increase in subsequent exercise behaviour. In contrast, the combined protection motivation theory/implementation intention intervention had a dramatic effect on subsequent exercise behaviour. This volitional intervention did not influence behavioural intention or any other motivational variables."
+- ยังตรวจไม่ได้: n ต่อกลุ่ม, % ที่ออกกำลังกายอย่างน้อยสัปดาห์ละครั้ง (ที่มักอ้างกันว่า 91% vs 35%/38%/29%) และรายละเอียดว่าแต่ละกลุ่มทำอะไรนอกเหนือจากบทคัดย่อ ทั้งหมดอยู่ในฉบับเต็ม (Wiley/bpspsychub 403; Essex repository ถูกบล็อก)
+- ประเด็นเล่าที่พูดได้ตอนนี้: "แค่ทำให้อยากออกกำลังกายมากขึ้น ยังไม่พอให้คนออกจริง กลุ่มที่เพิ่มแผน ถ้า-แล้ว ต่างหากที่ออกกำลังกายมากขึ้นชัดเจน"
+
 ### (โบนัส ใกล้เทรดที่สุด) การวางแผนล่วงหน้ากับ disposition effect (VERIFIED, abstract — แต่เป็นห้องแล็บ)
 Disposition effect คืออาการ "ขายตัวที่กำไรเร็ว ถือตัวที่ขาดทุนนาน" Ploner (2017) ทดลองด้วยงานลงทุนเสี่ยงแบบง่ายในห้องแล็บ พบว่าเมื่อเลือกทีละรอบ (sequential) อาการนี้เกิดขึ้น แต่เมื่อให้วางแผนล่วงหน้าแบบมีเงื่อนไข (contingent plan / strategy method) อาการกลับทิศ
 - ข้อควรระวัง: นี่ **ไม่ใช่** การศึกษา implementation intention ตามแบบ Gollwitzer โดยตรง และไม่ใช่การเทรดจริง เป็นงานเศรษฐศาสตร์ทดลอง ผู้เขียนเองอธิบายว่าผลอาจมาจากความกลัวเสี่ยงที่ต่างกันหลังขาดทุน/กำไร พูดได้แค่ว่า "มีการทดลองในแล็บที่ชี้ไปทางเดียวกัน"
@@ -82,7 +88,7 @@ Disposition effect คืออาการ "ขายตัวที่กำ�
 
 1. **ห้ามพูดว่า "ได้ผลมาก/ผลใหญ่" โดยไม่มีบริบท** ตัวเลข d = .65 เป็นของปี 2006 งานรวมใหม่ปี 2024 (642 การทดสอบ) ได้ช่วง .27-.66 และมีรายงานว่าหลังแก้ publication bias เหลือเล็กลงมาก ให้พูดว่า "ช่วยได้จริง แต่ไม่ใช่ปาฏิหาริย์"
 2. **ห้ามพูดว่า "งานวิจัยพิสูจน์แล้วว่าใช้กับการเทรดได้"** ไม่มีงานวิจัยที่ทดสอบ implementation intention (แบบ Gollwitzer) กับเทรดเดอร์จริงที่เราหาเจอ ที่ใกล้สุดคือการทดลองในแล็บเรื่อง disposition effect (Ploner 2017) ซึ่งเป็นงานลงทุนจำลอง ไม่ใช่การเทรดจริง และไม่ได้ใช้คำว่า implementation intention ให้พูดว่า "หลักนี้มาจากงานวิจัยเรื่องเป้าหมายและอารมณ์ ผมเอามาใช้กับการเทรด"
-3. **ห้ามพูดตัวเลข "91% vs 35%"** (ออกกำลังกาย) หรือ "เพิ่มโอกาสสำเร็จ 2-3 เท่า" เพราะยังไม่ได้เช็กกับต้นฉบับ
+3. **ห้ามพูดตัวเลข "91% vs 35%" (หรือ 38%/29%)** (ออกกำลังกาย) หรือ "เพิ่มโอกาสสำเร็จ 2-3 เท่า" เพราะรอบตรวจซ้ำ 2026-12-03 ยังเปิดฉบับเต็มของ Milne 2002 ไม่ได้ บทคัดย่อบอกแค่ว่าผล "dramatic" และห้ามพูด "d = 0.15" ของปี 2024 เพราะไม่เจอในบทคัดย่อ
 4. **ห้ามพูดว่า "การตั้งใจไม่มีประโยชน์"** งานวิจัยเปรียบเทียบ "ตั้งใจ + แผน" กับ "ตั้งใจอย่างเดียว" แผนใช้ได้ดีเมื่อมีความตั้งใจที่แข็งแรงอยู่แล้ว (ไม่ใช่สิ่งทดแทนความตั้งใจ)
 5. **ห้ามพูดว่า "แผน if-then ทำให้ไม่มีอารมณ์/ไม่กลัวอีก"** การทดลองเรื่องอารมณ์วัดผลระยะสั้น และมีงานพบว่าผลลดลงเมื่อเจอสิ่งเร้านานต่อเนื่อง
 6. **ห้ามพูดว่า "ทำให้กำไร/ชนะมากขึ้น"** ไม่มีหลักฐานเรื่องผลตอบแทนเลย และขัดกฎแบรนด์ (process over results)
@@ -117,3 +123,21 @@ Disposition effect คืออาการ "ขายตัวที่กำ�
 - ไม่พบงานวิจัย implementation intention กับเทรดเดอร์หรือนักลงทุนจริง
 - ใกล้สุด: Ploner 2017 (ห้องแล็บ, contingent plan กับ disposition effect)
 - การพนัน: มีแค่ mini review (St Quinton 2022) ที่ "เสนอ" ให้ใช้ และระบุเองว่างานวิจัยด้านนี้ยังมีน้อย ไม่ใช่การทดลอง
+
+---
+
+## (6) ประโยคไทยหน้ากล้องจากงาน Milne 2002 (ออกกำลังกาย)
+
+**ยังไม่ใส่ประโยคที่มีตัวเลข** เพราะตัวเลข 91% / 35% / 38% / 29% ยังตรวจกับต้นฉบับไม่ได้ (ตามเงื่อนไข: ใส่เฉพาะเมื่อ verified)
+ถ้าต้องใช้ ให้ใช้ประโยคที่ไม่มีตัวเลข ซึ่งตรงกับบทคัดย่อที่อ่านเองแล้ว:
+"มีการทดลองเรื่องการออกกำลังกาย (ไม่ใช่เรื่องเทรดนะ) กลุ่มที่แค่ได้ข้อมูลให้อยากออกกำลังกาย ตั้งใจมากขึ้นก็จริง แต่ไม่ได้ออกกำลังกายมากขึ้นอย่างมีนัยสำคัญ ส่วนกลุ่มที่เขียนแผนไว้ว่า 'จะออกกำลังกายวันไหน กี่โมง ที่ไหน' เพิ่มเข้าไป ออกกำลังกายมากขึ้นแบบชัดเจน"
+(หมายเหตุ: "วันไหน กี่โมง ที่ไหน" เป็นรูปแบบแผนที่ใช้ทั่วไปในงานแนวนี้ แต่บทคัดย่อของ Milne ไม่ได้ระบุถ้อยคำแผน ถ้าจะให้ปลอดภัยที่สุด ใช้คำว่า "เขียนแผน ถ้า-แล้ว ไว้ล่วงหน้า" แทน)
+เมื่อเปิดฉบับเต็มได้ (ต้องอนุญาต onlinelibrary.wiley.com / bpspsychub.onlinelibrary.wiley.com) ค่อยเพิ่มตัวเลขต่อกลุ่ม
+
+---
+
+## (7) วันประกาศ CPI สหรัฐฯ (ข้อมูลเดือน พ.ย. 2026)
+
+- ตรวจรอบ 2026-12-03: **ยังยืนยันจาก bls.gov ด้วยตัวเองไม่ได้** — bls.gov/schedule/news_release/cpi.htm, bls.gov/schedule/2026/12_sched.htm และ bls.ics ตอบ 403 "Access Denied" (ระบบกันบอทของ BLS) ทั้งรอบแรกและรอบลองซ้ำ
+- ค่าที่ทีมใช้อยู่: **พฤหัสบดี 10 ธ.ค. 2026, 08:30 ET = 20:30 เวลาไทย** มาจาก tasks/briefs.md ซึ่งอ้างผลค้นหาที่ index หน้า BLS (ไม่ได้เปิดหน้าเองเช่นกัน) สถานะ: SECONDHAND
+- ให้คนในทีมเปิด https://www.bls.gov/schedule/news_release/cpi.htm ด้วยเบราว์เซอร์ตรวจอีกครั้งก่อนวันที่ 9 ธ.ค.
