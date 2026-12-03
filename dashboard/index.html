@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday-occasion: a living pixel office for one creator and his AI staff
-   IDEA a clean isometric architectural cutaway of his studio, each agent a small figure with a name tag
+   IDEA an isometric pixel-art cutaway of his studio (scene rasterized at low res, scaled up crisp), each agent a small figure with a name tag
    PICTURE the office scene: Content Studio desks, head's desk, your desk with an inbox, lounge, and Product/Finance rooms waiting for next year
    COLOUR bright isometric studio: cream walls, light wood, lavender/yellow/mint rugs, purple #5e17eb wall screen, yellow #eabf41 for "your turn"
    TYPE DM Sans 800 + Noto Sans Thai
@@ -23,9 +23,15 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .tally b{display:block;font:800 26px/1 "DM Sans",sans-serif}
 .tally span{font-size:13px;color:var(--mute)}
 .tally .you{background:var(--yelbg);border-color:var(--yel)}
-.scroll{overflow-x:auto;border-radius:18px;border:1px solid light-dark(#ebe5dc,#2a2733);background:linear-gradient(#fbf8f3,#f3ede4)}
+.scroll{overflow-x:auto;border-radius:14px;border:3px solid #2a2140;background:#f3ede4;box-shadow:0 6px 0 #2a2140}
 .office{position:relative;min-width:720px;aspect-ratio:1200/820}
-.office svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;display:block}
+.office svg{display:none}
+.office canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;display:block}
+.wallov{position:absolute;transform-origin:0 0;width:264px;height:96px;padding:10px 14px;pointer-events:none;color:#cfc6e6;font:600 12px/1.2 "Noto Sans Thai",sans-serif}
+.wallov b{display:block;color:#ad7af8;font:800 13px "DM Sans",sans-serif;letter-spacing:.08em}
+.wallov div{display:flex;gap:18px;margin-top:6px}
+.wallov em{display:block;font:800 36px/1 "DM Sans",sans-serif;color:#fff;font-style:normal}
+.wallov .y em{color:#eabf41}
 .zone{transform:translate(0,0);font:700 11px/1 "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:.08em;color:#6d5aa8;background:#ffffffcc;padding:4px 8px;border-radius:6px}
 .zone em{font-style:normal;color:#9a7a1a;margin-left:6px;letter-spacing:0}
 .zone.dim{color:#8a8578}
@@ -134,7 +140,7 @@ form.say input{flex:1}
   </div>
   <div class="hero">
     <div>
-      <div class="scroll"><div class="office" id="office"><svg id="cv" role="img" aria-label="ออฟฟิศทีม AI"></svg><div id="ovs"></div></div></div>
+      <div class="scroll"><div class="office" id="office"><svg id="cv" aria-hidden="true"></svg><canvas id="px" role="img" aria-label="ออฟฟิศทีม AI แบบพิกเซล"></canvas><div id="ovs"></div></div></div>
       <div class="info" id="info">กดที่ตัวละครเพื่อดูว่ากำลังทำอะไร หรือกดโต๊ะคุณเพื่อดูงานที่รอตรวจ</div>
     </div>
     <div class="side">
@@ -305,7 +311,12 @@ function personSvg(a){
   if(a.carry)s+=`<rect x="7" y="${by+2}" width="9" height="11" rx="1.5" fill="#fff" stroke="#d8d0c4"/>`;
   return s}
 const svg=$("cv");
-svg.setAttribute("viewBox",`0 0 ${VW} ${VH}`);
+const PW=480,PH=Math.round(PW*VH/VW),pxc=$("px"),pctx=pxc.getContext("2d");pxc.width=PW;pxc.height=PH;
+svg.setAttribute("viewBox",`0 0 ${VW} ${VH}`);svg.setAttribute("xmlns",NS);svg.setAttribute("width",PW);svg.setAttribute("height",PH);svg.setAttribute("shape-rendering","crispEdges");
+let rBusy=false;
+function raster(){if(rBusy)return;rBusy=true;const img=new Image();
+  img.onload=()=>{pctx.imageSmoothingEnabled=false;pctx.clearRect(0,0,PW,PH);pctx.drawImage(img,0,0,PW,PH);rBusy=false};img.onerror=()=>{rBusy=false};
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg))}
 svg.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ddf2"/><stop offset=".7" stop-color="#e6eef8"/><stop offset="1" stop-color="#f3eee9"/></linearGradient></defs><g>${floorSvg()}</g><g id="sort"></g>`;
 const sortG=svg.querySelector("#sort");
 const props=propsList().map(([k,s])=>{const g=document.createElementNS(NS,"g");g.innerHTML=s;g._k=k;return g});
@@ -316,14 +327,15 @@ function draw(){
   for(const a of agents){const[px,py]=P(a.x,a.y);a.el.setAttribute("transform",`translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(1.3)`);a.el.innerHTML=personSvg(a);a.el._k=a.x+a.y}
   nodes.sort((p,q)=>p._k-q._k);const ord=nodes.map(n=>n._a?n._a.id:"p").join();if(ord!==lastOrder){lastOrder=ord;nodes.forEach(n=>sortG.appendChild(n))}
   const ib=svg.querySelector("#inbox");if(ib)ib.innerHTML=inboxSvg();
-  const wt=svg.querySelector("#wallTxt");if(wt)wt.innerHTML=wallTxt();
+  raster();
 }
 function fit(){draw();place()}
 let shown=null,shownT=0,picked=null;
 const pctP=(x,y,z)=>{const[px,py]=P(x,y,z);return`left:${px/VW*100}%;top:${py/VH*100}%`};
+new ResizeObserver(()=>{$("office").style.setProperty("--k",$("office").clientWidth/VW)}).observe($("office"));
 function place(){
-  const n=pieces.filter(p=>p.status==="review").length;
-  let h=`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
+  const n=pieces.filter(p=>p.status==="review").length,cnt=k=>pieces.filter(p=>p.status===k).length,[wx,wy]=P(5.9,0,3.65);
+  let h=`<div class="wallov" style="left:${wx/VW*100}%;top:${wy/VH*100}%;transform:scale(var(--k,1)) matrix(${A/40},${B/40},0,${C/40},0,0)"><b>NORTHH.FX · วันนี้</b><div><span><em>${cnt("review")}</em>รอคุณตรวจ</span><span class="y"><em>${cnt("approved")}</em>อนุมัติแล้ว</span><span><em>${cnt("sent_back")+cnt("editor")}</em>ทีมกำลังแก้</span></div></div>`+`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
    +`<div class="ov zone dim" style="${pctP(20.8,8.8,0)}">PRODUCT · คอร์ส <em>เปิดปีหน้า</em></div><div class="ov zone dim" style="${pctP(20.8,17.4,0)}">FINANCE <em>เปิดปีหน้า</em></div>`
    +`<div class="ov zone" style="${pctP(1.4,17.4,0)}">มุมพัก</div><div class="ov zone me" style="${pctP(10.8,15.6,0)}">โต๊ะคุณ</div>`;
   if(n)h+=`<div class="ov" style="${pctP(14,13.1,2.4)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
@@ -332,8 +344,8 @@ function place(){
   if(a){const t=(teamDb[a.id]||{}).now||"";h+=`<div class="ov" style="${pctP(a.x,a.y,a.mode==="sit"?2.5:2.9)}"><div class="bub"><b>${esc(a.th)}</b>${t?"<br>"+esc(t):""}</div></div>`}
   $("ovs").innerHTML=h;
 }
-svg.addEventListener("click",e=>{
-  const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*VW,sy=(e.clientY-r.top)/r.height*VH;
+pxc.addEventListener("click",e=>{
+  const r=pxc.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*VW,sy=(e.clientY-r.top)/r.height*VH;
   let best=null,bd=34;for(const a of agents){const[px,py]=P(a.x,a.y);const dd=Math.hypot(px-sx,py-40-sy);if(dd<bd){bd=dd;best=a}}
   if(!best){const[dx,dy]=P(13.2,13.2,.8);if(Math.hypot(dx-sx,dy-sy)<80){picked=null;$("info").innerHTML="<b>โต๊ะของคุณ</b> งานที่หัวหน้าตรวจผ่านแล้วกองอยู่ตรงนี้";$("boardh").scrollIntoView({behavior:"smooth"});place();return}
     const gx=((sx-OX)/A+(sy-OY)/B)/2,gy=((sy-OY)/B-(sx-OX)/A)/2;
@@ -346,7 +358,7 @@ let last=performance.now(),acc=0,cyc=0;
 function loop(t){
   const dt=Math.min(.1,(t-last)/1000);last=t;
   if(!still)tick(dt);
-  acc+=dt;if(acc>1/30){acc=0;draw()}
+  acc+=dt;if(acc>1/12){acc=0;draw()}
   cyc+=dt;if(cyc>4){cyc=0;shownT++;shown=agents[shownT%agents.length].id}
   place();requestAnimationFrame(loop);
 }
