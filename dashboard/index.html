@@ -1,0 +1,196 @@
+<title>northh.fx Office</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an office board for one creator and his 8 AI staff
+   IDEA the review tray on an editor's desk: pieces arrive, get signed off or sent back with a note
+   PICTURE the pipeline board, four trays of cards, the work itself
+   COLOUR brand: near-black ground (white in light), purple #5e17eb leads, light purple #ad7af8 marks, yellow #eabf41 for "your turn"
+   TYPE DM Sans 800 + Noto Sans Thai
+   LAYOUT laptop: board + open piece left, secretary chat right; phone: board, piece, chat, team */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#141218,#f5f3ff);--mute:light-dark(#6b6875,#9a98a6);--line:light-dark(#e6e3ee,#26242d);--panel:light-dark(#f6f4fb,#17161c);--pur:#5e17eb;--lav:light-dark(#7c4ef0,#ad7af8);--lavbg:light-dark(#ece3ff,#2a1d47);--yel:#eabf41;--yelbg:light-dark(#fdf3d3,#3a2f10);--red:light-dark(#c2410c,#fb923c);--grn:light-dark(#15803d,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai","DM Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font:800 clamp(30px,4vw,46px)/1.05 "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.top p{margin:6px 0 0;color:var(--mute)}
+.tally{display:flex;gap:10px;flex-wrap:wrap}
+.tally div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:88px}
+.tally b{display:block;font:800 26px/1 "DM Sans",sans-serif}
+.tally span{font-size:13px;color:var(--mute)}
+.tally .you{background:var(--yelbg);border-color:var(--yel)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.grid{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}}
+.board{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tray{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:180px}
+.tray h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.tray.you{border-color:var(--yel)}
+.tray.you h3{color:light-dark(#8a6a00,var(--yel))}
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:44px}
+.card:hover{border-color:var(--lav)}
+.card[aria-current=true]{border-color:var(--pur);box-shadow:0 0 0 2px var(--lavbg)}
+.card b{display:block;font-size:15px;line-height:1.35}
+.card small{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);font-size:13px;padding:6px 2px}
+.piece{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,24px)}
+.piece header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:start}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--lavbg);color:var(--lav);white-space:nowrap}
+.tag.review{background:var(--yelbg);color:light-dark(#8a6a00,var(--yel))}
+.tag.back{background:light-dark(#ffedd5,#3b1d0b);color:var(--red)}
+.tag.ok{background:light-dark(#dcfce7,#0f2a19);color:var(--grn)}
+.note{border-left:3px solid var(--lav);padding:8px 12px;margin:14px 0;background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.sec{margin-top:14px}
+.sec h4{margin:0 0 4px;font-size:14px;color:var(--lav)}
+.sec pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Noto Sans Thai",sans-serif;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.act{display:grid;gap:10px;margin-top:18px}
+textarea,input{font:16px "Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--lav);outline-offset:1px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button.b{font:600 15px "Noto Sans Thai",sans-serif;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
+.b.go{background:var(--pur);color:#fff}
+.b.back{background:transparent;border-color:var(--red);color:var(--red)}
+.b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+button.b:disabled{opacity:.5;cursor:default}
+.hist{margin-top:14px;font-size:14px;color:var(--mute)}
+.hist div{padding:4px 0;border-top:1px solid var(--line)}
+aside{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:420px}
+@media(min-width:1000px){aside{position:sticky;top:16px;max-height:calc(100svh - 32px)}}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font:800 15px "DM Sans",sans-serif;flex:none}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0;min-height:160px}
+.msg{padding:8px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg.me{align-self:end;background:var(--pur);color:#fff}
+.msg.ai{align-self:start;background:var(--bg);border:1px solid var(--line)}
+.msg.sys{align-self:center;font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{font:13px "Noto Sans Thai",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+form.say{display:flex;gap:8px}
+form.say input{flex:1}
+.team{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:8px}
+.mate{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mate b{font-size:15px}
+.mate small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.mate .now{color:var(--ink);margin-top:4px}
+.foot{font-size:13px;color:var(--mute);margin-top:24px}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div><h1>northh.fx Office</h1><p>ทีม AI 8 คน ส่งงานมาที่นี่ หัวหน้าตรวจแล้วถึงมือคุณ อนุมัติหรือตีกลับได้ในที่เดียว</p></div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="grid">
+    <main>
+      <div class="board" id="board"><p class="empty" id="loading">กำลังโหลดงาน...</p></div>
+      <section class="piece" id="piece" hidden></section>
+    </main>
+    <aside>
+      <div class="who"><div class="av">ล</div><div><b>เลขา</b><br><small style="color:var(--mute)">ถามเรื่องงาน หรือสั่งอนุมัติ/ตีกลับในแชทได้</small></div></div>
+      <div class="log" id="log"><div class="msg ai">สวัสดีครับ ผมสรุปงานที่รอคุณตรวจให้ได้ หรือพิมพ์ เช่น "ตีกลับคลิป B hook ยังไม่โดน" ผมจะส่งกลับให้หัวหน้าทีมพร้อมโน้ต</div></div>
+      <div class="chips" id="chips"><button data-q="วันนี้มีงานอะไรรอฉันตรวจบ้าง">งานที่รอฉันตรวจ</button><button data-q="สรุปสั้นๆ ว่าแต่ละงานอยู่ขั้นไหน">สถานะทั้งหมด</button></div>
+      <form class="say" id="say"><input id="q" placeholder="พิมพ์ถามเลขา..." autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
+    </aside>
+  </div>
+  <h2 style="margin-top:28px">ทีม</h2>
+  <div class="team" id="team"></div>
+  <p class="foot">งานที่ตีกลับจะถูกส่งให้หัวหน้าทีม (Editor) ใน Claude Code รอบถัดไป: บอก Claude ว่า "เช็กงานที่ตีกลับใน Office"</p>
+</div>
+
+<script>
+{
+const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ"};
+const TRAYS=["editor","review","sent_back","approved"];
+const TAGC={review:"review",sent_back:"back",approved:"ok"};
+let pieces=[],team=[],feedback=[],sel=null,db=null,me=null,chat=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when=iso=>{try{return new Date(iso).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+
+function renderTally(){
+  const n=k=>pieces.filter(p=>p.status===k).length;
+  $("tally").innerHTML=`<div class="you"><b>${n("review")}</b><span>รอคุณตรวจ</span></div><div><b>${n("editor")}</b><span>ทีมกำลังทำ</span></div><div><b>${n("sent_back")}</b><span>ตีกลับ</span></div><div><b>${n("approved")}</b><span>อนุมัติ</span></div>`;
+}
+function renderBoard(){
+  $("board").innerHTML=TRAYS.map(t=>{
+    const list=pieces.filter(p=>p.status===t);
+    return `<div class="tray ${t==="review"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`;
+  }).join("");
+}
+function renderPiece(){
+  const p=pieces.find(x=>x.id===sel);const el=$("piece");
+  if(!p){el.hidden=true;return}
+  el.hidden=false;
+  const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></header>
+  ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
+  ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
+  <div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
+  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>
+  ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}</div>`).join("")}</div>`:""}`;
+  $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim());
+  $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}decide(p.id,"send_back",n)};
+}
+function renderTeam(){
+  $("team").innerHTML=team.length?team.map(m=>`<div class="mate"><b>${esc(m.th)}</b><small>${esc(m.name)}</small><small class="now">${esc(m.now)}</small></div>`).join(""):`<p class="empty">ยังไม่มีข้อมูลทีม</p>`;
+}
+function renderAll(){renderTally();renderBoard();renderPiece();renderTeam()}
+
+async function decide(id,verdict,note){
+  if(!db){say("sys","บันทึกไม่ได้ตอนนี้ (ยังไม่ได้เชื่อมฐานข้อมูล)");return "error: no db"}
+  const p=pieces.find(x=>x.id===id);if(!p)return "error: piece not found";
+  const at=new Date().toISOString();
+  try{
+    await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
+    await db.doc("pieces/"+id).update({status:verdict==="approve"?"approved":"sent_back",updated:at});
+    const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว ทีมจะรับไปแก้รอบถัดไป";
+    return "ok";
+  }catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
+}
+
+$("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"nearest"})});
+
+function say(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
+let sample=null,busy=false;
+async function ask(q){
+  if(busy||!q)return;
+  say("me",q);
+  if(!sample){say("sys","แชทกับเลขายังใช้ไม่ได้ในหน้านี้ ใช้ปุ่มอนุมัติ/ตีกลับบนการ์ดแทนได้");return}
+  busy=true;const out=say("ai","กำลังคิด...");
+  const ctx=pieces.map(p=>({id:p.id,title:p.title,kind:p.kind,slot:p.slot,status:ST[p.status]||p.status,editorNote:p.editorNote||"",hook:(p.sections||[]).find(s=>/hook/i.test(s.label))?.text||""}));
+  const sys=`คุณคือ "เลขา" ของ northh.fx เทรดเดอร์ swing ที่ทำคอนเทนต์จิตวิทยาการเทรด คุยภาษาไทยแบบเพื่อน สั้น ตรง\nหน้าที่: สรุปงานในบอร์ด ตอบคำถามเรื่องงาน และเมื่อเจ้าของสั่งอนุมัติหรือตีกลับ ให้เรียก tool approve หรือ send_back กับ id ที่ตรงที่สุด (ถามกลับถ้าไม่แน่ใจว่างานไหน) ตอนตีกลับให้เขียนโน้ตถึงทีมให้ชัดว่าต้องแก้อะไรจากคำพูดเจ้าของ\nห้ามแต่งงานหรือสถานะที่ไม่มีในข้อมูล\nงานในบอร์ดตอนนี้ (JSON): ${JSON.stringify(ctx)}`;
+  chat.push({role:"user",content:q});
+  const msgs=[{role:"user",content:sys+"\n\n---\n"+chat[0].content},...chat.slice(1)].slice(-12);
+  if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
+  const tools=[
+    {name:"approve",description:"อนุมัติงานตาม id",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id"]},execute:async i=>decide(String(i.id),"approve",String(i.note||""))},
+    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))}
+  ];
+  try{
+    const r=await sample(msgs,{tools,cache:false,onText:({text})=>{out.textContent=text||"กำลังคิด..."}});
+    out.textContent=r.text;chat.push({role:"assistant",content:r.text});
+  }catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
+  busy=false;
+}
+$("say").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();$("q").value="";ask(q)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.dataset.q)});
+
+renderAll();
+(async()=>{
+  const c=window.claude;if(!c||!c.use){$("board").innerHTML='<p class="empty">เปิดหน้านี้ใน claude.ai เพื่อดูงานของทีม</p>';return}
+  c.use("sample").then(s=>{sample=s}).catch(()=>{});
+  c.use("user").then(async u=>{try{me=u?await u.id():null}catch(e){}}).catch(()=>{});
+  db=await c.use("db").catch(()=>null);
+  if(!db){$("board").innerHTML='<p class="empty">ต้องล็อกอิน claude.ai ก่อนถึงจะเห็นงาน</p>';return}
+  const t=setTimeout(()=>{if(!pieces.length)$("board").innerHTML='<p class="empty">ยังไม่มีงานในบอร์ด หรือโหลดไม่ขึ้น ลองรีเฟรช</p>'},10000);
+  db.collection("pieces").orderBy("order").onSnapshot(s=>{clearTimeout(t);pieces=s.docs.map(d=>({id:d.id,...d.data()}));if(!sel){const r=pieces.find(p=>p.status==="review");sel=r?r.id:null}renderAll()},()=>{clearTimeout(t);$("board").innerHTML='<p class="empty">โหลดงานไม่สำเร็จ</p>'});
+  db.collection("team").orderBy("order").onSnapshot(s=>{team=s.docs.map(d=>d.data());renderTeam()},()=>{});
+  db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece()},()=>{});
+})();
+}
+</script>

@@ -7,7 +7,7 @@ Format: vertical 9:16 Reel for IG + FB, 30-45s, Thai, friend tone, calm pace.
 - Structure: HOOK (0-3s) -> VALUE -> PROOF -> CTA.
 - Hooks used word for word as approved (#1 PICK).
 - No signals, no entries/levels, no P/L, no profit screenshots, no "วินัย", no CPI prediction or news mention.
-- Claim trace: the only research claim is S1 in tasks/briefs.md (if-then plans / implementation intentions), used in Reel A as a concept only: no study name, no year, no numbers on screen. Reel B's proof is logic plus his own story. No other facts.
+- Claim trace: the only research claim is S1 in tasks/briefs.md (if-then plans / implementation intentions), used in Reel A as a concept only: no study name, no year, no numbers on screen. Reel A's spoken line follows the "short version" in tasks/research-if-then.md (meta-analyses: Gollwitzer & Sheeran 2006; Sheeran, Listrom & Gollwitzer 2024, 642 tests) and avoids its "what not to say" list: no "big effect", no "proven for trading", no "removes fear". (Editor fix, 3 Dec.) Reel B's proof is logic plus his own story. No other facts.
 - Lines marked [ใส่เรื่องจริงของคุณ: ...] must come from his real experience. If he has nothing true to say there, cut the row; the reel still works and lands around 35s.
 
 ## Format notes for the designer / editor
@@ -32,7 +32,7 @@ Payoff: you can still feel fear; calm means the decision was made before the fee
 | 8-12s VALUE | ผมว่าไม่ใช่ครับ กลัวก็ยังกลัว ตื่นเต้นก็ยังตื่นเต้น | กลัว ได้ / ตื่นเต้น ได้ | Back to talking head, small shrug, relaxed. |
 | 12-18s VALUE | ที่ต่างกันคือ เราตัดสินใจไว้แล้ว ตั้งแต่ก่อนความรู้สึกจะมา | ตัดสินใจไว้ก่อน ความรู้สึกจะมา | Hands-only: writing a line in his journal before opening the chart. |
 | 18-24s VALUE | พอกราฟวิ่ง ความกลัวมาได้ นั่งข้างๆ เราได้ แต่มันไม่ได้เป็นคนกดปุ่ม | ความรู้สึก ไม่ได้เป็นคนกดปุ่ม | Close-up: hand hovers over the mouse, pauses, pulls back and rests on the desk. |
-| 24-31s PROOF | มีงานวิจัยเรื่องการวางแผนแบบ ถ้าเกิดแบบนี้ แล้วจะทำแบบนี้ ไว้ล่วงหน้า เขาพบว่ามันช่วยให้คนทำตามที่ตั้งใจได้ ดีกว่าแค่ตั้งใจเฉยๆ | แผน "ถ้า... แล้วจะ..." ช่วยให้ทำตามที่ตั้งใจได้ | Journal close-up: handwritten "ถ้า ___ → ___" line. Text overlay in yellow. |
+| 24-31s PROOF | มีงานวิจัยรวมหลายร้อยการทดลอง พบว่าการเขียนแผนแบบ ถ้าเกิดแบบนี้ แล้วจะทำแบบนี้ ไว้ก่อน ช่วยให้คนทำตามที่ตั้งใจได้มากกว่าแค่ตั้งใจเฉยๆ ผลไม่ได้มหัศจรรย์ แต่เจอซ้ำแล้วซ้ำอีก | แผน "ถ้า... แล้วจะ..." ช่วยให้ทำตามที่ตั้งใจได้ | Journal close-up: handwritten "ถ้า ___ → ___" line. Text overlay in yellow. |
 | 31-36s PROOF | [ใส่เรื่องจริงของคุณ: 1-2 ประโยค ช่วงที่คุณยังกลัวหรือใจเต้นตอนกราฟวิ่ง แต่ไม่ได้กด เพราะเขียนไว้แล้วว่าจะทำอะไร เล่าเป็นความรู้สึก ไม่ใช่ตัวเลข เช่น "ผมเองก็ยัง... แต่ตอนนั้นผม..."] | (one short phrase from his story) | Talking head, slower, softer. |
 | 36-43s CTA | ไม่ต้องพยายามไม่รู้สึกนะ ลองเขียนไว้ก่อนแค่ข้อเดียว ว่าถ้ากลัวตอนกราฟวิ่ง เราจะทำอะไร เซฟไว้ แล้วคอมเมนต์บอกหน่อย ตอนเทรดรู้สึกอะไรบ่อยที่สุด | เขียนไว้ก่อน 1 ข้อ: ถ้ากลัว เราจะ ___ / คอมเมนต์: รู้สึกอะไรบ่อยสุด? | Closes the laptop, leans back. Optional last 2s: outdoor white-shirt portrait, natural light, small smile. "northh.fx" bottom corner. |
 
@@ -48,7 +48,7 @@ Record VO in one calm take, then lay b-roll under it. Same timings and same on-s
 | 8-12s | แต่จริงๆ กลัวก็ยังกลัว ตื่นเต้นก็ยังตื่นเต้น | กลัว ได้ / ตื่นเต้น ได้ | Hand on chin, thinking (style.md photo type, as video). |
 | 12-18s | ที่ต่างกันคือ เราตัดสินใจไว้แล้ว ตั้งแต่ก่อนความรู้สึกจะมา | ตัดสินใจไว้ก่อน ความรู้สึกจะมา | Hands writing in journal. |
 | 18-24s | พอกราฟวิ่ง ความกลัวมาได้ นั่งข้างๆ เราได้ แต่มันไม่ได้เป็นคนกดปุ่ม | ความรู้สึก ไม่ได้เป็นคนกดปุ่ม | Hand hovers over mouse, pulls back. |
-| 24-31s PROOF | มีงานวิจัยเรื่องการวางแผนแบบ ถ้าเกิดแบบนี้ แล้วจะทำแบบนี้ ไว้ล่วงหน้า พบว่ามันช่วยให้คนทำตามที่ตั้งใจได้ ดีกว่าแค่ตั้งใจเฉยๆ | แผน "ถ้า... แล้วจะ..." ช่วยให้ทำตามที่ตั้งใจได้ | Journal close-up "ถ้า ___ → ___". |
+| 24-31s PROOF | มีงานวิจัยรวมหลายร้อยการทดลอง พบว่าการเขียนแผนแบบ ถ้าเกิดแบบนี้ แล้วจะทำแบบนี้ ไว้ก่อน ช่วยให้คนทำตามที่ตั้งใจได้มากกว่าแค่ตั้งใจเฉยๆ ผลไม่ได้มหัศจรรย์ แต่เจอซ้ำแล้วซ้ำอีก | แผน "ถ้า... แล้วจะ..." ช่วยให้ทำตามที่ตั้งใจได้ | Journal close-up "ถ้า ___ → ___". |
 | 31-36s PROOF | [ใส่เรื่องจริงของคุณ: same prompt as above] | (one short phrase) | Coffee being made, or him sitting back with hands off the desk. |
 | 36-43s CTA | ไม่ต้องพยายามไม่รู้สึกนะ ลองเขียนไว้ก่อนแค่ข้อเดียว ว่าถ้ากลัวตอนกราฟวิ่ง เราจะทำอะไร เซฟไว้ แล้วคอมเมนต์บอกหน่อย ตอนเทรดรู้สึกอะไรบ่อยที่สุด | เขียนไว้ก่อน 1 ข้อ / คอมเมนต์: รู้สึกอะไรบ่อยสุด? | Laptop closes, cut to outdoor greenery walk. |
 
