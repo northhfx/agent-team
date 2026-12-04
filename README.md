@@ -19,6 +19,7 @@ researcher -> manager (brief) -> hook-writer -> script-writer -> designer | (ree
 ## Structure
 - `.claude/agents/` : the 9 roles: manager, researcher, hook-writer, script-writer, designer, video-editor, editor (head of team), publisher, analyst
 - `team/lessons/` : rules learned from North's feedback, per agent; read before every task, escalated when repeated (README inside)
+- `team/evidence.md` : research evidence pack (source screenshot, evidence card, links) for clips, Office and Notion
 - `team/handoff.md` : how agents hand work to each other (piece folders, piece.json, gates, Office sync)
 - `team/roster.json` : machine-readable roster (ids, Thai names, stage, reads/writes, handoffs) for the AI Office and other tools
 - `pieces/<date>-<slug>/` : one folder per piece; `pieces/_template/` to start one

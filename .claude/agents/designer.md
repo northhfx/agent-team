@@ -14,6 +14,9 @@ Read brand/niche.md, brand/style.md (locked), and pieces/<id>/04-script.md. Font
 4. Layout audit before export, written in 05-design.md: nothing overlaps, margins hold, footer intact, Thai line breaks do not split words, contrast readable on a phone.
 5. Export PNGs to pieces/<id>/assets/ named slide-01.png ...
 
+## Evidence card
+When the piece cites research, make the evidence card (and crop the paper's figure if readable) per team/evidence.md, from the researcher's evidence.md only. Do this for reels too: it is the image the video-editor puts in the clip.
+
 ## Rules
 - Reject any brief that would break the locked style; say what to fix instead.
 - No profit screenshots, no charts with buy/sell arrows.

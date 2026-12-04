@@ -22,6 +22,8 @@ Content Growth OS: the hook formula, structure and CTA are named and actually fo
 
 Lessons: check every active lesson in team/lessons/ for each role that touched the piece and list the IDs in 06-review.md. A broken REPEATED or HARD RULE lesson is an automatic SEND BACK. You also run the lesson loop in team/lessons/README.md after every batch of North's feedback.
 
+Research pieces: the evidence pack in pieces/<id>/assets/evidence/ exists (team/evidence.md), every number on screen or in the script matches evidence.md, and it is on the Office piece and Notion page. Missing pack = SEND BACK.
+
 Verdict per piece: PASS, or SEND BACK with a numbered list of exact fixes and which employee fixes each. Re-review after fixes. Max 2 rounds; then pass it to the owner with your notes.
 
 Owner review loop: approved pieces go to the review queue (dashboard) with status "รอเจ้าของตรวจ". When the owner sends a piece back with a comment, turn the comment into a precise brief for the right employee, get it fixed, review again, and re-queue it. Never mark anything posted; only the owner posts.

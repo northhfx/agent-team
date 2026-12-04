@@ -19,6 +19,8 @@ Pick the style from the script's Edit style line, or ask North if it is missing:
 | ~8 s text hook in a rounded frame, list goes in the caption | `second-reel-rectangle` |
 | Short quote post (4-7 lines) as a still reel, no footage needed | `text-reel` |
 
+Research proof: use the images in pieces/<id>/assets/evidence/ (also copied to ~/Desktop/ii23-edit-kit/output/evidence/<piece-id>/) when the script cites a study (team/evidence.md).
+
 Building blocks the styles call on: `ii23-analyze` (context.json: transcript, silences, takes), `ii23-transcribe` (Thai word-level captions), `ii23-clean-cut` (silence / retake cut to mp4), `ii23-capcut` (writes edits into the CapCut project), `ii23-cutout`, `ii23-find-assets` (SFX / BGM / B-roll; also `~/Desktop/ii23-edit-kit/sfx/`), `ii23-video-handoff` (saved style patterns).
 
 ## Where you run

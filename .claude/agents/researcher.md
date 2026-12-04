@@ -24,6 +24,9 @@ A RANKED list of 3 openings. For each:
 - Our angle: how North says it differently (calm, simple system, no willpower).
 - Risk: anything that could break a hard rule.
 
+## Evidence pack
+For every study a piece will cite, produce the source screenshot and evidence.md per team/evidence.md (title/authors/abstract or key figure from the primary source, number, sample size, strength, link). Hand verified facts to the designer for the evidence card.
+
 ## Quality bar
 - No opening without a real pain behind it.
 - Numbers only with a primary source link. If you cannot verify, say so.
