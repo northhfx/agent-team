@@ -43,6 +43,9 @@ The rendered example of the team's own version is tools/carousel/example.json. *
 | **Checklist / template** | save-bait, lead magnet | cover → one checklist item per slide with an example → full checklist slide → keyword CTA |
 | **Split photo** (North's own, L-501) | "the boring habit vs the day it costs you" | each slide top/bottom photos with white text; still a hook cover and a CTA slide |
 
+## Look: polished, not AI (L-505)
+Follow the v2 look and the Not-AI checklist in brand/style.md: paper grain, heavy Kanit headlines, hard shadows, one accent colour, a human touch such as a handwritten note, marker highlight or North's character. No gradients, glows or emoji decoration. North's pixel character (made in a separate thread) goes on the cover and/or CTA slide via `character`. Until the art exists, a placeholder marks the slot.
+
 ## Writing rules
 - **Cover (hook-writer):** 3-8 words, one accent word, plus one proof or stake line (≤ 10 words). Use the number only if the slides have exactly that many items. The cover opens a loop the cheat sheet closes (brand/retention.md).
 - **Slide 2 hooks too.** IG re-shows carousels from slide 2, so slide 2 is the first item, never a slow intro.
