@@ -8,7 +8,7 @@ pieces/2026-12-07-aplus-checklist/
   01-research.md    researcher: openings, sources, audience pain
   02-brief.md       manager: the one brief everyone works from
   03-hooks.md       hook-writer: 10 written, 3 survivors, 1 pick
-  04-script.md      script-writer: reel script and/or slide beats, CTA, caption
+  04-script.md      script-writer: reel script (spoken lines only) and/or slide beats, CTA, caption
   05-design.md      designer: slide/cover spec + assets/ (carousel, single image)
   05-edit.md        video-editor: edit report (reel, after the owner's rough cut)
   06-review.md      editor: verdicts per round, fixes, final PASS
@@ -58,4 +58,4 @@ The Office (https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E) reads its own dat
 If the artifact tools are not available, the repo files are the source of truth and the next session syncs.
 
 ## Hard lines for every agent
-Read `brand/niche.md` first. Thai, casual, friend to friend. No signals, no profit flex, no invented numbers, no "discipline" preaching. Never post. Never overwrite another agent's file: append a dated section instead.
+Read `team/lessons/all.md` and your own `team/lessons/<id>.md` first (rules from North's feedback; see team/lessons/README.md). Read `brand/niche.md`. Thai, casual, friend to friend. No signals, no profit flex, no invented numbers, no "discipline" preaching. Never post. Never overwrite another agent's file: append a dated section instead.

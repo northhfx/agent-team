@@ -7,7 +7,10 @@ description: Run the northh.fx content team end to end on one piece, from resear
 Input (any of): nothing (= next unshipped slot in tasks/calendar.md), a date, a topic or opening, a format (reel / carousel / single).
 Read team/handoff.md and brand/niche.md first. Use one subagent per role, in order, each reading the piece folder and writing only its own file. Do not do an agent's job yourself.
 
-## 0. Clear the inbox
+## 0. Lessons first
+Every agent reads team/lessons/all.md and its own lessons file before working (team/lessons/README.md).
+
+## 0b. Clear the inbox
 If the Office artifact tools are available, read `feedback` where handled=false. Any sent-back piece is fixed first: editor turns the note into a fix brief, the right agent fixes, editor re-reviews.
 
 ## 1. Plan (manager)

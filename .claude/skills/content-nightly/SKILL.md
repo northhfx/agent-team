@@ -20,6 +20,9 @@ Check the Thai time (Asia/Bangkok) and do the matching shift.
 3. Instagram saved posts (night shift only, only if the built-in browser tools are available): open https://www.instagram.com/<North's username>/saved/ in North's signed-in built-in browser, open the collection named in tasks/calendar.md line `IG saved collection:` (default: the newest saved posts, up to 20). For each post not already in `refs`, add {type: "link", url, from: "ig_saved", at, used: false, note: one line on the hook/format}. Read only; never like, comment, unsave or follow. If the browser is unreachable or not signed in, skip and say so in the summary.
 4. If the Office db or Notion is unreachable, say so in the run summary and continue with what works. Never guess approvals.
 
+## Every run, last step before the summary: learn
+Editor runs the lesson loop in team/lessons/README.md over every feedback doc without `distilled: true` (send_back and approve, Office auto-fixed ones too): distill into team/lessons/*.md, bump repeats, promote 3x lessons to HARD RULE in the agent file, mirror active lessons to the Office `lessons` collection {id, agent, rule, why, seen, status, updated}, set distilled=true. Name new or escalated lessons in the summary.
+
 ## Night shift (01:00-05:59 Thai): produce
 - First read the Notion tracker: count Ready to Record. If 6+ reels are waiting to be filmed, tonight's pieces are carousels, single posts or text reels only (no filming). Mention the backlog in the summary.
 - Target: **3 new pieces** for North's morning review (override: a number in tasks/calendar.md line `Nightly target: N`).
