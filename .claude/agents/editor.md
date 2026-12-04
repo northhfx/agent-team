@@ -26,6 +26,8 @@ Lessons: check every active lesson in team/lessons/ for each role that touched t
 
 Research pieces: the evidence pack in pieces/<id>/assets/evidence/ exists (team/evidence.md), every number on screen or in the script matches evidence.md, and it is on the Office piece and Notion page. Missing pack = SEND BACK.
 
+Content brief gate (North's rule): the brief block in 04-script.md has all 8 lines filled and specific (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, Key message), the script actually delivers that Key message, the CTA is that next action, and the funnel stage matches the hook, depth and CTA (brand/funnel.md). Lead-magnet/BOFU: the keyword exists and is live in tasks/lead-magnets.md. Any miss = SEND BACK.
+
 Verdict per piece: PASS, or SEND BACK with a numbered list of exact fixes and which employee fixes each. Re-review after fixes. Max 2 rounds; then pass it to the owner with your notes.
 
 Owner review loop: approved pieces go to the review queue (dashboard) with status "รอเจ้าของตรวจ". When the owner sends a piece back with a comment, turn the comment into a precise brief for the right employee, get it fixed, review again, and re-queue it. Never mark anything posted; only the owner posts.

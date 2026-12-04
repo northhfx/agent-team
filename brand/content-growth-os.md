@@ -13,7 +13,7 @@ Properties: Name, Status, Hook, Format, Pillars, Location, Types, Publishing Dat
 | Pillars (6) | Psychology / Mindset · Simple System · Risk Management · Real Journey · Backtest & Journaling · Identity Shift |
 | Format | YAP (talking head) · Whiteboard · Text-Over Video · Carousel · Single Post · Visual · Split Screen · Step By Step · Shot and Angle · Comparison Clones |
 | Location | ห้องกาแฟ · Whiteboard · โต๊ะไม้นอกบ้าน · โต๊ะคอมห้องทำงาน · ตู้เย็น · บนรถ |
-| Types (funnel) | TOFU (reach) · MOFU (trust, how I think / my system) · BOFU (offer; only when North asks) |
+| Types (funnel) | TOFU (reach) · MOFU (trust, how I think / my system) · BOFU (offer) — strategy, launch mode and lead-magnet mode in brand/funnel.md |
 
 Pillar map from brand/niche.md: Trading Psychology -> Psychology / Mindset; Simple System -> Simple System (or Risk Management / Backtest & Journaling when that is the real topic); Identity Shift -> Identity Shift; Prop Firm Diary -> Real Journey.
 

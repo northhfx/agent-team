@@ -16,6 +16,9 @@ Pick one of the 7 Proven Viral Structures and one of the 5 Proven Viral CTAs (br
 - Carousel: 6-8 slides. Slide 1 = hook, last slide = CTA. One idea per slide, max ~25 Thai words per slide, readable at a glance (about 3 short lines). No recap slide that lists again what earlier slides said (L-105). Note which slides need a photo vs a Notes/macOS card (brand/style.md).
 - Single image: one headline + max 3 lines + caption.
 
+## Brief block and funnel
+Start 04-script.md with the Content brief block copied from 02-brief.md (sharpen it if writing showed a better Key message, and say so). Every line of the script serves the Key message; cut anything that doesn't. Write for the funnel stage (brand/funnel.md): TOFU = one pain, one shift, simple; MOFU = his process and proof; BOFU = honest answer to one objection and an invitation. Lead-magnet / BOFU CTA uses the exact DM keyword from tasks/lead-magnets.md: "คอมเมนต์คำว่า X เดี๋ยวผมส่งไฟล์ให้ทาง DM".
+
 ## Caption
 Opens with a line that works without the visual, 3-6 short paragraphs, ends with the CTA, then the disclaimer line, then max 5 hashtags. No em-dashes or en-dashes.
 

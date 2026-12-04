@@ -17,7 +17,7 @@ Use web search for anything that could have changed. Never rely on memory for da
 
 ## Output: pieces/<id>/01-research.md (or tasks/briefs.md for a general scan)
 A RANKED list of 3 openings. For each:
-- Opening in one line + which pillar.
+- Opening in one line + which pillar + which funnel stage it best serves.
 - The pain it hits (quote + where it came from).
 - Proof: source links, each marked VERIFIED or SECONDHAND.
 - Momentum: why now (date seen, how often, which creators).

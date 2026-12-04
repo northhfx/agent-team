@@ -22,7 +22,7 @@ One page per piece. Before creating, query the tracker for the piece title; if i
 | Format | edit-origin / freeze-mindset -> `YAP`; edit-drawing / whiteboard -> `Whiteboard`; text-reel / second-reel-rectangle -> `Text-Over Video`; carousel -> `Carousel`; single image -> `Single Post` |
 | Pillars | one of the 6 (map in brand/content-growth-os.md) |
 | Location | from the script's Location line; ตู้เย็น for freeze-mindset; empty if unsure |
-| Types | TOFU / MOFU from the brief; BOFU only if North asked |
+| Types | the brief's funnel stage (TOFU / MOFU / BOFU); BOFU only in launch or lead-magnet mode or when North asked |
 | Publishing Date | calendar slot date; empty for bank pieces |
 | Filming Date | leave empty (North sets it) |
 
@@ -30,7 +30,7 @@ One page per piece. Before creating, query the tracker for the piece title; if i
 Use the tracker template from brand/content-growth-os.md, filled in Thai:
 - Reference: sources from 01-research.md
 - Notes: `team: pieces/<id>` · Edit style · Hook formula · Structure · CTA formula
-- Topic Idea, the "คลิปนี้ทำให้ใคร" block, Hook (+ on-screen text), Story as Context / Conflict / Turning Point / Resolution with the spoken lines under each, Call To Action, Caption.
+- Topic Idea, the full Content brief block (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, **Key message**), funnel stage and DM keyword if any, Hook (+ on-screen text), Story as Context / Conflict / Turning Point / Resolution with the spoken lines under each, Call To Action, Caption.
 - Carousels: Story = slide text, one bullet per slide; link the exported slides.
 - Research pieces: a "หลักฐานงานวิจัย" heading with the evidence images attached (file upload) and their links (team/evidence.md).
 - If the Office added a "พร้อมโพสต์ (คนเตรียมโพสต์)" section, add it at the end.
