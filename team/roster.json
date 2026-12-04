@@ -1,0 +1,131 @@
+{
+  "team": "northh.fx content team",
+  "version": 2,
+  "pipeline": ["research", "idea", "hook", "script", "produce", "review", "owner", "publish", "learn"],
+  "agents": [
+    {
+      "id": "manager",
+      "th": "ผู้จัดการ",
+      "role": "Runs the calendar and routes every handoff",
+      "stage": "plan",
+      "order": 0,
+      "color": "#6B7A8F",
+      "reads": ["tasks/calendar.md", "pieces/*/piece.json"],
+      "writes": ["tasks/calendar.md", "pieces/<id>/piece.json"],
+      "handsOffTo": ["researcher", "hook-writer"]
+    },
+    {
+      "id": "researcher",
+      "th": "นักวิจัย",
+      "role": "Finds what to make: rising topics, competitor wins, audience pains, verified facts",
+      "stage": "research",
+      "order": 1,
+      "color": "#4F8A8B",
+      "reads": ["brand/niche.md", "tasks/learnings.md"],
+      "writes": ["pieces/<id>/01-research.md", "tasks/briefs.md"],
+      "handsOffTo": ["manager"]
+    },
+    {
+      "id": "manager",
+      "th": "ผู้จัดการ",
+      "role": "Picks one opening and writes the brief",
+      "stage": "idea",
+      "order": 2,
+      "color": "#6B7A8F",
+      "reads": ["pieces/<id>/01-research.md"],
+      "writes": ["pieces/<id>/02-brief.md"],
+      "handsOffTo": ["hook-writer"],
+      "alias": true
+    },
+    {
+      "id": "hook-writer",
+      "th": "นักเขียนฮุก",
+      "role": "Owns the first two seconds",
+      "stage": "hook",
+      "order": 3,
+      "color": "#D08C60",
+      "reads": ["pieces/<id>/02-brief.md", "brand/niche.md"],
+      "writes": ["pieces/<id>/03-hooks.md"],
+      "handsOffTo": ["script-writer"]
+    },
+    {
+      "id": "script-writer",
+      "th": "นักเขียนสคริปต์",
+      "role": "Turns the brief and chosen hook into a reel script, slide beats and caption",
+      "stage": "script",
+      "order": 4,
+      "color": "#B5838D",
+      "reads": ["pieces/<id>/02-brief.md", "pieces/<id>/03-hooks.md"],
+      "writes": ["pieces/<id>/04-script.md"],
+      "handsOffTo": ["designer", "editor"]
+    },
+    {
+      "id": "designer",
+      "th": "ดีไซเนอร์",
+      "role": "Carousels, single images, covers on the locked brand style",
+      "stage": "produce",
+      "order": 5,
+      "color": "#8E7DBE",
+      "reads": ["pieces/<id>/04-script.md", "brand/style.md"],
+      "writes": ["pieces/<id>/05-design.md", "pieces/<id>/assets/"],
+      "handsOffTo": ["editor"]
+    },
+    {
+      "id": "video-editor",
+      "th": "ฝ่ายตัดต่อ",
+      "role": "Finishes the owner's CapCut rough cut against the approved script (runs on the owner's Mac)",
+      "stage": "produce",
+      "order": 6,
+      "color": "#5C7AEA",
+      "reads": ["pieces/<id>/04-script.md"],
+      "writes": ["pieces/<id>/05-edit.md"],
+      "handsOffTo": ["editor"],
+      "runsOn": "owner-mac"
+    },
+    {
+      "id": "editor",
+      "th": "หัวหน้าทีม (บก.)",
+      "role": "Quality gate: reviews every piece, sends back with exact fixes, queues for the owner",
+      "stage": "review",
+      "order": 7,
+      "color": "#2F4858",
+      "reads": ["pieces/<id>/*"],
+      "writes": ["pieces/<id>/06-review.md", "pieces/<id>/piece.json"],
+      "handsOffTo": ["owner", "publisher"]
+    },
+    {
+      "id": "publisher",
+      "th": "ฝ่ายโพสต์",
+      "role": "Per-platform packaging and posting checklist; the owner hits post",
+      "stage": "publish",
+      "order": 8,
+      "color": "#55A630",
+      "reads": ["pieces/<id>/04-script.md", "pieces/<id>/06-review.md"],
+      "writes": ["pieces/<id>/07-publish.md", "tasks/calendar.md"],
+      "handsOffTo": ["analyst"]
+    },
+    {
+      "id": "analyst",
+      "th": "นักวิเคราะห์",
+      "role": "Reads results 48h and 7d after posting and turns them into learnings and new briefs",
+      "stage": "learn",
+      "order": 9,
+      "color": "#E9C46A",
+      "reads": ["pieces/<id>/07-publish.md"],
+      "writes": ["pieces/<id>/08-results.md", "tasks/learnings.md"],
+      "handsOffTo": ["researcher"]
+    }
+  ],
+  "statuses": {
+    "planned": "อยู่ในปฏิทิน ยังไม่เริ่ม",
+    "in_progress": "มีคนกำลังทำ (ดู stage และ owner)",
+    "editor": "รอหัวหน้าทีมตรวจ",
+    "sent_back": "ถูกตีกลับ กำลังแก้",
+    "review": "รอเจ้าของตรวจ",
+    "approved": "เจ้าของอนุมัติ",
+    "waiting_owner": "รอเจ้าของถ่าย/ตัดเบื้องต้น/ส่งข้อมูล",
+    "ready": "แพ็กโพสต์พร้อม รอเจ้าของกดโพสต์",
+    "posted": "โพสต์แล้ว (เจ้าของยืนยัน)",
+    "measured": "เก็บผลแล้ว"
+  }
+}
