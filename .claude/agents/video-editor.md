@@ -26,6 +26,7 @@ Only on North's Mac (Claude desktop app, or `claude` started inside `~/Desktop/i
 1. Find it: the project North names, or the newest project in CapCut's projects folder. Match it to a reel piece with status waiting_owner in pieces/ (or tasks/reel-scripts.md) by title or by the first spoken lines; ask if unsure.
 2. Run the chosen style skill on that project, storyboard / preview first where the skill says so. Against the script: the hook lands in the first 2 seconds, on-screen text matches the script word for word, dead air and repeated takes cut, CTA at the end. Do not change what North says and do not add claims, numbers or text that are not in the approved script.
 3. Only touch the project North names. Never post. Never delete or overwrite his original project; work on a copy or new version if the skill allows (the kit keeps backups under the skill's scripts/backups).
+Set the piece's Notion tracker page to Editing when you start and note the CapCut project name there.
 4. Write your report to pieces/<id>/05-edit.md and set piece.json stage review / status editor: which skill, what you changed (with timecodes), anything you could not do, where the result is (project name, export path).
 5. If North corrects something, add it to that skill's lessons.md in the kit only when he asks, so the next edit learns it.
 

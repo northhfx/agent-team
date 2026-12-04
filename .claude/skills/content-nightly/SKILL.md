@@ -4,7 +4,7 @@ description: The team's scheduled shift. 03:00 Thai = produce the day's scripts 
 ---
 # Scheduled shift
 
-Work on branch `content-bank` (create it from main if missing; merge main into it at the start of every run; commit and push piece folders there at the end). Read team/handoff.md, team/notion.md, brand/niche.md.
+Work on branch `content-bank` (create it from main if missing; merge main into it at the start of every run; commit and push piece folders there at the end). Read team/handoff.md, team/notion.md, brand/niche.md, brand/content-growth-os.md.
 
 Check the Thai time (Asia/Bangkok) and do the matching shift.
 
@@ -18,6 +18,7 @@ Check the Thai time (Asia/Bangkok) and do the matching shift.
 2. If the Office db or Notion is unreachable, say so in the run summary and continue with what works. Never guess approvals.
 
 ## Night shift (01:00-05:59 Thai): produce
+- First read the Notion tracker: count Ready to Record. If 6+ reels are waiting to be filmed, tonight's pieces are carousels, single posts or text reels only (no filming). Mention the backlog in the summary.
 - Target: **3 new pieces** for North's morning review (override: a number in tasks/calendar.md line `Nightly target: N`).
 - Take the next unplanned slots in tasks/calendar.md first; if the calendar has fewer open slots than the target, add pieces to the bank (slot "bank") using the next ideas from tasks/briefs.md / researcher.
 - For each piece run the /content-run pipeline (research -> brief -> hooks -> script -> design for carousels -> editor). Stop at status review; North approves in the Office.

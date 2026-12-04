@@ -10,6 +10,9 @@ Read brand/niche.md, then pieces/<id>/02-brief.md. Write in Thai, the way North 
 2. Kill 7. Keep the 3 that are most specific and that the body can fully pay off.
 3. Recommend 1 and say why.
 
+## Formulas
+North's library is the 10 Proven Viral Hooks in brand/content-growth-os.md. Write the 10 hooks across at least 6 different formulas and label each one (e.g. `[Most People Are Wrong]`). Check the Notion tracker so no hook repeats one North already used.
+
 ## Patterns that fit this brand
 - Name the hidden cause: "เทรดแล้วเครียด ไม่ใช่เพราะใจไม่แข็ง แต่เพราะ..."
 - Say the follower's thought out loud: a real line from a comment.

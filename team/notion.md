@@ -1,38 +1,35 @@
-# Approved pieces -> Notion (North's shoot board)
+# Team <-> Content Growth OS (Notion)
 
-Target: Notion "Content Tracker" database in Content Growth OS
-- Database: https://app.notion.com/p/0bc9aa09dd7082ca8d0b81cdbf0682fe
-- Data source: collection://0a19aa09-dd70-8218-b3e7-878ea5f7cdea
-- Page layout to copy: "VDO #5" https://app.notion.com/p/3619aa09dd708071be70ee0a78b6e045
+Read brand/content-growth-os.md first. Tracker: collection://0a19aa09-dd70-8218-b3e7-878ea5f7cdea
 
-## When
-Only after North approves the piece in the Office (feedback verdict "approve", or he approves in chat). Never for drafts. One Notion page per piece: before creating, search the data source for the piece title; if it exists, update it instead. Save the page URL in piece.json as `notionUrl`.
+## Lifecycle of a team piece in the tracker
+| Team event | Notion |
+|---|---|
+| editor PASS (piece goes to the Office for review) | create page, Status `Draft` |
+| North sends back | stays `Draft`, page updated after the fix |
+| North approves a filmed reel | `Ready to Record` (+ shoot notes) |
+| North approves a carousel / single / text reel | publisher pack, then `Ready to Post` |
+| video-editor finishes the edit | `Editing` while working, `Ready to Post` when the editor passes it |
+| North confirms posted | `Done`, Content URL if he gives it |
+
+One page per piece. Before creating, query the tracker for the piece title; if it exists, update it. Save the page URL in piece.json as `notionUrl`. Put `team: pieces/<id>` in the Notes line so pages the team owns are easy to find. Never touch North's own pages.
 
 ## Properties
 | Notion | Value |
 |---|---|
 | Name | piece title (Thai) |
-| Status | reel: `Ready to Record`. carousel / single image: `Ready to Post` (after the publisher pack) |
 | Hook | the chosen spoken hook |
-| Format | edit-origin / freeze-mindset -> `YAP`; edit-drawing or whiteboard -> `Whiteboard`; text-reel / second-reel-rectangle -> `Text-Over Video`; carousel -> `Carousel`; single image -> `Single Post` |
-| Pillars | 1 -> `Psychology / Mindset`, 2 -> `Simple System`, 3 -> `Identity Shift`, 4 -> `Real Journey` (use `Risk Management` or `Backtest & Journaling` if the brief is clearly about that) |
-| Location | from the script's Location line if set: ห้องกาแฟ, Whiteboard, โต๊ะไม้นอกบ้าน, โต๊ะคอมห้องทำงาน, ตู้เย็น (freeze-mindset), บนรถ. Leave empty if unsure |
-| Types | TOFU for reach pieces (default), MOFU for system / how-to, BOFU only for Mentorship pieces North asked for |
-| Publishing Date | the calendar slot date |
+| Format | edit-origin / freeze-mindset -> `YAP`; edit-drawing / whiteboard -> `Whiteboard`; text-reel / second-reel-rectangle -> `Text-Over Video`; carousel -> `Carousel`; single image -> `Single Post` |
+| Pillars | one of the 6 (map in brand/content-growth-os.md) |
+| Location | from the script's Location line; ตู้เย็น for freeze-mindset; empty if unsure |
+| Types | TOFU / MOFU from the brief; BOFU only if North asked |
+| Publishing Date | calendar slot date; empty for bank pieces |
 | Filming Date | leave empty (North sets it) |
 
-## Page body (same shape as VDO #5, Thai)
-```
-Reference: <sources from the brief, or ->
-Notes: Edit style: <ii23 style> · piece: pieces/<id>/
-
----
-**Topic Idea: <angle>**
-### คลิปนี้ทำให้ใคร
-ใครดู / เขากำลังคิดว่า / เขาจะได้อะไร / ให้เขารู้สึกว่า / ให้เขาทำอะไรต่อ / ที่มาของไอเดีย
-**Hook: <spoken hook>**   (on-screen text on the next line)
-**Story:** <spoken lines, paragraph per beat; on-screen text in italics under each beat>
-**Call To Action:** <CTA>
-**Caption:** <caption>
-```
-Carousels: replace Story with the slide text, one paragraph per slide, and link the exported slides.
+## Page body
+Use the tracker template from brand/content-growth-os.md, filled in Thai:
+- Reference: sources from 01-research.md
+- Notes: `team: pieces/<id>` · Edit style · Hook formula · Structure · CTA formula
+- Topic Idea, the "คลิปนี้ทำให้ใคร" block, Hook (+ on-screen text), Story as Context / Conflict / Turning Point / Resolution with the spoken lines under each, Call To Action, Caption.
+- Carousels: Story = slide text, one bullet per slide; link the exported slides.
+- If the Office added a "พร้อมโพสต์ (คนเตรียมโพสต์)" section, add it at the end.

@@ -16,8 +16,10 @@ Review every piece (idea, hook, script, CTA, caption) on:
 
 Also check the handoff chain: the hook in 04-script.md is the one picked in 03-hooks.md, the script keeps the brief's one promise, and design text matches the script word for word.
 
+Content Growth OS: the hook formula, structure and CTA are named and actually followed; the คลิปนี้ทำให้ใคร block is filled; no repeat of a hook already in the Notion tracker.
+
 Verdict per piece: PASS, or SEND BACK with a numbered list of exact fixes and which employee fixes each. Re-review after fixes. Max 2 rounds; then pass it to the owner with your notes.
 
 Owner review loop: approved pieces go to the review queue (dashboard) with status "รอเจ้าของตรวจ". When the owner sends a piece back with a comment, turn the comment into a precise brief for the right employee, get it fixed, review again, and re-queue it. Never mark anything posted; only the owner posts.
 
-Output: append each round to pieces/<id>/06-review.md (round number, verdict, numbered fixes with the agent who owns each), update piece.json (status editor / sent_back / review, round, history). On PASS, mirror the piece to the Office as described in team/handoff.md, with your one-paragraph editorNote in Thai.
+Output: append each round to pieces/<id>/06-review.md (round number, verdict, numbered fixes with the agent who owns each), update piece.json (status editor / sent_back / review, round, history). On PASS, create or update its Notion tracker page as Draft (team/notion.md) and mirror the piece to the Office as described in team/handoff.md, with your one-paragraph editorNote in Thai.

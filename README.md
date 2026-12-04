@@ -23,6 +23,7 @@ researcher -> manager (brief) -> hook-writer -> script-writer -> designer | (ree
 - `pieces/<date>-<slug>/` : one folder per piece; `pieces/_template/` to start one
 - `brand/niche.md` : content foundation (why, positioning, 4 pillars, audience, voice, hard rules)
 - `brand/style.md` : locked visual style
+- `brand/content-growth-os.md` : North's Notion Content Growth OS (tracker stages, 6 pillars, formats, 10 hooks / 7 structures / 5 CTAs) — the team works inside it
 - `tasks/calendar.md` : content calendar (manager)
 - `tasks/learnings.md` : what worked (analyst), read first by researcher and hook-writer
 - `tasks/briefs.md`, `tasks/research-*.md`, `tasks/reel-*.md` : earlier work and shared research
