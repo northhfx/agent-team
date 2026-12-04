@@ -394,12 +394,12 @@ function renderTally(){
 }
 function renderBoard(){
   $("board").innerHTML=TRAYS.map(t=>{const list=pieces.filter(p=>p.status===t);
-    return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
+    return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}${p.notionUrl?" · Notion":""}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
 }
 function renderPiece(){
   const p=pieces.find(x=>x.id===sel),el=$("piece");if(!p){el.hidden=true;return}el.hidden=false;
   const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></header>
+  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span style="display:flex;gap:8px;align-items:center">${/^https:\/\//.test(p.notionUrl||"")?`<a class="tag" href="${esc(p.notionUrl)}" target="_blank" rel="noopener">เปิดใน Notion</a>`:""}<span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></span></header>
   ${stagesHtml(p)}
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
