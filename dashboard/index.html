@@ -165,10 +165,86 @@ aside .log{min-height:280px}
 .fun{display:inline-block;font:800 10px/1 "DM Sans",sans-serif;letter-spacing:.06em;padding:3px 6px;border-radius:5px;background:var(--lavbg);color:var(--lav);margin-right:6px;vertical-align:2px}
 .km{display:block;font-size:13px;line-height:1.4;color:var(--ink);opacity:.8;margin:2px 0}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.cframe{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:10px;border:1px solid var(--line);position:relative;background:#f6f3ee;container-type:inline-size}
 .slides figure{margin:0;flex:0 0 min(320px,80%);scroll-snap-align:start}
 .slides img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--panel)}
 .slides figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+/* carousel slide preview (scoped copy of tools/carousel/carousel.html) */
+.cv{--p:#5e17eb;--lp:#ad7af8;--pl:#efe6ff;--y:#eabf41;--bg:#f6f3ee;--ink:#141414;--g:#6b6b6b;--line:#e2ddd5;--dark:#16121f}
+.cv *{box-sizing:border-box}
+.cv{margin:0;font-family:"DM Sans","Noto Sans Thai",sans-serif;color:var(--ink)}
+.cv .s{position:relative;width:var(--w);height:var(--h);background:var(--bg);overflow:hidden;padding:84px 88px}
+.cv .s.dark{background:var(--dark);color:#fff}
+.cv .top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.cv .tag{display:inline-flex;align-items:center;gap:12px;border:3px solid var(--ink);border-radius:999px;padding:6px 24px;font:800 26px "DM Sans","Noto Sans Thai";letter-spacing:.04em}
+.cv .tag:before{content:"";width:14px;height:14px;border-radius:50%;border:4px solid var(--p)}
+.cv .dark .tag{border-color:#fff}
+.cv .series{font:600 28px "DM Sans","Noto Sans Thai";color:var(--g)}
+.cv .dots{display:flex;gap:8px}
+.cv .dots i{width:18px;height:18px;border-radius:4px;background:var(--line)}
+.cv .dots i.on{background:var(--p)}
+.cv .dark .dots i{background:#3a3346}
+.cv .dark .dots i.on{background:var(--y)}
+.cv .foot{position:absolute;left:88px;right:88px;bottom:64px;display:flex;justify-content:space-between;font:700 28px "DM Sans","Noto Sans Thai"}
+.cv .foot .n{font-weight:400;color:var(--g)}
+.cv .dark .foot .n{color:#aaa}
+.cv .a{color:var(--p)}
+.cv .dark .a{color:var(--y)}
+.cv .hl{background:var(--p);color:#fff;padding:0 .18em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cv .dark .hl{background:var(--y);color:var(--dark)}
+.cv .u{text-decoration:underline;text-decoration-color:var(--p);text-decoration-thickness:8px;text-underline-offset:10px}
+.cv .cover .mid{position:absolute;left:88px;right:88px;top:50%;transform:translateY(-52%)}
+.cv .cover h1{font:800 var(--hs,112px)/1.22 "Noto Sans Thai","DM Sans";margin:0;letter-spacing:-.01em}
+.cv .cover .sub{font:600 44px/1.45 "Noto Sans Thai","DM Sans";margin:44px 0 0;color:var(--g)}
+.cv .dark.cover .sub{color:#cfcfcf}
+.cv .cover .center{text-align:center}
+.cv .point .body{position:absolute;left:88px;right:88px;top:200px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+.cv .num{font:800 120px/1 "DM Sans";color:var(--p);margin:0 0 10px}
+.cv .point h2{font:800 var(--hs,86px)/1.25 "Noto Sans Thai","DM Sans";margin:0}
+.cv .rule{display:flex;align-items:center;gap:22px;margin:34px 0 40px;font:600 30px "Noto Sans Thai","DM Sans";color:var(--g)}
+.cv .rule:before,.cv .rule:after{content:"";flex:1;height:2px;background:var(--line)}
+.cv .lines p{font:400 46px/1.55 "Noto Sans Thai","DM Sans";margin:0 0 18px}
+.cv .lines p b{font-weight:800}
+.cv .row{display:flex;gap:28px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:26px;padding:36px 38px;margin-bottom:26px}
+.cv .row .ic{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px "DM Sans"}
+.cv .row.best{border:4px solid var(--p);background:#fbf9ff}
+.cv .row.best .ic{background:var(--p)}
+.cv .row .lab{font:800 28px "DM Sans","Noto Sans Thai";margin:2px 0 6px;letter-spacing:.03em}
+.cv .row.best .lab{color:var(--p)}
+.cv .row .tx{font:400 44px/1.5 "Noto Sans Thai","DM Sans";margin:0}
+.cv .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:20px}
+.cv .cols h4{font:800 30px "Noto Sans Thai","DM Sans";margin:0 0 18px;padding-bottom:14px;border-bottom:3px solid var(--line)}
+.cv .cols h4.a{border-color:var(--p)}
+.cv .cols p{font:400 38px/1.5 "Noto Sans Thai","DM Sans";margin:0}
+.cv .list h2{font:800 var(--hs,80px)/1.25 "Noto Sans Thai","DM Sans";margin:150px 0 60px;text-align:center}
+.cv .li{display:flex;justify-content:space-between;gap:30px;font:400 44px/1.4 "Noto Sans Thai","DM Sans";padding:34px 0;border-bottom:2px solid var(--line)}
+.cv .li b{font-weight:800;color:var(--p);white-space:nowrap}
+.cv .dark .li{border-color:#3a3346}
+.cv .dark .li b{color:var(--y)}
+.cv .box{margin-top:30px;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff}
+.cv .box .bar{display:flex;gap:10px;align-items:center;padding:14px 20px;border-bottom:3px solid var(--ink);font:800 26px "Noto Sans Thai","DM Sans"}
+.cv .box .bar i{width:16px;height:16px;border-radius:50%;background:var(--line)}
+.cv .box .bar i:first-child{background:var(--p)}
+.cv .box img{display:block;width:100%;height:var(--bh,420px);object-fit:cover}
+.cv .ph{height:var(--bh,420px);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:600 34px/1.4 "Noto Sans Thai","DM Sans";color:var(--g);background:repeating-linear-gradient(45deg,#f2eee8,#f2eee8 18px,#ebe6de 18px,#ebe6de 36px)}
+.cv .split{padding:0}
+.cv .split .half{position:relative;height:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 80px;background:#555 center/cover}
+.cv .split .half:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
+.cv .split .half.darkp:after{background:rgba(20,8,40,.55)}
+.cv .split .half p{position:relative;z-index:1;color:#fff;font:800 60px/1.35 "Noto Sans Thai","DM Sans";margin:0;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.cv .split .phl{position:absolute;left:24px;top:20px;z-index:1;font:600 24px "Noto Sans Thai";color:rgba(255,255,255,.75)}
+.cv .split .foot{color:#fff;bottom:28px}
+.cv .split .foot .n{color:#eee}
+.cv .cta .mid{position:absolute;left:88px;right:88px;top:50%;transform:translateY(-50%);text-align:center}
+.cv .cta .pre{font:800 50px/1.4 "Noto Sans Thai","DM Sans";margin:0}
+.cv .cta .kw{font:800 170px/1.15 "Noto Sans Thai","DM Sans";margin:30px 0}
+.cv .cta .post{font:400 42px/1.5 "Noto Sans Thai","DM Sans";margin:0;color:#cfcfcf}
+.cv .s:not(.dark).cta .post{color:var(--g)}
+.cv .cta .bar2{width:120px;height:6px;background:var(--p);margin:50px auto 0;border-radius:3px}
+.cv .dark.cta .bar2{background:var(--y)}
+.cv .swipe{font:800 30px "Noto Sans Thai","DM Sans";color:var(--p)}
+.cframe .cv{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0;transform:scale(calc(100cqw / 1080px))}
 </style>
 
 <div class="band">
@@ -439,6 +515,7 @@ function renderPiece(){
   ${(p.status==="approved"||p.status==="ready")&&!p.notionUrl?`<p class="note">จะขึ้น Notion ภายในรอบ ${esc(nextShift(SYNCS))}</p>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
   ${slidesHtml(p.slides)}
+  ${specHtml(p.carouselSpec,(p.slides||[]).some(x=>x&&x.assetId))}
   ${evidenceHtml(p.evidence)}
   ${refsHtml(p.refs)}
   ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้ (ลากภาพหรือวางภาพตรงนี้ได้)"></textarea>
@@ -521,7 +598,7 @@ ${RULES}
 ${lessonsFor("script-writer","hook-writer","editor")}
 งาน: ${p.title} (${p.kind} · ${p.pillar} · ${p.slot})
 โน้ตจากเจ้าของ: ${note}
-เนื้อหาเดิม (JSON): ${JSON.stringify(p.sections||[])}
+เนื้อหาเดิม (JSON): ${JSON.stringify(p.sections||[])}${p.carouselSpec?`\n${CAROUSEL}\n${SPECDOC}\nspec สไลด์เดิม (JSON): ${JSON.stringify(p.carouselSpec)}\nให้ส่ง "spec" ฉบับแก้กลับมาด้วย`:""}
 
 ตอบเป็น JSON อย่างเดียว ไม่มีข้อความอื่น รูปแบบ:
 {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ภาษาไทยว่าแก้อะไรตามโน้ต และมีอะไรที่เจ้าของควรเช็กเอง"}
@@ -529,7 +606,9 @@ ${lessonsFor("script-writer","hook-writer","editor")}
   try{
     const j=await sample.json([{role:"user",content:prompt+(blobs.length?`\n\nเจ้าของแนบภาพประกอบโน้ตมา ${blobs.length} ภาพ (แนบอยู่กับข้อความนี้) ดูภาพให้เข้าใจว่าเจ้าของหมายถึงอะไร แล้วแก้ตามนั้น`:"")}],{cache:false,modelTier:"complex",...(blobs.length?{images:blobs}:{})})||{};
     if(!Array.isArray(j.sections)||!j.sections.length)throw {code:"bad_output"};
-    const secs=j.sections.map(x=>({label:String(x.label||""),text:String(x.text||"")})).filter(x=>x.text);
+    let secs=j.sections.map(x=>({label:String(x.label||""),text:String(x.text||"")})).filter(x=>x.text);
+    const nspec=p.carouselSpec&&j.spec&&Array.isArray(j.spec.slides)&&j.spec.slides.length>=3?j.spec:null;
+    if(nspec){secs=secs.map(x=>/^script$/i.test(x.label)?{label:x.label,text:specText(nspec)}:x);try{await db.doc("pieces/"+id).update({carouselSpec:nspec,slides:[]})}catch(e){}}
     await db.doc("pieces/"+id).update({sections:secs,editorNote:"แก้ตามที่คุณตีกลับแล้ว: "+String(j.editorNote||""),status:"review",updated:new Date().toISOString()});
     if(fbId)try{await db.doc("feedback/"+fbId).update({handled:true,fixedBy:"office-auto"})}catch(e){}
     setTeam("editor","ตรวจงานที่แก้แล้ว ส่ง "+p.title+" กลับให้คุณ");setTeam("script-writer","แก้ "+p.title+" ตามโน้ตเสร็จแล้ว");
@@ -566,6 +645,40 @@ function nextShift(list=SYNCS){const SHIFTS=list;const p=new Intl.DateTimeFormat
 const pend={brief:[],chat:[],fb:[]},MAXI=4;
 const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
 const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
+/* in-page carousel preview, same layouts as tools/carousel/carousel.html */
+
+const cmd=x=>esc(x).replace(/==(.+?)==/g,'<span class="hl">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="u">$1</span>').replace(/\[(.+?)\]/g,'<span class="a">$1</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function slideHtml(spec,i){const S=spec.slides,s=S[i]||{},N=S.length,num=x=>esc(String(x||"").slice(0,4));
+  const dots='<div class="dots">'+S.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')+'</div>';
+  const top=`<div class="top">${s.tag?`<span class="tag">${cmd(s.tag)}</span>`:`<span class="series">${cmd(s.series||spec.series||'northh.fx')}</span>`}${dots}</div>`;
+  const foot=`<div class="foot"><span>@northh.fx</span><span class="n">${i+1}/${N}${i<N-1?' · ปัดต่อ →':''}</span></div>`;
+  const box=b=>b?`<div class="box"><div class="bar"><i></i><i></i><i></i>&nbsp;${cmd(b.title||'')}</div><div class="ph">${cmd(b.placeholder||'ภาพประกอบ')}</div></div>`:'';
+  const L=["cover","point","list","split","cta"].includes(s.layout)?s.layout:"point";let h='';
+  if(L=='cover')h=`${top}<div class="mid ${s.center?'center':''}"><h1>${cmd(s.title)}</h1>${s.sub?`<p class="sub">${cmd(s.sub)}</p>`:''}</div>${foot}`;
+  else if(L=='point')h=`${top}<div class="body">${s.num?`<p class="num">${num(s.num)}</p>`:''}<h2>${cmd(s.title)}</h2>${s.rule?`<div class="rule">${cmd(s.rule)}</div>`:'<div style="height:40px"></div>'}${(Array.isArray(s.rows)?s.rows:[]).map(r=>`<div class="row ${["bad","good","best"].includes(r.kind)?r.kind:''}"><div class="ic">${r.kind=='best'?'★':r.kind=='good'?'✓':'✕'}</div><div><p class="lab">${cmd(r.label||'')}</p><p class="tx">${cmd(r.text)}</p></div></div>`).join('')}${Array.isArray(s.lines)?`<div class="lines">${s.lines.map(l=>`<p>${cmd(l)}</p>`).join('')}</div>`:''}${Array.isArray(s.cols)?`<div class="cols">${s.cols.map((c,k)=>`<div><h4 class="${k==0?'a':''}">${cmd(c.head)}</h4><p>${cmd(c.text)}</p></div>`).join('')}</div>`:''}${box(s.box)}</div>${foot}`;
+  else if(L=='list')h=`${top}<h2>${cmd(s.title)}</h2>${(Array.isArray(s.items)?s.items:[]).map(it=>`<div class="li"><span>${cmd((it||[])[0])}</span>${(it||[])[1]?`<b>→ ${cmd(it[1])}</b>`:''}</div>`).join('')}${s.sub?`<p class="sub" style="font:600 40px/1.5 'Noto Sans Thai';text-align:center;margin-top:50px">${cmd(s.sub)}</p>`:''}${foot}`;
+  else if(L=='split'){const half=(x,d)=>`<div class="half ${d?'darkp':''}"><span class="phl">รูป: ${cmd((x||{}).photoNote||'รูป North')}</span><p>${cmd((x||{}).text)}</p></div>`;h=`${half(s.top,false)}${half(s.bottom,true)}${foot}`}
+  else h=`${top}<div class="mid">${s.pre?`<p class="pre">${cmd(s.pre)}</p>`:''}<p class="kw a">${cmd(s.keyword||s.title)}</p>${s.post?`<p class="post">${cmd(s.post)}</p>`:''}<div class="bar2"></div></div>${foot}`;
+  const cls=['s',L,(s.dark||(L=='cta'&&s.dark!==false))?'dark':''].join(' '),hs=+s.size?`--hs:${Math.min(140,Math.max(40,+s.size))}px`:'';
+  return `<div class="cv" aria-hidden="true"><div class="${cls}" style="--w:1080px;--h:1350px;${hs}">${h}</div></div>`}
+function specHtml(spec,hasImgs){const S=spec&&Array.isArray(spec.slides)?spec.slides:[];if(!S.length||hasImgs)return"";
+  return `<div class="sec"><h4>ตัวอย่าง Carousel (${S.length} สไลด์ ปัดดูได้) · ทีมจะเรนเดอร์เป็นไฟล์ภาพจริงรอบ ${esc(nextShift())}</h4><div class="slides">${S.map((_,i)=>`<figure><div class="cframe" role="img" aria-label="สไลด์ ${i+1}">${slideHtml(spec,i)}</div><figcaption>${i+1}/${S.length}</figcaption></figure>`).join("")}</div></div>`}
+const specText=spec=>(spec.slides||[]).map((s,i,a)=>{const st=x=>String(x||"").replace(/==|\[\[|\]\]|\*\*/g,"").replace(/\[(.+?)\]/g,"$1");
+  return `สไลด์ ${i+1}/${a.length} (${s.layout||"point"}${s.tag?" · "+st(s.tag):""})\n`+[s.num&&s.num+" "+st(s.title)||st(s.title||s.keyword),s.sub&&st(s.sub),s.rule&&st(s.rule),...(s.rows||[]).map(r=>`${r.kind==="best"?"★":r.kind==="good"?"✓":"✕"} ${st(r.label)}: ${st(r.text)}`),...(s.cols||[]).map(c=>`${st(c.head)}: ${st(c.text)}`),...(s.lines||[]).map(st),...(s.items||[]).map(it=>`• ${st(it[0])}${it[1]?" → "+st(it[1]):""}`),s.pre&&st(s.pre),s.keyword&&s.layout==="cta"&&st(s.keyword),s.post&&st(s.post),s.box&&`[ภาพ: ${st(s.box.placeholder||s.box.title)}]`,s.layout==="split"&&`บน: ${st((s.top||{}).text)} / ล่าง: ${st((s.bottom||{}).text)}`].filter(Boolean).join("\n")}).join("\n\n");
+const CAROUSEL=`สูตร Carousel ของ North (HARD RULE): carousel คือข้อมูลที่คนเซฟไว้ใช้ ไม่ใช่เรื่องเล่า
+ปก: hook 3-8 คำ มีคำเน้นสี 1 คำ + บรรทัดเล็ก 1 บรรทัดที่เป็นหลักฐานหรือเดิมพัน (ไม่เกิน 10 คำ) ห้ามมีย่อหน้า ใช้ตัวเลขได้ถ้าสไลด์มีจำนวนข้อเท่านั้นจริง
+สไลด์ 2 ต้อง hook ด้วย (เป็นข้อแรกเลย ห้ามเกริ่น)
+สไลด์กลางทุกใบใช้เฟรมเดียวกันซ้ำ เลือก 1: ladder (✕ ห่วย / ✓ ดี / ★ ทำตามได้จริง) · ranked (ทำไมได้ที่ 1 / ข้อควรระวัง) · problem→fix · myth vs fact · checklist
+ทุกสไลด์มีเลข 01 02 03 + tag สั้น เนื้อหา 1 จุดต่อสไลด์ เป็นตัวอย่างจริงที่เอาไปใช้ได้วันนี้ (เช่น "เข้าเมื่อราคาถึงโซน + ปิดแท่งยืนยัน" ไม่ใช่ "มีจุดเข้าที่ชัดเจน") หัวข้อ 2-5 คำ ไม่เกิน 3 แถว แถวละไม่เกิน ~12 คำ อ่านจบใน 3 วินาที
+รองสุดท้าย = cheat sheet สรุปที่คนจะเซฟ · สุดท้าย = CTA พื้นเข้ม action เดียว + เหตุผล 1 บรรทัด
+รวม 6-8 สไลด์`;
+const SPECDOC=`รูปแบบ spec: {"series":"ชื่อซีรีส์สั้นๆ","slides":[...]} แต่ละสไลด์เลือก layout:
+- {"layout":"cover","title":"...","sub":"..."}
+- {"layout":"point","tag":"...","num":"01","title":"...","rule":"ห่วย · ดี · [ทำตามได้จริง]","rows":[{"kind":"bad|good|best","label":"...","text":"..."}]} หรือใช้ "cols":[{"head":"ทำไมได้ที่ 1","text":"..."},{"head":"ข้อควรระวัง","text":"..."}] หรือ "lines":["..."] และใส่ "box":{"title":"...","placeholder":"ภาพที่ควรใส่"} ได้ถ้าต้องมีภาพ
+- {"layout":"list","title":"...","items":[["ซ้าย","ขวา"]],"sub":"..."} (ใช้กับ cheat sheet)
+- {"layout":"split","top":{"text":"...","photoNote":"รูปอะไร"},"bottom":{"text":"...","photoNote":"..."}}
+- {"layout":"cta","pre":"...","keyword":"คำใหญ่ 1-2 คำ","post":"เหตุผล 1 บรรทัด"}
+มาร์กอัปในข้อความ: [คำเน้นสี] ==ไฮไลต์== **ตัวหนา** ขึ้นบรรทัดใช้ \\n`;
 function slidesHtml(sl){sl=(Array.isArray(sl)?sl:[]).filter(x=>x&&x.assetId).sort((a,b)=>(+a.n||0)-(+b.n||0));if(!sl.length)return"";
   return `<div class="sec"><h4>Carousel (${sl.length} สไลด์ ปัดดูได้เหมือนใน IG)</h4><div class="slides" tabindex="0" aria-label="สไลด์ carousel">${sl.map((x,i)=>`<figure><img src="${esc(blobUrl(x))}" alt="สไลด์ ${i+1}" loading="lazy"><figcaption>${i+1}/${sl.length}${x.note?" · "+esc(x.note):""}</figcaption></figure>`).join("")}</div></div>`}
 function evidenceHtml(ev){ev=(Array.isArray(ev)?ev:[]).filter(e=>e&&e.assetId);if(!ev.length)return"";const K={card:"การ์ดสรุป",screenshot:"ภาพจากต้นฉบับ",figure:"กราฟ/ตาราง"};
@@ -632,7 +745,7 @@ ${lessonsFor("hook-writer")}รูปแบบงาน: ${KINDS[kind]}
 ไอเดียจากนักวิจัย: ${idea}
 Brief:\n${briefTxt(brief)}\nFunnel: ${funnel} (${FUNNEL})
 ${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวสไตล์ hook ได้ ห้ามลอก\n":""}${RETAIN}
-เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
+${kind==="Carousel"?CAROUSEL+"\nสำหรับ carousel: hook คือข้อความปก 3-8 คำ ใส่ [คำเน้น] 1 คำ แล้วต่อด้วย ' / ' และบรรทัดเล็กหลักฐานหรือเดิมพัน\n":""}เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
 ${NOFACT}
 ตอบเป็น JSON อย่างเดียว: {"hooks":["...","...","..."],"pick":0,"why":"ทำไมเลือกอันนี้ 1 ประโยค"}`,blobs);
     const hooks=(h.hooks||[]).map(String).slice(0,3),pick=Math.min(Math.max(+h.pick||0,0),Math.max(hooks.length-1,0));
@@ -652,8 +765,11 @@ Hook ที่เลือก: ${hooks[pick]}
 ${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวโครงและจังหวะได้ ห้ามลอก\n":""}${RETAIN}
 เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
 ${NOFACT}
-ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"loopMap":"บรรทัดเดียว: คำถามหลัก -> เฉลยตรงไหน · คำถามย่อย · จุด CTA","pinned":"ข้อความคอมเมนต์ปักหมุด"} ใช้ label ตามลำดับนี้: ${labels}`,blobs);
-    const draft=secs(sc.sections);if(!draft.length)throw {code:"bad_output"};
+${kind==="Carousel"?`${CAROUSEL}\n${SPECDOC}\nสำหรับ carousel ให้ใส่ "frame" และ "spec" ใน JSON ด้วย (spec คือตัวสไลด์จริง) และใน sections ส่งแค่ "CTA" กับ "Caption" (สคริปต์จะสร้างจาก spec ให้)\n`:""}ตอบเป็น JSON อย่างเดียว: {${kind==="Carousel"?'"frame":"ladder|ranked|problem-fix|myth-fact|checklist","spec":{"series":"...","slides":[]},':""}"sections":[{"label":"...","text":"..."}],"loopMap":"บรรทัดเดียว: คำถามหลัก -> เฉลยตรงไหน · คำถามย่อย · จุด CTA","pinned":"ข้อความคอมเมนต์ปักหมุด"} ใช้ label ตามลำดับนี้: ${labels}`,blobs);
+    let spec=kind==="Carousel"&&sc.spec&&Array.isArray(sc.spec.slides)&&sc.spec.slides.length>=3?sc.spec:null;
+    let draft=secs(sc.sections).filter(x=>!(spec&&/^script$/i.test(x.label)));if(spec)draft=[{label:"Script",text:specText(spec)},...draft];
+    if(!draft.length)throw {code:"bad_output"};
+    if(spec)await db.doc("pieces/"+id).update({carouselSpec:spec,...(sc.frame?{frame:String(sc.frame)}:{})});
     const loopMap=String(sc.loopMap||"").trim(),pinned=String(sc.pinned||"").trim();
     const all=[{label:"Hook",text:hooks[pick]},...draft,...(pinned?[{label:"Pinned comment",text:pinned}]:[])];
     await db.doc("pieces/"+id).update({stage:"editor",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt},...draft],updated:now()});
@@ -667,12 +783,13 @@ Brief (JSON): ${JSON.stringify(brief)} · Funnel: ${funnel}${dmKeyword?" · DM k
 ร่างงาน (JSON): ${JSON.stringify(all)}
 ตรวจ: อ่านออกเสียงทุกบรรทัด ทำตามบทเรียนข้างบนครบไหม hook ได้คำตอบในเนื้อหาจริงไหม เสียงเป็นเพื่อนคุยไหม ไม่มีสัญญาณเทรด ไม่มีตัวเลขหรืองานวิจัยที่แต่งขึ้น แคปชันไม่มีขีดยาว มี disclaimer แฮชแท็กไม่เกิน 5
 ${RETAIN}
-แผนดูจนจบของคนเขียน: ${loopMap||"(ไม่มี)"}
+${spec?CAROUSEL+"\nspec สไลด์ (JSON): "+JSON.stringify(spec)+"\nตรวจสไลด์ทีละใบตามสูตร carousel ถ้าต้องแก้ ให้ส่ง \"spec\" ฉบับแก้กลับมาด้วย (รูปแบบเดิม)\n":""}แผนดูจนจบของคนเขียน: ${loopMap||"(ไม่มี)"}
 ตกถ้า: เปิดคำถามแล้วไม่ปิด เปิดคำถามหลอก เฉลยใน hook CTA อยู่แค่ท้ายหรืออยู่ใน 3 วินาทีแรก หรือขอเกิน 1 action ให้แก้ให้ผ่านเอง
 Brief ต้องครบ 8 บรรทัด ถ้าบรรทัดไหนว่างหรือไม่ตรงกับงาน ให้แก้ใน "brief" ที่ส่งกลับ และงานต้องพา Key message ไปถึงคนดูจริง CTA ตรงกับ funnel
 แก้ให้เรียบร้อยเองเลย (ไม่ต้องตีกลับ) คงส่วนที่ดีไว้
 ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"brief":{${BRIEFL.map(k=>`"${k}":"..."`).join(",")}},"loopMap":"แผนดูจนจบหลังแก้ บรรทัดเดียว","editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
-    const fin=secs(ed.sections).filter(x=>x.label!=="Brief");if(!fin.length)throw {code:"bad_output"};
+    if(spec&&ed.spec&&Array.isArray(ed.spec.slides)&&ed.spec.slides.length>=3){spec=ed.spec;await db.doc("pieces/"+id).update({carouselSpec:spec})}
+    let fin=secs(ed.sections).filter(x=>x.label!=="Brief");if(spec)fin=[{label:"Script",text:specText(spec)},...fin.filter(x=>!/^script$/i.test(x.label))];if(!fin.length)throw {code:"bad_output"};
     if(ed.brief&&!briefGaps(ed.brief).length)brief=ed.brief;
     const gaps=briefGaps(brief);if(gaps.length)throw {code:"brief_incomplete: "+gaps.join(", ")};
     await db.doc("pieces/"+id).update({status:"review",stage:"review",...((ed.loopMap||loopMap)?{loopMap:String(ed.loopMap||loopMap)}:{}),keyMessage:String(brief["Key message"]||""),sections:[BS(),...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว")+(base.refsPending?` · ลิงก์ ref ทีมจะเปิดดูในรอบ ${nextShift()} แล้วปรับงานถ้าจำเป็น`:""),updated:now()});
