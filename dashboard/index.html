@@ -174,6 +174,7 @@ form.say input{flex:1}
         <div class="row"><label class="attach" title="แนบภาพ ref หรือวางภาพลงในช่องหัวข้อ">แนบภาพ<input type="file" id="imgs" accept="image/*" multiple hidden></label><select id="kind" aria-label="รูปแบบงาน"><option value="Carousel">Carousel</option><option value="Reel">คลิป/รีล</option><option value="Single image">โพสต์ภาพเดี่ยว</option></select><button class="b go" type="submit" id="go">ให้ทีมเริ่มทำ</button></div>
         <small id="briefmsg"></small><small id="refn" style="display:block;color:var(--mute);font-size:12px;margin-top:2px"></small></form></section>
       <section class="asks"><header><div><b>หัวหน้าทีมขอให้คุณตัดสิน</b><small id="askn">0 งานรออยู่</small></div><button class="b sm" id="okall" hidden>อนุมัติทั้งหมด</button></header><div id="asks"></div></section>
+      <section class="learn"><details><summary style="cursor:pointer;list-style:none"><header style="margin:0"><div><b>ทีมเรียนรู้อะไรแล้ว</b><small id="lessn">กำลังโหลด...</small></div><span class="pill sm">ดู</span></header></summary><div id="lessons" style="margin-top:10px;max-height:340px;overflow-y:auto"></div></details></section>
       <section class="feed"><header><b>ทีมเพิ่งทำอะไร</b><span class="pill live sm">● Live</span></header><div id="feed"></div></section>
     </div>
   </div>
@@ -207,7 +208,7 @@ const STAGES=[["research","ไอเดีย"],["hook","ฮุก"],["script","
 const stageOf=p=>p.status==="editor"&&p.stage?p.stage:({editor:"editor",review:"review",sent_back:"editor",approved:"publish",ready:"ready",posted:"posted"})[p.status]||"editor";
 function stagesHtml(p){const cur=stageOf(p),i=STAGES.findIndex(x=>x[0]===cur),end=cur==="posted";
   return `<ol class="stages" aria-label="ขั้นตอนของงานนี้">${STAGES.map((x,j)=>`<li class="${j<i||end?"done":j===i?(x[0]==="review"||x[0]==="ready"?"you":"on"):""}"${j===i?' aria-current="step"':""}>${x[1]}</li>`).join("")}</ol>`}
-let pieces=[],teamDb={},feedback=[],refs=[],sel=null,db=null,me=null,chat=[],assets=null;
+let pieces=[],teamDb={},feedback=[],refs=[],lessons=[],sel=null,db=null,me=null,chat=[],assets=null;
 
 /* ---------- iso office ---------- */
 const VW=1200,VH=820,OX=496,OY=150,A=26,B=15,C=26,NS="http://www.w3.org/2000/svg";
@@ -475,7 +476,7 @@ const RULES=`แบรนด์ northh.fx: เทรดเดอร์ swing (�
 กฎเหล็ก: ให้ความรู้ ไม่ให้สัญญาณ ไม่อวดกำไร ไม่แต่งตัวเลขหรืองานวิจัยใหม่ (ใช้ได้เฉพาะข้อเท็จจริงที่มีอยู่แล้วในงานเดิม) ไม่เทศนาเรื่องวินัย
 Hook ต้องได้คำตอบในเนื้อหาจริง CTA นุ่มๆ (เซฟ/คอมเมนต์) ไม่ขายของ
 แคปชัน: ห้ามใช้ขีดยาว (em dash, en dash) ต้องมีบรรทัด disclaimer แฮชแท็กไม่เกิน 5
-คลิป/รีล: ส่งแค่ ไอเดีย hook สคริปต์ (บทพูด + ตัวหนังสือบนจอ) CTA แคปชัน ไม่ต้องมีปกหรือ shot list`;
+คลิป/รีล: ส่งแค่ ไอเดีย hook สคริปต์ (บทพูดอย่างเดียว ห้ามมี [จอ: ...] หรือข้อความบนจอ ฝ่ายตัดต่อจัดเอง) CTA แคปชัน ไม่ต้องมีปกหรือ shot list`;
 const fixing=new Set();
 async function setTeam(id,now){try{await db.doc("team/"+id).update({now,state:"working"})}catch(e){}}
 async function autoFix(id,note,fbId){
@@ -486,7 +487,7 @@ async function autoFix(id,note,fbId){
   setTeam("editor","แก้งานที่คุณตีกลับ: "+p.title);setTeam("script-writer","เขียนใหม่ตามโน้ต: "+p.title);
   const prompt=`คุณคือทีมคอนเทนต์ของ northh.fx (คนเขียน + หัวหน้าทีมตรวจ) เจ้าของตีกลับงานชิ้นนี้พร้อมโน้ต ให้แก้ตามโน้ตให้ครบ คงส่วนที่ดีอยู่แล้วไว้ แล้วตรวจกับกฎแบรนด์ก่อนส่ง
 ${RULES}
-
+${lessonsFor("script-writer","hook-writer","editor")}
 งาน: ${p.title} (${p.kind} · ${p.pillar} · ${p.slot})
 โน้ตจากเจ้าของ: ${note}
 เนื้อหาเดิม (JSON): ${JSON.stringify(p.sections||[])}
@@ -511,10 +512,17 @@ ${RULES}
 
 /* ---------- brief: team works the piece end to end ---------- */
 const running=new Set();let liveId=null;
-const KINDS={"Carousel":"Carousel 6-8 สไลด์ (ภาพจริง + การ์ด Notes)","Reel":"คลิป/รีลที่เจ้าของถ่ายและตัดเอง ส่งแค่ ไอเดีย hook สคริปต์ (บทพูด + ตัวหนังสือบนจอ) CTA แคปชัน","Single image":"โพสต์ภาพเดี่ยว 1 ภาพ + แคปชัน"};
+const KINDS={"Carousel":"Carousel 6-8 สไลด์ (ภาพจริง + การ์ด Notes)","Reel":"คลิป/รีลที่เจ้าของถ่ายเอง ส่งแค่ ไอเดีย hook ที่พูด สคริปต์บทพูดอย่างเดียว CTA แคปชัน (ข้อความบนจอเป็นหน้าที่ฝ่ายตัดต่อ)","Single image":"โพสต์ภาพเดี่ยว 1 ภาพ + แคปชัน"};
 const PILLARS="1 Trading Psychology (ความกลัว ลังเล ความผิดพลาดในใจ) / 2 The Simple System (เช็กลิสต์ A+ Setup กระบวนการที่ทำซ้ำได้) / 3 The Identity Shift (เทรดเดอร์ที่นิ่ง ไม่ใช่สายปั่น) / 4 Prop Firm Diary (บันทึกการทำชาเลนจ์ ห้ามโชว์ตัวเลขกำไร)";
-const NOFACT="ห้ามใส่ตัวเลขสถิติ ชื่องานวิจัย หรือข้อเท็จจริงที่ต้องอ้างแหล่ง ถ้าจำเป็นจริงๆ ให้เขียนว่า [ต้องเช็กแหล่ง] แทน";
+const NOFACT="ขั้นนี้ตรวจแหล่งข้อมูลไม่ได้ ห้ามแต่งตัวเลข ชื่องานวิจัย หรือผู้วิจัยเอง ถ้าเรื่องนี้ควรมีงานวิจัยรองรับ ให้เขียนว่า [งานวิจัย: เรื่องที่ต้องหา] ไว้ ทีมรอบถัดไปจะหาตัวเลข ชื่องาน ผู้วิจัย และลิงก์ต้นฉบับมาใส่";
 const agentOf=id=>agents.find(a=>a.id===id);
+/* lessons the team learned from the owner's feedback */
+const LORD={"HARD RULE":0,"REPEATED":1,"active":2};
+function lessonsFor(...roles){const L=lessons.filter(l=>l.status!=="retired"&&l.rule&&(l.agent==="all"||roles.includes(l.agent))).sort((a,b)=>(LORD[a.status]??3)-(LORD[b.status]??3));
+  return L.length?"บทเรียนจากที่เจ้าของเคยตีกลับ (ต้องทำตาม ข้อ HARD RULE ห้ามพลาดเด็ดขาด):\n"+L.slice(0,20).map(l=>`- [${l.status}] ${l.rule}`).join("\n")+"\n":""}
+function renderLessons(){const L=lessons.filter(l=>l.status!=="retired"&&l.rule).sort((a,b)=>(LORD[a.status]??3)-(LORD[b.status]??3)),th=Object.fromEntries(CAST.map(c=>[c[0],c[1]]));
+  $("lessn").textContent=L.length?L.length+" ข้อ · ใช้ทุกครั้งที่ทีมทำงาน":"ยังไม่มี";
+  $("lessons").innerHTML=L.length?L.map(l=>`<div class="ev"><i style="background:${l.status==="HARD RULE"?"#c2410c":l.status==="REPEATED"?"#eabf41":"#7c4ef0"}">${l.status==="HARD RULE"?"!":l.status==="REPEATED"?"2":"·"}</i><div>${esc(l.rule)}<small>${esc(l.agent==="all"?"ทุกคน":th[l.agent]||l.agent)} · ${esc(l.status==="HARD RULE"?"กฎเหล็ก":l.status==="REPEATED"?"เคยพลาดซ้ำ":"ใหม่")}${l.seen?" · เจอ "+esc(l.seen)+" ครั้ง":""}</small></div></div>`).join(""):'<p class="empty">พอคุณตีกลับงานพร้อมโน้ต ทีมจะสรุปเป็นบทเรียนไว้ที่นี่</p>'}
 /* refs: images + links from the owner */
 const SHIFTS=[[3,17],[10,17],[14,17],[19,17]];
 function nextShift(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,n=h*60+m;
@@ -563,7 +571,7 @@ async function runBrief(topic,kind,blobs=[],links=[]){
     holdDesk("researcher");teamSet("researcher","หามุมให้งานใหม่: "+(topic||"เลือกหัวข้อเอง"));
     const r=await askJson(`คุณคือ "นักวิจัย" ของทีมคอนเทนต์ northh.fx หน้าที่: เลือกมุมเล่าที่คนดูกลุ่มนี้จะหยุดดู
 ${RULES}
-แกนเนื้อหา: ${PILLARS}
+${lessonsFor("researcher","manager")}แกนเนื้อหา: ${PILLARS}
 ${topic?"เจ้าของอยากทำเรื่อง: "+topic:"เจ้าของไม่ได้ให้หัวข้อ เลือกมุมที่ดีที่สุดเองจากแกนเนื้อหา"}
 รูปแบบงาน: ${KINDS[kind]}
 ${RT}งานที่มีอยู่แล้ว ห้ามซ้ำ: ${JSON.stringify(existing)}
@@ -576,7 +584,7 @@ ${NOFACT}
     step="hook";holdDesk("hook-writer");teamSet("hook-writer","เขียน 3 hook ให้: "+(r.title||""));
     const h=await askJson(`คุณคือ "คนเขียน hook" ของ northh.fx เขียนประโยคเปิดที่หยุดนิ้วโป้งได้ใน 1 วินาที
 ${RULES}
-รูปแบบงาน: ${KINDS[kind]}
+${lessonsFor("hook-writer")}รูปแบบงาน: ${KINDS[kind]}
 ไอเดียจากนักวิจัย: ${idea}
 ${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวสไตล์ hook ได้ ห้ามลอก\n":""}เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
 ${NOFACT}
@@ -588,10 +596,10 @@ ${NOFACT}
     teamSet("hook-writer","ส่ง 3 hook ให้คนเขียนสคริปต์แล้ว");handTo("hook-writer","script-writer");
     // 3 script writer
     step="script";holdDesk("script-writer");teamSet("script-writer","เขียนสคริปต์ + แคปชัน: "+(r.title||""));
-    const labels=kind==="Reel"?'"Script" (บทพูด + ตัวหนังสือบนจอ แยกเป็นช็อตสั้นๆ), "CTA", "Caption"':kind==="Carousel"?'"Script" (เขียนทีละสไลด์ "สไลด์ 1/8" ...), "CTA", "Caption"':'"Image text" (ข้อความบนภาพ), "Caption"';
+    const labels=kind==="Reel"?'"Script" (บทพูดอย่างเดียว เล่าเป็นเรื่องเดียวต่อเนื่อง ห้ามมี [จอ: ...]), "CTA", "Caption"':kind==="Carousel"?'"Script" (เขียนทีละสไลด์ "สไลด์ 1/8" ...), "CTA", "Caption"':'"Image text" (ข้อความบนภาพ), "Caption"';
     const sc=await askJson(`คุณคือ "คนเขียนสคริปต์" ของ northh.fx
 ${RULES}
-รูปแบบงาน: ${KINDS[kind]}
+${lessonsFor("script-writer")}รูปแบบงาน: ${KINDS[kind]}
 ไอเดีย: ${idea}
 Hook ที่เลือก: ${hooks[pick]}
 ${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวโครงและจังหวะได้ ห้ามลอก\n":""}เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
@@ -605,9 +613,9 @@ ${NOFACT}
     step="editor";holdDesk("editor");teamSet("editor","ตรวจงานใหม่: "+(r.title||""));
     const ed=await askJson(`คุณคือ "หัวหน้าทีม" ของ northh.fx ตรวจทุกชิ้นก่อนถึงมือเจ้าของ เข้มเรื่องกฎแบรนด์
 ${RULES}
-รูปแบบงาน: ${KINDS[kind]}
+${lessonsFor("editor","script-writer","hook-writer")}รูปแบบงาน: ${KINDS[kind]}
 ร่างงาน (JSON): ${JSON.stringify(all)}
-ตรวจ: hook ได้คำตอบในเนื้อหาจริงไหม เสียงเป็นเพื่อนคุยไหม ไม่มีสัญญาณเทรด ไม่มีตัวเลขหรืองานวิจัยที่แต่งขึ้น แคปชันไม่มีขีดยาว มี disclaimer แฮชแท็กไม่เกิน 5
+ตรวจ: อ่านออกเสียงทุกบรรทัด ทำตามบทเรียนข้างบนครบไหม hook ได้คำตอบในเนื้อหาจริงไหม เสียงเป็นเพื่อนคุยไหม ไม่มีสัญญาณเทรด ไม่มีตัวเลขหรืองานวิจัยที่แต่งขึ้น แคปชันไม่มีขีดยาว มี disclaimer แฮชแท็กไม่เกิน 5
 แก้ให้เรียบร้อยเองเลย (ไม่ต้องตีกลับ) คงส่วนที่ดีไว้
 ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
     const fin=secs(ed.sections);if(!fin.length)throw {code:"bad_output"};
@@ -648,7 +656,7 @@ async function prepPost(id){
   try{
     const j=await askJson(`คุณคือ "คนเตรียมโพสต์" ของ northh.fx เตรียมทุกอย่างให้เจ้าของกดโพสต์เอง (คุณไม่โพสต์เอง)
 ${RULES}
-แพลตฟอร์ม: IG + Facebook โพสต์พร้อมกัน เวลาปกติวันธรรมดา 19:30 (เวลาไทย)
+${lessonsFor("publisher")}แพลตฟอร์ม: IG + Facebook โพสต์พร้อมกัน เวลาปกติวันธรรมดา 19:30 (เวลาไทย)
 งาน: ${p.title} (${p.kind} · ${p.pillar} · คิว: ${p.slot})
 เนื้อหาที่อนุมัติแล้ว (JSON): ${JSON.stringify(body)}
 ตอบเป็น JSON อย่างเดียว: {"slot":"วันและเวลาที่แนะนำ ภาษาไทยสั้นๆ","ig":"แคปชัน IG พร้อมใช้ (มี disclaimer แฮชแท็กไม่เกิน 5 ห้ามขีดยาว)","fb":"แคปชัน Facebook พร้อมใช้ (แฮชแท็ก 0-3)","checklist":["สิ่งที่ต้องเช็กก่อนกดโพสต์ 4-7 ข้อ เช่น ไฟล์ ขนาดภาพ ปก คีย์เวิร์ดที่ต้องตั้ง"]}`);
@@ -702,6 +710,7 @@ renderAll();
   const t=setTimeout(()=>{if(!pieces.length)$("board").innerHTML='<p class="empty">ยังไม่มีงานในบอร์ด หรือโหลดไม่ขึ้น ลองรีเฟรช</p>'},10000);
   db.collection("pieces").orderBy("order").onSnapshot(s=>{clearTimeout(t);pieces=s.docs.map(d=>({id:d.id,...d.data()}));if(!sel){const r=pieces.find(p=>p.status==="review");sel=r?r.id:null}renderAll()},()=>{clearTimeout(t);$("board").innerHTML='<p class="empty">โหลดงานไม่สำเร็จ</p>'});
   db.collection("team").onSnapshot(s=>{teamDb={};s.docs.forEach(d=>{teamDb[d.id]=d.data()});renderSide();place()},()=>{});
+  db.collection("lessons").onSnapshot(s=>{lessons=s.docs.map(d=>({id:d.id,...d.data()}));renderLessons()},()=>{});
   db.collection("refs").onSnapshot(s=>{refs=s.docs.map(d=>({id:d.id,...d.data()}));renderRefCount()},()=>{});
   db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece();renderSide()},()=>{});
 })();
