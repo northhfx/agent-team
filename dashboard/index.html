@@ -35,6 +35,7 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .zone{transform:translate(0,0);font:700 11px/1 "DM Sans","Noto Sans Thai",sans-serif;letter-spacing:.08em;color:#6d5aa8;background:#ffffffcc;padding:4px 8px;border-radius:6px}
 .zone em{font-style:normal;color:#9a7a1a;margin-left:6px;letter-spacing:0}
 .zone.dim{color:#8a8578}
+.zone.ed{color:#b4532a}
 .zone.me{color:#8a6a00;background:#fdf3d3}
 .ov{position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
 .bub{background:#fff;color:#141218;font:600 13px/1.3 "Noto Sans Thai",sans-serif;padding:5px 9px;border-radius:8px;box-shadow:0 2px 0 #00000055;max-width:220px;white-space:normal;text-align:center}
@@ -133,7 +134,7 @@ form.say input{flex:1}
 </style>
 
 <div class="band">
-  <nav class="bar"><b class="brand"><span class="logo">n</span>northh.fx <small>Office</small></b><span class="pill live" id="live">● ทีม 8 คน</span><span class="clock" id="clock"></span></nav>
+  <nav class="bar"><b class="brand"><span class="logo">n</span>northh.fx <small>Office</small></b><span class="pill live" id="live">● ทีม 9 คน</span><span class="clock" id="clock"></span></nav>
   <div class="top">
     <div><small class="date" id="date"></small><h1 id="hello">อรุณสวัสดิ์ครับ</h1><p id="sum">กำลังโหลดสรุปงาน...</p></div>
     <div class="tally" id="tally"></div>
@@ -190,16 +191,16 @@ const wallL=(y0,z0,k)=>{const[px,py]=P(0,y0,z0);return`matrix(${-A/k},${B/k},0,$
 function plant(x,y,s=1){return box(x-.3*s,y-.3*s,0,.6*s,.6*s,.55*s,"#f2ede4")+[[0,0,1.25],[-.25,.1,1],[.25,-.05,1.05],[0,.2,.85],[.1,-.25,.95]].map(([dx,dy,z],i)=>{const[cx,cy]=P(x+dx*s,y+dy*s,z*s);return`<circle cx="${cx}" cy="${cy}" r="${(11-i)*s}" fill="${["#5f9e6e","#77b585","#4f8c5f","#8cc795","#6aa878"][i]}"/>`}).join("")}
 /* desks: [x,y,w,d,screen colour] person sits at (x+w/2, y+d+.75) facing -y */
 const DESKS={researcher:[2,2,2.4,1.1,"#9fd3e6"],"hook-writer":[5.2,2,2.4,1.1,"#ffc3d2"],"script-writer":[8.4,2,2.4,1.1,"#d9cbff"],designer:[11.6,2,2.4,1.1,"#ffd3a8"],
- publisher:[2,6,2.4,1.1,"#bfe8cc"],analyst:[5.2,6,2.4,1.1,"#c7d6ff"],manager:[8.4,6,2.4,1.1,"#d9cbff"],editor:[15.4,2.2,3,1.2,"#fff0b8"]};
+ publisher:[2,6,2.4,1.1,"#bfe8cc"],analyst:[5.2,6,2.4,1.1,"#c7d6ff"],manager:[8.4,6,2.4,1.1,"#d9cbff"],editor:[15.4,2.2,3,1.2,"#fff0b8"],"video-editor":[16.8,12.6,2.8,1.2,"#ffd0b8"]};
 const CAST=[["editor","หัวหน้าทีม","#2a1d14","#eabf41","short"],["manager","ผู้จัดการ","#3b2a1a","#5e17eb","side"],["researcher","นักวิจัย","#1c1c1c","#2f9aa3","bun"],["hook-writer","คนเขียน hook","#9a4b24","#e0587a","long"],
- ["script-writer","คนเขียนสคริปต์","#24222a","#a77af5","short"],["designer","ดีไซเนอร์","#d8a955","#f08a3c","bob"],["publisher","คนเตรียมโพสต์","#2b2b2b","#3fae6a","cap"],["analyst","นักวิเคราะห์","#6b6b72","#4f7be0","side"]];
+ ["script-writer","คนเขียนสคริปต์","#24222a","#a77af5","short"],["designer","ดีไซเนอร์","#d8a955","#f08a3c","bob"],["publisher","คนเตรียมโพสต์","#2b2b2b","#3fae6a","cap"],["analyst","นักวิเคราะห์","#6b6b72","#4f7be0","side"],["video-editor","นักตัดต่อ","#3a2618","#e8743b","cap"]];
 const seat=id=>{const d=DESKS[id];return{x:d[0]+d[2]/2,y:d[1]+d[3]+.75}};
 const GAPS=[1.2,4.8,8,11.2,14.4],COR=10.6;
 const nearGap=x=>GAPS.reduce((b,g)=>Math.abs(g-x)<Math.abs(b-x)?g:b,GAPS[0]);
 const agents=CAST.map(([id,th,hair,shirt,style],i)=>{const s=seat(id);return{id,th,hair,shirt,style,x:s.x,y:s.y,path:[],mode:"sit",wait:2+i*1.4,carry:false,step:0,el:null}});
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function exitPts(a){if(a.id==="editor"&&a.y<6.5)return[{x:16.9,y:a.y},{x:16.9,y:COR}];if(a.y<COR-.5){const g=nearGap(a.x);return[{x:g,y:a.y},{x:g,y:COR}]}return[{x:a.x,y:COR}]}
-function enterPts(t,id){if(id==="editor"&&t.y<6.5)return[{x:16.9,y:COR},{x:16.9,y:t.y},t];if(t.y<COR-.5){const g=nearGap(t.x);return[{x:g,y:COR},{x:g,y:t.y},t]}return[{x:t.x,y:COR},t]}
+function exitPts(a){if(a.id==="video-editor"&&a.y>11.5)return[{x:16.1,y:a.y},{x:16.1,y:COR}];if(a.id==="editor"&&a.y<6.5)return[{x:16.9,y:a.y},{x:16.9,y:COR}];if(a.y<COR-.5){const g=nearGap(a.x);return[{x:g,y:a.y},{x:g,y:COR}]}return[{x:a.x,y:COR}]}
+function enterPts(t,id){if(id==="video-editor"&&t.y>11.5)return[{x:16.1,y:COR},{x:16.1,y:t.y},t];if(id==="editor"&&t.y<6.5)return[{x:16.9,y:COR},{x:16.9,y:t.y},t];if(t.y<COR-.5){const g=nearGap(t.x);return[{x:g,y:COR},{x:g,y:t.y},t]}return[{x:t.x,y:COR},t]}
 const route=(a,t,id)=>[...exitPts(a),...enterPts(t,id)];
 function plan(a){
   const st=(teamDb[a.id]||{}).state||"working",r=rnd();a.mode="walk";
@@ -249,15 +250,15 @@ function floorSvg(){
   /* clock */
   /* rugs */
   const rug=(x,y,w,d,c,b)=>poly([[x,y,.01],[x+w,y,.01],[x+w,y+d,.01],[x,y+d,.01]],b)+poly([[x+.15,y+.15,.012],[x+w-.15,y+.15,.012],[x+w-.15,y+d-.15,.012],[x+.15,y+d-.15,.012]],c);
-  s+=rug(.8,1,14.4,8.6,"#ece4ff","#c9b6ff")+rug(14.8,1,4.8,5.6,"#fff3cf","#f0d98a")+rug(20.4,.8,5.2,8,"#f6edd2","#e6d39b")+rug(20.4,9.6,5.2,7.8,"#dcefe8","#a9d6c8")+rug(1,12,6.6,5.4,"#fbe1ea","#efb8cb")+rug(10.6,12.2,5.2,3.4,"#fff6dc","#eabf41");
+  s+=rug(.8,1,14.4,8.6,"#ece4ff","#c9b6ff")+rug(14.8,1,4.8,5.6,"#fff3cf","#f0d98a")+rug(20.4,.8,5.2,8,"#f6edd2","#e6d39b")+rug(20.4,9.6,5.2,7.8,"#dcefe8","#a9d6c8")+rug(1,12,6.6,5.4,"#fbe1ea","#efb8cb")+rug(10.6,12.2,5.2,3.4,"#fff6dc","#eabf41")+rug(16.2,11.6,3.8,6,"#ffe6d8","#f2a37f");
   return s}
 function propsList(){ // [depthKey, svg]
   const L=[],add=(k,s)=>L.push([k,s]);
   for(const id in DESKS){const[x,y,w,d,sc]=DESKS[id];
     let s=box(x,y,.62,w,d,.12,"#e6cfa6")+box(x+.08,y+.1,0,.12,d-.2,.62,"#cdb28a")+box(x+w-.2,y+.1,0,.12,d-.2,.62,"#cdb28a");
-    const mons=id==="editor"?[x+.3,x+1.6]:[x+w/2-.6];
+    const mons=id==="editor"||id==="video-editor"?[x+.2,x+1.5]:[x+w/2-.6];
     for(const mx of mons){s+=box(mx+.5,y+.25,.74,.2,.15,.18,"#3a3846")+boxS(mx,y+.2,.92,1.2,.12,.72,"#4a4858","#2b2a33","#232229");
-      s+=poly([[mx+.07,y+.32,.98],[mx+1.13,y+.32,.98],[mx+1.13,y+.32,1.58],[mx+.07,y+.32,1.58]],id==="editor"&&mx>x+1?"#c7d6ff":sc,'class="scr"')}
+      s+=poly([[mx+.07,y+.32,.98],[mx+1.13,y+.32,.98],[mx+1.13,y+.32,1.58],[mx+.07,y+.32,1.58]],mx>x+1?(id==="editor"?"#c7d6ff":"#2b2a33"):sc,'class="scr"')}
     s+=box(x+w-.65,y+.6,.74,.42,.3,.03,"#ffffff");
     if(id==="editor")s+=box(x+.1,y+.7,.74,.22,.22,.28,"#eabf41");
     else s+=box(x+.2,y+.62,.74,.24,.24,.22,"#f5f1ea");
@@ -287,6 +288,10 @@ function propsList(){ // [depthKey, svg]
   add(15.4+13.6,box(11,12.6,.62,4.4,1.3,.12,"#e6cfa6")+box(11.1,12.7,0,.14,1.1,.62,"#cdb28a")+box(15.2,12.7,0,.14,1.1,.62,"#cdb28a")
     +box(12,12.8,.74,.2,.15,.18,"#3a3846")+boxS(11.5,12.75,.92,1.2,.12,.72,"#4a4858","#2b2a33","#232229")+poly([[11.57,12.87,.98],[12.63,12.87,.98],[12.63,12.87,1.58],[11.57,12.87,1.58]],"#ece4ff")
     +`<g id="inbox"></g>`);
+  /* edit bay */
+  add(19.2+16.6,box(19.15,16.45,0,.1,.1,1.9,"#4a4858")+(()=>{const[cx,cy]=P(19.2,16.5,2.2);return`<circle cx="${cx}" cy="${cy}" r="13" fill="none" stroke="#fff6e6" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="13" fill="none" stroke="#f2a37f" stroke-width="1.5"/>`})());
+  add(17.4+16.4,box(16.9,15.9,0,.9,.6,.5,"#3a3846")+box(17.1,16,.5,.5,.4,.3,"#2b2a33")+box(17.55,16.1,.6,.15,.2,.12,"#7a5bd0"));
+  {const tl=[[18.37,"#e8743b"],[18.75,"#5e17eb"],[19.1,"#3fae6a"]];add(16.8+2.8+12.6+1.2-.01,tl.map(([u,c],i)=>poly([[u,12.92,1.1+i*.12],[u+.3,12.92,1.1+i*.12],[u+.3,12.92,1.18+i*.12],[u,12.92,1.18+i*.12]],c)).join(""))}
   /* plants */
   for(const[x,y,s] of [[.7,.7,1.2],[15,.8,1],[20,.9,.9],[14.6,8.8,1],[.8,10,1],[8.6,17.2,1.1],[10,17.2,.9],[19.8,17.2,1],[25.5,8.9,.8]])add(x+y+.3,plant(x,y,s));
   return L}
@@ -337,7 +342,7 @@ function place(){
   const n=pieces.filter(p=>p.status==="review").length,cnt=k=>pieces.filter(p=>p.status===k).length,[wx,wy]=P(5.9,0,3.65);
   let h=`<div class="wallov" style="left:${wx/VW*100}%;top:${wy/VH*100}%;transform:scale(var(--k,1)) matrix(${A/40},${B/40},0,${C/40},0,0)"><b>NORTHH.FX · วันนี้</b><div><span><em>${cnt("review")}</em>รอคุณตรวจ</span><span class="y"><em>${cnt("approved")}</em>อนุมัติแล้ว</span><span><em>${cnt("sent_back")+cnt("editor")}</em>ทีมกำลังแก้</span></div></div>`+`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
    +`<div class="ov zone dim" style="${pctP(20.8,8.8,0)}">PRODUCT · คอร์ส <em>เปิดปีหน้า</em></div><div class="ov zone dim" style="${pctP(20.8,17.4,0)}">FINANCE <em>เปิดปีหน้า</em></div>`
-   +`<div class="ov zone" style="${pctP(1.4,17.4,0)}">มุมพัก</div><div class="ov zone me" style="${pctP(10.8,15.6,0)}">โต๊ะคุณ</div>`;
+   +`<div class="ov zone" style="${pctP(1.4,17.4,0)}">มุมพัก</div><div class="ov zone me" style="${pctP(10.8,15.6,0)}">โต๊ะคุณ</div><div class="ov zone ed" style="${pctP(16.4,17.6,0)}">EDIT BAY · ตัดต่อ</div>`;
   if(n)h+=`<div class="ov" style="${pctP(14,13.1,2.4)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
   for(const z of agents){if(z.id===(picked||shown))continue;h+=`<div class="ov nm" style="${pctP(z.x,z.y,z.mode==="sit"?2.5:2.9)}"><i style="background:${z.shirt}"></i>${esc(z.th)}</div>`}
   const a=agents.find(z=>z.id===(picked||shown));
@@ -401,7 +406,7 @@ function renderSide(){
   const hr=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",hour12:false}).format(d);
   $("date").textContent=th;$("hello").textContent=hr<12?"อรุณสวัสดิ์ครับ":hr<17?"สวัสดีตอนบ่ายครับ":"สวัสดีตอนเย็นครับ";
   const ap=pieces.filter(p=>p.status==="approved").length,sb=pieces.filter(p=>p.status==="sent_back").length;
-  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${ap?` · อนุมัติแล้ว ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 8 คนพร้อมทำงาน งานใหม่จะมาถึงทุก 8 โมงเช้า";
+  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${ap?` · อนุมัติแล้ว ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 9 คนพร้อมทำงาน งานใหม่จะมาถึงทุก 8 โมงเช้า";
 }
 function tickClock(){$("clock").textContent=new Intl.DateTimeFormat("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"}).format(new Date())+" น."}
 tickClock();setInterval(tickClock,30000);

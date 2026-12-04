@@ -12,6 +12,11 @@ Use one subagent per role. Show me only: the manager's assignment list, the
 For clips the owner shoots and edits himself. Deliver only: idea, hook, script (spoken lines + on-screen text), CTA, caption.
 No covers, no shot lists, no mockups, no designer step unless asked.
 
+## Editing department (video-editor)
+- Runs on the owner's Mac (Claude desktop app or `claude` in a terminal there), because CapCut and the owner's CapCut editing skill live there. A cloud session cannot see CapCut.
+- Trigger: the owner says "ตัดเบื้องต้นเสร็จแล้ว" (optionally naming the project), or sends the rough cut in chat. Then: video-editor finishes the edit with the owner's CapCut skill against tasks/reel-scripts.md, editor checks it, result goes to the Office as kind "ตัดต่อ", status "review".
+- Never post, never overwrite the original project.
+
 ## Office dashboard (review board)
 URL: https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E
 - Flow: specialists -> editor review -> piece written to the Office db (`pieces`, status "review") -> owner approves or sends back (writes to `feedback`).
