@@ -8,7 +8,7 @@
    PICTURE the office scene: Content Studio desks, head's desk, your desk with an inbox, lounge, and Product/Finance rooms waiting for next year
    COLOUR bright isometric studio: cream walls, light wood, lavender/yellow/mint rugs, purple #5e17eb wall screen, yellow #eabf41 for "your turn"
    TYPE DM Sans 800 + Noto Sans Thai
-   LAYOUT top bar + morning greeting; office scene left with name tags, right rail: decisions waiting + live feed; below, board + piece left, secretary chat right; phone stacks */
+   LAYOUT top bar + morning greeting; office scene left with name tags, right rail: brief box (owner commissions a piece, team runs research > hook > script > editor live) + decisions waiting + live feed; below, board + piece left, secretary chat right; phone stacks */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#141218,#f5f3ff);--mute:light-dark(#6b6875,#9a98a6);--line:light-dark(#e6e3ee,#26242d);--panel:light-dark(#f6f4fb,#17161c);--pur:#5e17eb;--lav:light-dark(#7c4ef0,#ad7af8);--lavbg:light-dark(#ece3ff,#2a1d47);--yel:#eabf41;--yelbg:light-dark(#fdf3d3,#3a2f10);--red:light-dark(#c2410c,#fb923c);--grn:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,7 +54,7 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:1px}
 .grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:24px}
 @media(min-width:1000px){.grid{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}}
-.board{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.board{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tray{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:150px}
 .tray h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
@@ -77,7 +77,7 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .sec h4{margin:0 0 4px;font-size:14px;color:var(--lav)}
 .sec pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Noto Sans Thai",sans-serif;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .act{display:grid;gap:10px;margin-top:18px}
-textarea,input{font:16px "Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea,input,select{font:16px "Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{min-height:76px;resize:vertical}
 textarea:focus,input:focus{outline:2px solid var(--lav);outline-offset:1px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -131,6 +131,16 @@ form.say input{flex:1}
 .nm i{width:6px;height:6px;border-radius:50%;flex:none}
 .nm.me{background:#eabf41}
 .foot{font-size:13px;color:var(--mute);margin-top:24px}
+.brief textarea{min-height:64px}
+.brief .row{display:flex;gap:8px;margin-top:8px}
+.brief select{width:auto;flex:1}
+.brief small#briefmsg{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.stages{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0 2px;padding:0;list-style:none;font-size:12px}
+.stages li{padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.stages li.done{color:var(--grn);border-color:transparent;background:light-dark(#ecfdf3,#0f2a19)}
+.stages li.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.stages li.you{background:var(--yel);color:#1a1220;border-color:var(--yel)}
+.b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
 <div class="band">
@@ -145,6 +155,10 @@ form.say input{flex:1}
       <div class="info" id="info">กดที่ตัวละครเพื่อดูว่ากำลังทำอะไร หรือกดโต๊ะคุณเพื่อดูงานที่รอตรวจ</div>
     </div>
     <div class="side">
+      <section class="brief"><header><div><b>สั่งงานทีม</b><small>ทีมจะส่งงานต่อกันเอง ตั้งแต่ไอเดียจนหัวหน้าตรวจ แล้วส่งมาให้คุณ</small></div></header>
+        <form id="brief"><textarea id="topic" aria-label="หัวข้อหรือไอเดีย" placeholder="หัวข้อหรือไอเดีย เช่น ทำไมเลื่อน SL แล้วเจ็บกว่าเดิม (เว้นว่างได้ นักวิจัยจะเลือกให้)"></textarea>
+        <div class="row"><select id="kind" aria-label="รูปแบบงาน"><option value="Carousel">Carousel</option><option value="Reel">คลิป/รีล</option><option value="Single image">โพสต์ภาพเดี่ยว</option></select><button class="b go" type="submit" id="go">ให้ทีมเริ่มทำ</button></div>
+        <small id="briefmsg"></small></form></section>
       <section class="asks"><header><div><b>หัวหน้าทีมขอให้คุณตัดสิน</b><small id="askn">0 งานรออยู่</small></div><button class="b sm" id="okall" hidden>อนุมัติทั้งหมด</button></header><div id="asks"></div></section>
       <section class="feed"><header><b>ทีมเพิ่งทำอะไร</b><span class="pill live sm">● Live</span></header><div id="feed"></div></section>
     </div>
@@ -171,9 +185,13 @@ form.say input{flex:1}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const when=iso=>{try{return new Date(iso).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
-const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ"};
-const TRAYS=["editor","review","sent_back","approved"];
-const TAGC={review:"review",sent_back:"back",approved:"ok"};
+const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ · กำลังเตรียมโพสต์",ready:"พร้อมโพสต์",posted:"โพสต์แล้ว"};
+const TRAYS=["editor","review","sent_back","approved","ready","posted"];
+const TAGC={review:"review",sent_back:"back",approved:"ok",ready:"review",posted:"ok"};
+const STAGES=[["research","ไอเดีย"],["hook","ฮุก"],["script","สคริปต์"],["editor","หัวหน้าตรวจ"],["review","คุณตรวจ"],["publish","เตรียมโพสต์"],["ready","คุณโพสต์"],["posted","โพสต์แล้ว"]];
+const stageOf=p=>p.status==="editor"&&p.stage?p.stage:({editor:"editor",review:"review",sent_back:"editor",approved:"publish",ready:"ready",posted:"posted"})[p.status]||"editor";
+function stagesHtml(p){const cur=stageOf(p),i=STAGES.findIndex(x=>x[0]===cur),end=cur==="posted";
+  return `<ol class="stages" aria-label="ขั้นตอนของงานนี้">${STAGES.map((x,j)=>`<li class="${j<i||end?"done":j===i?(x[0]==="review"||x[0]==="ready"?"you":"on"):""}"${j===i?' aria-current="step"':""}>${x[1]}</li>`).join("")}</ol>`}
 let pieces=[],teamDb={},feedback=[],sel=null,db=null,me=null,chat=[];
 
 /* ---------- iso office ---------- */
@@ -340,7 +358,7 @@ const pctP=(x,y,z)=>{const[px,py]=P(x,y,z);return`left:${px/VW*100}%;top:${py/VH
 new ResizeObserver(()=>{$("office").style.setProperty("--k",$("office").clientWidth/VW)}).observe($("office"));
 function place(){
   const n=pieces.filter(p=>p.status==="review").length,cnt=k=>pieces.filter(p=>p.status===k).length,[wx,wy]=P(5.9,0,3.65);
-  let h=`<div class="wallov" style="left:${wx/VW*100}%;top:${wy/VH*100}%;transform:scale(var(--k,1)) matrix(${A/40},${B/40},0,${C/40},0,0)"><b>NORTHH.FX · วันนี้</b><div><span><em>${cnt("review")}</em>รอคุณตรวจ</span><span class="y"><em>${cnt("approved")}</em>อนุมัติแล้ว</span><span><em>${cnt("sent_back")+cnt("editor")}</em>ทีมกำลังแก้</span></div></div>`+`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
+  let h=`<div class="wallov" style="left:${wx/VW*100}%;top:${wy/VH*100}%;transform:scale(var(--k,1)) matrix(${A/40},${B/40},0,${C/40},0,0)"><b>NORTHH.FX · วันนี้</b><div><span><em>${cnt("review")}</em>รอคุณตรวจ</span><span class="y"><em>${cnt("ready")}</em>รอคุณโพสต์</span><span><em>${cnt("sent_back")+cnt("editor")}</em>ทีมกำลังแก้</span></div></div>`+`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
    +`<div class="ov zone dim" style="${pctP(20.8,8.8,0)}">PRODUCT · คอร์ส <em>เปิดปีหน้า</em></div><div class="ov zone dim" style="${pctP(20.8,17.4,0)}">FINANCE <em>เปิดปีหน้า</em></div>`
    +`<div class="ov zone" style="${pctP(1.4,17.4,0)}">มุมพัก</div><div class="ov zone me" style="${pctP(10.8,15.6,0)}">โต๊ะคุณ</div><div class="ov zone ed" style="${pctP(16.4,17.6,0)}">EDIT BAY · ตัดต่อ</div>`;
   if(n)h+=`<div class="ov" style="${pctP(14,13.1,2.4)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
@@ -364,7 +382,7 @@ function loop(t){
   const dt=Math.min(.1,(t-last)/1000);last=t;
   if(!still)tick(dt);
   acc+=dt;if(acc>1/12){acc=0;draw()}
-  cyc+=dt;if(cyc>4){cyc=0;shownT++;shown=agents[shownT%agents.length].id}
+  cyc+=dt;if(liveId)shown=liveId;else if(cyc>4){cyc=0;shownT++;shown=agents[shownT%agents.length].id}
   place();requestAnimationFrame(loop);
 }
 fit();requestAnimationFrame(loop);
@@ -372,21 +390,26 @@ fit();requestAnimationFrame(loop);
 /* ---------- board ---------- */
 function renderTally(){
   const n=k=>pieces.filter(p=>p.status===k).length;
-  $("tally").innerHTML=`<div class="you"><b>${n("review")}</b><span>รอคุณตรวจ</span></div><div><b>${n("editor")}</b><span>ทีมกำลังทำ</span></div><div><b>${n("sent_back")}</b><span>ตีกลับ</span></div><div><b>${n("approved")}</b><span>อนุมัติ</span></div>`;
+  $("tally").innerHTML=`<div class="you"><b>${n("review")}</b><span>รอคุณตรวจ</span></div><div class="you"><b>${n("ready")}</b><span>รอคุณโพสต์</span></div><div><b>${n("editor")+n("approved")}</b><span>ทีมกำลังทำ</span></div><div><b>${n("posted")}</b><span>โพสต์แล้ว</span></div>`;
 }
 function renderBoard(){
   $("board").innerHTML=TRAYS.map(t=>{const list=pieces.filter(p=>p.status===t);
-    return `<div class="tray ${t==="review"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
+    return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
 }
 function renderPiece(){
   const p=pieces.find(x=>x.id===sel),el=$("piece");if(!p){el.hidden=true;return}el.hidden=false;
   const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></header>
+  ${stagesHtml(p)}
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
-  <div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
-  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>
+  ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
+  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>`}
   ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}</div>`).join("")}</div>`:""}`;
+  if($("prep"))$("prep").onclick=()=>prepPost(p.id);
+  if($("reprep"))$("reprep").onclick=()=>prepPost(p.id);
+  if($("posted"))$("posted").onclick=()=>markPosted(p.id);
+  if(!$("ok"))return;
   $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim());
   $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}decide(p.id,"send_back",n)};
 }
@@ -398,6 +421,7 @@ function renderSide(){
   const ev=[];
   feedback.forEach(f=>{const p=pieces.find(x=>x.id===f.pieceId);ev.push({at:String(f.at||""),c:"#eabf41",t:"คุณ",x:`${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} ${p?p.title:f.pieceId}${f.handled?" · ทีมรับไปแล้ว":""}`})});
   pieces.filter(p=>p.status==="review").forEach(p=>ev.push({at:String(p.updated||""),c:col.editor,t:"หัวหน้าทีม",x:`ตรวจผ่าน ส่ง ${p.title} มาให้คุณ`}));
+  pieces.filter(p=>p.status==="ready").forEach(p=>ev.push({at:String(p.updated||""),c:col.publisher,t:"คนเตรียมโพสต์",x:`${p.title} พร้อมโพสต์แล้ว รอคุณกดโพสต์`}));
   ev.sort((a,b)=>b.at.localeCompare(a.at));
   const now=CAST.filter(c=>(teamDb[c[0]]||{}).now).map(c=>({c:c[3],t:c[1],x:teamDb[c[0]].now,at:""}));
   const all=[...ev.slice(0,6),...now].slice(0,9);
@@ -406,7 +430,8 @@ function renderSide(){
   const hr=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",hour12:false}).format(d);
   $("date").textContent=th;$("hello").textContent=hr<12?"อรุณสวัสดิ์ครับ":hr<17?"สวัสดีตอนบ่ายครับ":"สวัสดีตอนเย็นครับ";
   const ap=pieces.filter(p=>p.status==="approved").length,sb=pieces.filter(p=>p.status==="sent_back").length;
-  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${ap?` · อนุมัติแล้ว ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 9 คนพร้อมทำงาน งานใหม่จะมาถึงทุก 8 โมงเช้า";
+  const rd=pieces.filter(p=>p.status==="ready").length;
+  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${rd?` · พร้อมโพสต์ ${rd}`:""}${ap?` · กำลังเตรียมโพสต์ ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 9 คนพร้อมทำงาน สั่งงานได้ที่กล่อง สั่งงานทีม หรือรองานรอบ 8 โมงเช้า";
 }
 function tickClock(){$("clock").textContent=new Intl.DateTimeFormat("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"}).format(new Date())+" น."}
 tickClock();setInterval(tickClock,30000);
@@ -422,7 +447,7 @@ async function decide(id,verdict,note){
   try{const fref=await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
     await db.doc("pieces/"+id).update({status:verdict==="approve"?"approved":"sent_back",updated:at});
     const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว หัวหน้าทีมกำลังแก้ให้...";
-    if(verdict==="send_back")autoFix(id,note,fref&&fref.id);return "ok"}
+    if(verdict==="send_back")autoFix(id,note,fref&&fref.id);else prepPost(id);return "ok"}
   catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
 }
 $("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"nearest"})});
@@ -466,6 +491,121 @@ ${RULES}
     say("sys","แก้อัตโนมัติไม่สำเร็จ ("+(e&&e.code||"error")+") ทีมจะแก้ "+p.title+" ให้ในรอบ 8 โมงเช้า");
   }
   fixing.delete(id);
+}
+
+/* ---------- brief: team works the piece end to end ---------- */
+const running=new Set();let liveId=null;
+const KINDS={"Carousel":"Carousel 6-8 สไลด์ (ภาพจริง + การ์ด Notes)","Reel":"คลิป/รีลที่เจ้าของถ่ายและตัดเอง ส่งแค่ ไอเดีย hook สคริปต์ (บทพูด + ตัวหนังสือบนจอ) CTA แคปชัน","Single image":"โพสต์ภาพเดี่ยว 1 ภาพ + แคปชัน"};
+const PILLARS="1 Trading Psychology (ความกลัว ลังเล ความผิดพลาดในใจ) / 2 The Simple System (เช็กลิสต์ A+ Setup กระบวนการที่ทำซ้ำได้) / 3 The Identity Shift (เทรดเดอร์ที่นิ่ง ไม่ใช่สายปั่น) / 4 Prop Firm Diary (บันทึกการทำชาเลนจ์ ห้ามโชว์ตัวเลขกำไร)";
+const NOFACT="ห้ามใส่ตัวเลขสถิติ ชื่องานวิจัย หรือข้อเท็จจริงที่ต้องอ้างแหล่ง ถ้าจำเป็นจริงๆ ให้เขียนว่า [ต้องเช็กแหล่ง] แทน";
+const agentOf=id=>agents.find(a=>a.id===id);
+function holdDesk(id){const a=agentOf(id);liveId=id;if(!a||still)return;if(a.mode!=="walk"){const s=seat(id);if(Math.hypot(a.x-s.x,a.y-s.y)<.2){a.mode="sit";a.wait=999}else{a.path=route(a,s,id);a.mode="walk";a.next="home"}}}
+function release(id){const a=agentOf(id);if(a&&a.mode==="sit")a.wait=3+rnd()*4}
+function handTo(from,to){release(from);const a=agentOf(from);if(!a||still)return;const t=seat(to);a.path=route(a,{x:t.x+.7,y:t.y},to);a.mode="walk";a.carry=true;a.next="hand"}
+async function teamSet(id,now,state="working"){try{await db.doc("team/"+id).set({...(teamDb[id]||{}),now,state},{merge:true})}catch(e){try{await db.doc("team/"+id).update({now,state})}catch(_){}}}
+const askJson=async(prompt)=>{const j=await sample.json([{role:"user",content:prompt}],{cache:false,modelTier:"complex"});if(!j||typeof j!=="object")throw {code:"bad_output"};return j};
+const secs=a=>(Array.isArray(a)?a:[]).map(x=>({label:String(x&&x.label||""),text:String(x&&x.text||"")})).filter(x=>x.label&&x.text);
+async function runBrief(topic,kind){
+  if(!db){$("briefmsg").textContent="ยังเชื่อมฐานข้อมูลไม่ได้ ลองรีเฟรช";return}
+  if(!sample){$("briefmsg").textContent="หน้านี้ยังเรียกทีมไม่ได้ (ต้องเปิดใน claude.ai และอนุญาตให้ใช้ Claude)";return}
+  const id="brief-"+Date.now().toString(36),now=()=>new Date().toISOString();
+  const order=Math.max(0,...pieces.map(p=>+p.order||0))+1;
+  running.add(id);$("go").disabled=true;$("briefmsg").textContent="ทีมรับงานแล้ว ดูนักวิจัยในออฟฟิศได้เลย";
+  const base={title:topic?("กำลังหาไอเดีย: "+topic.slice(0,40)):"นักวิจัยกำลังเลือกหัวข้อ",kind,pillar:"",slot:"ยังไม่ลงคิว",status:"editor",stage:"research",order,editorNote:"",sections:[],brief:topic||"",source:"office",updated:now()};
+  let step="research";
+  try{
+    await db.doc("pieces/"+id).set(base);sel=id;
+    const existing=pieces.map(p=>p.title).filter(Boolean).slice(-20);
+    // 1 researcher
+    holdDesk("researcher");teamSet("researcher","หามุมให้งานใหม่: "+(topic||"เลือกหัวข้อเอง"));
+    const r=await askJson(`คุณคือ "นักวิจัย" ของทีมคอนเทนต์ northh.fx หน้าที่: เลือกมุมเล่าที่คนดูกลุ่มนี้จะหยุดดู
+${RULES}
+แกนเนื้อหา: ${PILLARS}
+${topic?"เจ้าของอยากทำเรื่อง: "+topic:"เจ้าของไม่ได้ให้หัวข้อ เลือกมุมที่ดีที่สุดเองจากแกนเนื้อหา"}
+รูปแบบงาน: ${KINDS[kind]}
+งานที่มีอยู่แล้ว ห้ามซ้ำ: ${JSON.stringify(existing)}
+${NOFACT}
+ตอบเป็น JSON อย่างเดียว: {"title":"ชื่องานสั้นภาษาไทย","pillar":"ชื่อแกนภาษาอังกฤษตามรายการ","angle":"มุมเล่า 1-2 ประโยค","why":"ทำไมคนดูกลุ่มนี้จะสนใจ 1 ประโยค","points":["ประเด็นหลัก 3-5 ข้อ"]}`);
+    const idea=`มุม: ${r.angle||""}\nทำไมคนจะสนใจ: ${r.why||""}\n\nประเด็นหลัก\n${(r.points||[]).map((x,i)=>(i+1)+". "+x).join("\n")}`;
+    await db.doc("pieces/"+id).update({title:String(r.title||topic||"งานใหม่"),pillar:String(r.pillar||""),stage:"hook",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea}],updated:now()});
+    teamSet("researcher","ส่งไอเดีย "+(r.title||"")+" ให้คนเขียน hook แล้ว");handTo("researcher","hook-writer");
+    // 2 hook writer
+    step="hook";holdDesk("hook-writer");teamSet("hook-writer","เขียน 3 hook ให้: "+(r.title||""));
+    const h=await askJson(`คุณคือ "คนเขียน hook" ของ northh.fx เขียนประโยคเปิดที่หยุดนิ้วโป้งได้ใน 1 วินาที
+${RULES}
+รูปแบบงาน: ${KINDS[kind]}
+ไอเดียจากนักวิจัย: ${idea}
+เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
+${NOFACT}
+ตอบเป็น JSON อย่างเดียว: {"hooks":["...","...","..."],"pick":0,"why":"ทำไมเลือกอันนี้ 1 ประโยค"}`);
+    const hooks=(h.hooks||[]).map(String).slice(0,3),pick=Math.min(Math.max(+h.pick||0,0),Math.max(hooks.length-1,0));
+    if(!hooks.length)throw {code:"bad_output"};
+    const hookTxt=hooks.map((x,i)=>(i===pick?"★ ":"")+(i+1)+". "+x).join("\n\n")+(h.why?"\n\nเลือกข้อ "+(pick+1)+": "+h.why:"");
+    await db.doc("pieces/"+id).update({stage:"script",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],updated:now()});
+    teamSet("hook-writer","ส่ง 3 hook ให้คนเขียนสคริปต์แล้ว");handTo("hook-writer","script-writer");
+    // 3 script writer
+    step="script";holdDesk("script-writer");teamSet("script-writer","เขียนสคริปต์ + แคปชัน: "+(r.title||""));
+    const labels=kind==="Reel"?'"Script" (บทพูด + ตัวหนังสือบนจอ แยกเป็นช็อตสั้นๆ), "CTA", "Caption"':kind==="Carousel"?'"Script" (เขียนทีละสไลด์ "สไลด์ 1/8" ...), "CTA", "Caption"':'"Image text" (ข้อความบนภาพ), "Caption"';
+    const sc=await askJson(`คุณคือ "คนเขียนสคริปต์" ของ northh.fx
+${RULES}
+รูปแบบงาน: ${KINDS[kind]}
+ไอเดีย: ${idea}
+Hook ที่เลือก: ${hooks[pick]}
+เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
+${NOFACT}
+ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}]} ใช้ label ตามลำดับนี้: ${labels}`);
+    const draft=secs(sc.sections);if(!draft.length)throw {code:"bad_output"};
+    const all=[{label:"Hook",text:hooks[pick]},...draft];
+    await db.doc("pieces/"+id).update({stage:"editor",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt},...draft],updated:now()});
+    teamSet("script-writer","ส่งร่างให้หัวหน้าทีมตรวจแล้ว");handTo("script-writer","editor");
+    // 4 editor
+    step="editor";holdDesk("editor");teamSet("editor","ตรวจงานใหม่: "+(r.title||""));
+    const ed=await askJson(`คุณคือ "หัวหน้าทีม" ของ northh.fx ตรวจทุกชิ้นก่อนถึงมือเจ้าของ เข้มเรื่องกฎแบรนด์
+${RULES}
+รูปแบบงาน: ${KINDS[kind]}
+ร่างงาน (JSON): ${JSON.stringify(all)}
+ตรวจ: hook ได้คำตอบในเนื้อหาจริงไหม เสียงเป็นเพื่อนคุยไหม ไม่มีสัญญาณเทรด ไม่มีตัวเลขหรืองานวิจัยที่แต่งขึ้น แคปชันไม่มีขีดยาว มี disclaimer แฮชแท็กไม่เกิน 5
+แก้ให้เรียบร้อยเองเลย (ไม่ต้องตีกลับ) คงส่วนที่ดีไว้
+ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
+    const fin=secs(ed.sections);if(!fin.length)throw {code:"bad_output"};
+    await db.doc("pieces/"+id).update({status:"review",stage:"review",sections:[...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว"),updated:now()});
+    teamSet("editor","ตรวจผ่าน ส่ง "+(r.title||"")+" ไปที่โต๊ะคุณแล้ว");release("editor");
+    const a=agentOf("editor");if(a&&!still){a.path=route(a,{x:13.2,y:13.1});a.mode="walk";a.carry=true;a.next="drop"}
+    $("briefmsg").textContent="เสร็จแล้ว "+(r.title||"")+" อยู่ที่ รอคุณตรวจ";
+  }catch(e){
+    const who={research:"researcher",hook:"hook-writer",script:"script-writer",editor:"editor"}[step];
+    try{await db.doc("pieces/"+id).update({status:"editor",stage:step,editorNote:"ทำในหน้านี้ต่อไม่ได้ตอนขั้น "+step+" ("+(e&&e.code||"error")+") ทีมจะทำต่อในรอบ 8 โมงเช้า",updated:now()})}catch(_){}
+    if(who)teamSet(who,"งานใหม่ค้างที่ขั้นนี้ จะทำต่อรอบ 8 โมงเช้า");
+    $("briefmsg").textContent=e&&e.code==="rate_limited"?"ทีมยุ่งอยู่ ลองใหม่อีกสักครู่":"ทีมทำต่อไม่ได้ตอนนี้ ("+(e&&e.code||"error")+") งานถูกเก็บไว้ในบอร์ด";
+    if(e&&e.code==="not_granted")sample=null;
+  }
+  running.delete(id);liveId=null;$("go").disabled=false;renderAll();
+}
+$("brief").addEventListener("submit",e=>{e.preventDefault();if($("go").disabled)return;const t=$("topic").value.trim();$("topic").value="";runBrief(t,$("kind").value)});
+
+async function prepPost(id){
+  const p=pieces.find(x=>x.id===id);if(!p||running.has(id))return;
+  if(!sample){say("sys","อนุมัติ "+p.title+" แล้ว คนเตรียมโพสต์จะจัดให้ในรอบ 8 โมงเช้า");return}
+  running.add(id);renderPiece();holdDesk("publisher");teamSet("publisher","เตรียมโพสต์: "+p.title);
+  const body=(p.sections||[]).filter(s=>!/ไอเดีย|3 ตัวเลือก|พร้อมโพสต์/.test(s.label));
+  try{
+    const j=await askJson(`คุณคือ "คนเตรียมโพสต์" ของ northh.fx เตรียมทุกอย่างให้เจ้าของกดโพสต์เอง (คุณไม่โพสต์เอง)
+${RULES}
+แพลตฟอร์ม: IG + Facebook โพสต์พร้อมกัน เวลาปกติวันธรรมดา 19:30 (เวลาไทย)
+งาน: ${p.title} (${p.kind} · ${p.pillar} · คิว: ${p.slot})
+เนื้อหาที่อนุมัติแล้ว (JSON): ${JSON.stringify(body)}
+ตอบเป็น JSON อย่างเดียว: {"slot":"วันและเวลาที่แนะนำ ภาษาไทยสั้นๆ","ig":"แคปชัน IG พร้อมใช้ (มี disclaimer แฮชแท็กไม่เกิน 5 ห้ามขีดยาว)","fb":"แคปชัน Facebook พร้อมใช้ (แฮชแท็ก 0-3)","checklist":["สิ่งที่ต้องเช็กก่อนกดโพสต์ 4-7 ข้อ เช่น ไฟล์ ขนาดภาพ ปก คีย์เวิร์ดที่ต้องตั้ง"]}`);
+    const ready=`เวลาโพสต์: ${j.slot||p.slot}\n\nแคปชัน IG\n${j.ig||""}\n\nแคปชัน Facebook\n${j.fb||""}\n\nเช็กก่อนกดโพสต์\n${(j.checklist||[]).map(x=>"☐ "+x).join("\n")}`;
+    const keep=(p.sections||[]).filter(s=>s.label!=="พร้อมโพสต์ (คนเตรียมโพสต์)");
+    await db.doc("pieces/"+id).update({status:"ready",stage:"ready",slot:String(j.slot||p.slot||""),sections:[{label:"พร้อมโพสต์ (คนเตรียมโพสต์)",text:ready},...keep],updated:new Date().toISOString()});
+    teamSet("publisher",p.title+" พร้อมโพสต์ รอคุณกดโพสต์");say("sys","คนเตรียมโพสต์จัด "+p.title+" เสร็จแล้ว อยู่ที่ พร้อมโพสต์");
+  }catch(e){teamSet("publisher","รอเตรียม "+p.title+" ในรอบ 8 โมงเช้า");say("sys","เตรียมโพสต์ในหน้านี้ไม่สำเร็จ ("+(e&&e.code||"error")+") ทีมจะทำให้รอบ 8 โมงเช้า");if(e&&e.code==="not_granted")sample=null}
+  release("publisher");running.delete(id);liveId=null;renderAll();
+}
+async function markPosted(id){
+  const p=pieces.find(x=>x.id===id);if(!p||!db)return;const at=new Date().toISOString();
+  try{await db.doc("pieces/"+id).update({status:"posted",stage:"posted",postedAt:at,updated:at});teamSet("analyst","รอยอดของ "+p.title+" (โพสต์ "+when(at)+")","rest");say("sys","บันทึกแล้วว่าโพสต์ "+p.title+" นักวิเคราะห์จะดูยอดให้")}
+  catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"))}
 }
 
 /* ---------- secretary chat ---------- */
