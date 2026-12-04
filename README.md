@@ -12,6 +12,8 @@ researcher -> manager (brief) -> hook-writer -> script-writer -> designer | (ree
 ## Run it
 - `/content-run` : one piece end to end (next calendar slot, or give a topic / date / format). Skill: `.claude/skills/content-run/SKILL.md`
 - `/content-week` : weekly review and next week's calendar. Skill: `.claude/skills/content-week/SKILL.md`
+- Every night 03:00 Thai a scheduled run makes 3 pieces for the morning review; daytime runs move approvals into Notion. Skill: `.claude/skills/content-nightly/SKILL.md`, piece folders on branch `content-bank`
+- Approved pieces go to Notion Content Tracker (reels as Ready to Record): `team/notion.md`
 - Reel edits: say "ตัดเบื้องต้นเสร็จแล้ว" in a session on North's Mac (video-editor needs CapCut).
 
 ## Structure

@@ -1,0 +1,28 @@
+---
+name: content-nightly
+description: The team's scheduled shift. 03:00 Thai = produce the day's scripts for North's morning review; daytime runs = move North's approvals into Notion and fix sent-back pieces. Used by the scheduled task, or when the owner says "รันกะดึก".
+---
+# Scheduled shift
+
+Work on branch `content-bank` (create it from main if missing; merge main into it at the start of every run; commit and push piece folders there at the end). Read team/handoff.md, team/notion.md, brand/niche.md.
+
+Check the Thai time (Asia/Bangkok) and do the matching shift.
+
+## Every run (do first)
+1. Office inbox: read `feedback` where handled=false in the Office artifact db (https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E).
+   - send_back: editor turns the note into a fix brief, the named agent fixes, editor re-reviews, piece back to status review, feedback handled=true.
+   - approve: piece status approved. Then push it to Notion per team/notion.md (reel -> Ready to Record; carousel / single -> publisher pack first, then Ready to Post). Save notionUrl in piece.json. feedback handled=true.
+2. If the Office db or Notion is unreachable, say so in the run summary and continue with what works. Never guess approvals.
+
+## Night shift (01:00-05:59 Thai): produce
+- Target: **3 new pieces** for North's morning review (override: a number in tasks/calendar.md line `Nightly target: N`).
+- Take the next unplanned slots in tasks/calendar.md first; if the calendar has fewer open slots than the target, add pieces to the bank (slot "bank") using the next ideas from tasks/briefs.md / researcher.
+- For each piece run the /content-run pipeline (research -> brief -> hooks -> script -> design for carousels -> editor). Stop at status review; North approves in the Office.
+- Mix: at least 1 reel and 1 carousel or single image when there are 3+ pieces; never two pieces with the same keyword.
+- Keep the Office live (team/{agentId} now/state) as the agents work.
+
+## Day shifts (other times): sync only
+Only the "every run" steps. Do not start new pieces.
+
+## End of every run
+Commit and push the piece folders to content-bank. Write a 3-line summary: pieces produced (titles), approvals moved to Notion (with links), anything blocked and what North must do. Never post anything to social platforms.

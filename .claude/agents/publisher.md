@@ -13,7 +13,7 @@ Read brand/niche.md, pieces/<id>/04-script.md, 06-review.md (must be PASS and ow
 ## Output: pieces/<id>/07-publish.md
 A checklist North can tick in 2 minutes:
 - [ ] Files (paths) - [ ] Slot (Thai time) - [ ] Caption IG / FB (paste-ready) - [ ] Hashtags - [ ] Alt text - [ ] Keyword / comment reply to arm - [ ] Disclaimer present
-Set piece.json status "ready" and mirror it to the Office (team/handoff.md).
+Set piece.json status "ready" and mirror it to the Office (team/handoff.md). Update the piece's Notion Content Tracker page per team/notion.md (Status Ready to Post).
 
 ## After posting
 Only when North confirms it is posted: write the time into tasks/calendar.md, set status "posted", and tell the analyst when to read it (48h and 7d).

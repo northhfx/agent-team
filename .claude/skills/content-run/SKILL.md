@@ -35,6 +35,9 @@ Verdict PASS or SEND BACK with numbered fixes per agent. Loop the named agents, 
 ## 8. Publish pack (publisher), only after North approves
 If North already approved in this conversation or in the Office: 07-publish.md, status ready. Otherwise stop at review.
 
+## 9. Notion (after approval)
+Push the approved piece to North's Notion Content Tracker per team/notion.md: reels as Ready to Record (shoot prep), carousels / single images as Ready to Post.
+
 ## Keep the Office live
 At the start and end of every step, if the artifact tools are available, update `team/{agentId}` with a one-line Thai `now` and `state` (working / idle / waiting). Append every step to piece.json history.
 
