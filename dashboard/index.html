@@ -8,7 +8,7 @@
    PICTURE the office scene: Content Studio desks, head's desk, your desk with an inbox, lounge, and Product/Finance rooms waiting for next year
    COLOUR bright isometric studio: cream walls, light wood, lavender/yellow/mint rugs, purple #5e17eb wall screen, yellow #eabf41 for "your turn"
    TYPE DM Sans 800 + Noto Sans Thai
-   LAYOUT top bar + morning greeting; office scene left with name tags, right rail: decisions waiting + live feed; below, board + piece left, secretary chat right; phone stacks */
+   LAYOUT top bar + morning greeting; office scene left with name tags, right rail: brief box (owner commissions a piece, team runs research > hook > script > editor live) + decisions waiting + live feed; below, board + piece left, secretary chat right; phone stacks */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#141218,#f5f3ff);--mute:light-dark(#6b6875,#9a98a6);--line:light-dark(#e6e3ee,#26242d);--panel:light-dark(#f6f4fb,#17161c);--pur:#5e17eb;--lav:light-dark(#7c4ef0,#ad7af8);--lavbg:light-dark(#ece3ff,#2a1d47);--yel:#eabf41;--yelbg:light-dark(#fdf3d3,#3a2f10);--red:light-dark(#c2410c,#fb923c);--grn:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,7 +54,7 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:1px}
 .grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:24px}
 @media(min-width:1000px){.grid{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}}
-.board{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.board{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tray{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:150px}
 .tray h3{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
@@ -77,7 +77,7 @@ h2{font:800 20px/1.2 "DM Sans","Noto Sans Thai",sans-serif;margin:0 0 12px}
 .sec h4{margin:0 0 4px;font-size:14px;color:var(--lav)}
 .sec pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Noto Sans Thai",sans-serif;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .act{display:grid;gap:10px;margin-top:18px}
-textarea,input{font:16px "Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea,input,select{font:16px "Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{min-height:76px;resize:vertical}
 textarea:focus,input:focus{outline:2px solid var(--lav);outline-offset:1px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -131,6 +131,36 @@ form.say input{flex:1}
 .nm i{width:6px;height:6px;border-radius:50%;flex:none}
 .nm.me{background:#eabf41}
 .foot{font-size:13px;color:var(--mute);margin-top:24px}
+.brief textarea{min-height:64px}
+.brief .row{display:flex;gap:8px;margin-top:8px}
+.brief select{width:auto;flex:1}
+.brief small#briefmsg{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.stages{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0 2px;padding:0;list-style:none;font-size:12px}
+.stages li{padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.stages li.done{color:var(--grn);border-color:transparent;background:light-dark(#ecfdf3,#0f2a19)}
+.stages li.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.stages li.you{background:var(--yel);color:#1a1220;border-color:var(--yel)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs:empty{display:none}
+.thumbs span{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer}
+.attach{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:600 14px "Noto Sans Thai",sans-serif;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.attach:focus-within{outline:2px solid var(--lav)}
+.brief input#links{margin-top:8px}
+.refimgs{display:flex;gap:8px;flex-wrap:wrap}
+.refimgs img{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.reflinks a{color:var(--lav);overflow-wrap:anywhere}
+.drop{outline:2px dashed var(--lav)!important;outline-offset:2px;background:var(--lavbg)!important}
+.evs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.evc{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.evc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--panel)}
+.evc figcaption{padding:8px 10px;display:grid;gap:2px;font-size:13px;line-height:1.4}
+.evc small{color:var(--mute);font-size:12px}
+.evl a,.evl .dl{color:var(--lav);font:600 13px "Noto Sans Thai",sans-serif;background:none;border:0;padding:0;cursor:pointer}
+.fun{display:inline-block;font:800 10px/1 "DM Sans",sans-serif;letter-spacing:.06em;padding:3px 6px;border-radius:5px;background:var(--lavbg);color:var(--lav);margin-right:6px;vertical-align:2px}
+.km{display:block;font-size:13px;line-height:1.4;color:var(--ink);opacity:.8;margin:2px 0}
+.b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
 <div class="band">
@@ -145,7 +175,14 @@ form.say input{flex:1}
       <div class="info" id="info">กดที่ตัวละครเพื่อดูว่ากำลังทำอะไร หรือกดโต๊ะคุณเพื่อดูงานที่รอตรวจ</div>
     </div>
     <div class="side">
+      <section class="brief"><header><div><b>สั่งงานทีม</b><small>ทีมจะส่งงานต่อกันเอง ตั้งแต่ไอเดียจนหัวหน้าตรวจ แล้วส่งมาให้คุณ</small></div></header>
+        <form id="brief"><textarea id="topic" aria-label="หัวข้อหรือไอเดีย" placeholder="หัวข้อหรือไอเดีย เช่น ทำไมเลื่อน SL แล้วเจ็บกว่าเดิม (เว้นว่างได้) ลากภาพมาวางตรงนี้ได้"></textarea>
+        <input id="links" aria-label="ลิงก์ ref" placeholder="ลิงก์ ref เช่น Instagram, TikTok, YouTube (ใส่ได้หลายลิงก์)" autocomplete="off">
+        <div class="thumbs" id="briefimgs"></div>
+        <div class="row"><label class="attach" title="แนบภาพ ref หรือวางภาพลงในช่องหัวข้อ">แนบภาพ<input type="file" id="imgs" accept="image/*" multiple hidden></label><select id="kind" aria-label="รูปแบบงาน"><option value="Carousel">Carousel</option><option value="Reel">คลิป/รีล</option><option value="Single image">โพสต์ภาพเดี่ยว</option></select><button class="b go" type="submit" id="go">ให้ทีมเริ่มทำ</button></div>
+        <small id="briefmsg"></small><small id="refn" style="display:block;color:var(--mute);font-size:12px;margin-top:2px"></small></form></section>
       <section class="asks"><header><div><b>หัวหน้าทีมขอให้คุณตัดสิน</b><small id="askn">0 งานรออยู่</small></div><button class="b sm" id="okall" hidden>อนุมัติทั้งหมด</button></header><div id="asks"></div></section>
+      <section class="learn"><details><summary style="cursor:pointer;list-style:none"><header style="margin:0"><div><b>ทีมเรียนรู้อะไรแล้ว</b><small id="lessn">กำลังโหลด...</small></div><span class="pill sm">ดู</span></header></summary><div id="lessons" style="margin-top:10px;max-height:340px;overflow-y:auto"></div></details></section>
       <section class="feed"><header><b>ทีมเพิ่งทำอะไร</b><span class="pill live sm">● Live</span></header><div id="feed"></div></section>
     </div>
   </div>
@@ -160,7 +197,8 @@ form.say input{flex:1}
       <div class="who"><div class="av">ล</div><div><b>เลขา</b><br><small style="color:var(--mute)">ถามเรื่องงาน หรือสั่งอนุมัติ/ตีกลับในแชทได้</small></div></div>
       <div class="log" id="log"><div class="msg ai">สวัสดีครับ ผมสรุปงานที่รอคุณตรวจให้ได้ หรือพิมพ์ เช่น "ตีกลับคลิป B hook ยังไม่โดน" ผมจะส่งกลับให้หัวหน้าทีมพร้อมโน้ต</div></div>
       <div class="chips" id="chips"><button data-q="วันนี้มีงานอะไรรอฉันตรวจบ้าง">งานที่รอฉันตรวจ</button><button data-q="สรุปสั้นๆ ว่าแต่ละงานอยู่ขั้นไหน">สถานะทั้งหมด</button></div>
-      <form class="say" id="say"><input id="q" placeholder="พิมพ์ถามเลขา..." autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
+      <div class="thumbs" id="chatimgs"></div>
+      <form class="say" id="say"><label class="attach" title="แนบภาพ">ภาพ<input type="file" id="cimgs" accept="image/*" multiple hidden></label><input id="q" placeholder="พิมพ์ถามเลขา ลากภาพหรือลิงก์มาวางได้" autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
     </aside>
   </div>
   <p class="foot">กดตีกลับแล้วหัวหน้าทีมจะแก้ตามโน้ตให้ทันที แล้วส่งกลับมาที่ "รอคุณตรวจ" ถ้าแก้ในหน้านี้ไม่ได้ ทีมจะแก้ให้ในรอบ 8 โมงเช้า</p>
@@ -171,10 +209,14 @@ form.say input{flex:1}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const when=iso=>{try{return new Date(iso).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
-const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ"};
-const TRAYS=["editor","review","sent_back","approved"];
-const TAGC={review:"review",sent_back:"back",approved:"ok"};
-let pieces=[],teamDb={},feedback=[],sel=null,db=null,me=null,chat=[];
+const ST={editor:"ทีมกำลังทำ",review:"รอคุณตรวจ",sent_back:"ตีกลับแล้ว",approved:"อนุมัติ · กำลังเตรียมโพสต์",ready:"พร้อมโพสต์",posted:"โพสต์แล้ว"};
+const TRAYS=["editor","review","sent_back","approved","ready","posted"];
+const TAGC={review:"review",sent_back:"back",approved:"ok",ready:"review",posted:"ok"};
+const STAGES=[["research","ไอเดีย"],["hook","ฮุก"],["script","สคริปต์"],["editor","หัวหน้าตรวจ"],["review","คุณตรวจ"],["publish","เตรียมโพสต์"],["ready","คุณโพสต์"],["posted","โพสต์แล้ว"]];
+const stageOf=p=>p.status==="editor"&&p.stage?p.stage:({editor:"editor",review:"review",sent_back:"editor",approved:"publish",ready:"ready",posted:"posted"})[p.status]||"editor";
+function stagesHtml(p){const cur=stageOf(p),i=STAGES.findIndex(x=>x[0]===cur),end=cur==="posted";
+  return `<ol class="stages" aria-label="ขั้นตอนของงานนี้">${STAGES.map((x,j)=>`<li class="${j<i||end?"done":j===i?(x[0]==="review"||x[0]==="ready"?"you":"on"):""}"${j===i?' aria-current="step"':""}>${x[1]}</li>`).join("")}</ol>`}
+let downloads=null,pieces=[],teamDb={},feedback=[],refs=[],lessons=[],sel=null,db=null,me=null,chat=[],assets=null;
 
 /* ---------- iso office ---------- */
 const VW=1200,VH=820,OX=496,OY=150,A=26,B=15,C=26,NS="http://www.w3.org/2000/svg";
@@ -340,7 +382,7 @@ const pctP=(x,y,z)=>{const[px,py]=P(x,y,z);return`left:${px/VW*100}%;top:${py/VH
 new ResizeObserver(()=>{$("office").style.setProperty("--k",$("office").clientWidth/VW)}).observe($("office"));
 function place(){
   const n=pieces.filter(p=>p.status==="review").length,cnt=k=>pieces.filter(p=>p.status===k).length,[wx,wy]=P(5.9,0,3.65);
-  let h=`<div class="wallov" style="left:${wx/VW*100}%;top:${wy/VH*100}%;transform:scale(var(--k,1)) matrix(${A/40},${B/40},0,${C/40},0,0)"><b>NORTHH.FX · วันนี้</b><div><span><em>${cnt("review")}</em>รอคุณตรวจ</span><span class="y"><em>${cnt("approved")}</em>อนุมัติแล้ว</span><span><em>${cnt("sent_back")+cnt("editor")}</em>ทีมกำลังแก้</span></div></div>`+`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
+  let h=`<div class="wallov" style="left:${wx/VW*100}%;top:${wy/VH*100}%;transform:scale(var(--k,1)) matrix(${A/40},${B/40},0,${C/40},0,0)"><b>NORTHH.FX · วันนี้</b><div><span><em>${cnt("review")}</em>รอคุณตรวจ</span><span class="y"><em>${cnt("ready")}</em>รอคุณโพสต์</span><span><em>${cnt("sent_back")+cnt("editor")}</em>ทีมกำลังแก้</span></div></div>`+`<div class="ov zone" style="${pctP(1,1.1,0)}">CONTENT STUDIO</div>`
    +`<div class="ov zone dim" style="${pctP(20.8,8.8,0)}">PRODUCT · คอร์ส <em>เปิดปีหน้า</em></div><div class="ov zone dim" style="${pctP(20.8,17.4,0)}">FINANCE <em>เปิดปีหน้า</em></div>`
    +`<div class="ov zone" style="${pctP(1.4,17.4,0)}">มุมพัก</div><div class="ov zone me" style="${pctP(10.8,15.6,0)}">โต๊ะคุณ</div><div class="ov zone ed" style="${pctP(16.4,17.6,0)}">EDIT BAY · ตัดต่อ</div>`;
   if(n)h+=`<div class="ov" style="${pctP(14,13.1,2.4)}"><div class="bub you">รอคุณตรวจ ${n} งาน</div></div>`;
@@ -364,7 +406,7 @@ function loop(t){
   const dt=Math.min(.1,(t-last)/1000);last=t;
   if(!still)tick(dt);
   acc+=dt;if(acc>1/12){acc=0;draw()}
-  cyc+=dt;if(cyc>4){cyc=0;shownT++;shown=agents[shownT%agents.length].id}
+  cyc+=dt;if(liveId)shown=liveId;else if(cyc>4){cyc=0;shownT++;shown=agents[shownT%agents.length].id}
   place();requestAnimationFrame(loop);
 }
 fit();requestAnimationFrame(loop);
@@ -372,32 +414,48 @@ fit();requestAnimationFrame(loop);
 /* ---------- board ---------- */
 function renderTally(){
   const n=k=>pieces.filter(p=>p.status===k).length;
-  $("tally").innerHTML=`<div class="you"><b>${n("review")}</b><span>รอคุณตรวจ</span></div><div><b>${n("editor")}</b><span>ทีมกำลังทำ</span></div><div><b>${n("sent_back")}</b><span>ตีกลับ</span></div><div><b>${n("approved")}</b><span>อนุมัติ</span></div>`;
+  $("tally").innerHTML=`<div class="you"><b>${n("review")}</b><span>รอคุณตรวจ</span></div><div class="you"><b>${n("ready")}</b><span>รอคุณโพสต์</span></div><div><b>${n("editor")+n("approved")}</b><span>ทีมกำลังทำ</span></div><div><b>${n("posted")}</b><span>โพสต์แล้ว</span></div>`;
 }
 function renderBoard(){
   $("board").innerHTML=TRAYS.map(t=>{const list=pieces.filter(p=>p.status===t);
-    return `<div class="tray ${t==="review"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
+    return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${p.funnel?`<span class="fun">${esc(p.funnel)}</span>`:""}${esc(p.title)}</b>${p.keyMessage?`<span class="km">${esc(p.keyMessage)}</span>`:""}<small>${esc(p.kind)} · ${esc(p.slot)}${p.notionUrl?" · Notion":""}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
 }
+let fbFor=null,fbDraft="";
 function renderPiece(){
   const p=pieces.find(x=>x.id===sel),el=$("piece");if(!p){el.hidden=true;return}el.hidden=false;
+  if($("fbnote")&&fbFor===p.id)fbDraft=$("fbnote").value;if(fbFor!==p.id){fbFor=p.id;fbDraft="";pend.fb=[]}
   const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></header>
+  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${p.funnel?esc(p.funnel)+" · ":""}${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}${p.dmKeyword?" · DM: "+esc(p.dmKeyword):""}</small>${p.keyMessage?`<div class="km" style="font-size:15px;margin-top:4px">Key message: ${esc(p.keyMessage)}</div>`:""}</div><span style="display:flex;gap:8px;align-items:center">${/^https:\/\//.test(p.notionUrl||"")?`<a class="tag" href="${esc(p.notionUrl)}" target="_blank" rel="noopener">เปิดใน Notion</a>`:""}<span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></span></header>
+  ${stagesHtml(p)}
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
+  ${(p.status==="approved"||p.status==="ready")&&!p.notionUrl?`<p class="note">จะขึ้น Notion ภายในรอบ ${esc(nextShift(SYNCS))}</p>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
-  <div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
-  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>
-  ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}</div>`).join("")}</div>`:""}`;
-  $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim());
-  $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}decide(p.id,"send_back",n)};
+  ${evidenceHtml(p.evidence)}
+  ${refsHtml(p.refs)}
+  ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้ (ลากภาพหรือวางภาพตรงนี้ได้)"></textarea>
+  <div class="thumbs" id="fbimgs"></div>
+  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button><label class="attach" title="แนบภาพประกอบโน้ต">แนบภาพ<input type="file" id="fbfile" accept="image/*" multiple hidden></label></div><small id="actmsg" style="color:var(--mute)"></small></div>`}
+  ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}${(f.images||[]).length?`<div class="thumbs">${f.images.filter(x=>x&&x.assetId).map(x=>`<span><a href="${esc(blobUrl(x))}" target="_blank" rel="noopener"><img src="${esc(blobUrl(x))}" alt="ภาพที่แนบตอน${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"}"></a></span>`).join("")}</div>`:""}</div>`).join("")}</div>`:""}`;
+  if($("prep"))$("prep").onclick=()=>prepPost(p.id);
+  if($("reprep"))$("reprep").onclick=()=>prepPost(p.id);
+  if($("posted"))$("posted").onclick=()=>markPosted(p.id);
+  if(!$("ok"))return;
+  $("fbnote").value=fbDraft;renderThumbs("fb");
+  $("fbfile").onchange=e=>{addImgs("fb",e.target.files);e.target.value=""};
+  $("fbnote").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("fb",f)}});
+  dropZone($("piece").querySelector(".act"),"fb");
+  $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim(),takeImgs("fb"));
+  $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n&&pend.fb.length){$("actmsg").textContent="พิมพ์โน้ตสั้นๆ ด้วยว่าภาพนี้อยากให้แก้อะไร";$("fbnote").focus();return}if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}fbDraft="";decide(p.id,"send_back",n,takeImgs("fb"))};
 }
 function renderSide(){
   const rv=pieces.filter(p=>p.status==="review");
   $("askn").textContent=rv.length?rv.length+" งานรออยู่":"ไม่มีงานค้าง";$("okall").hidden=rv.length<2;
-  $("asks").innerHTML=rv.length?rv.map(p=>`<div class="ask"><small>${esc(p.kind)} · ${esc(p.slot)}</small><b>${esc(p.title)}</b>${p.editorNote?`<p>${esc(p.editorNote)}</p>`:""}<div class="btns"><button class="go" data-ok="${esc(p.id)}">อนุมัติ</button><button data-open="${esc(p.id)}">เปิดดู / ตีกลับ</button></div></div>`).join(""):'<p class="empty">ตอนนี้ไม่มีอะไรรอคุณ ทีมจะส่งงานใหม่ตอน 8 โมงเช้า</p>';
+  $("asks").innerHTML=rv.length?rv.map(p=>`<div class="ask"><small>${p.funnel?esc(p.funnel)+" · ":""}${esc(p.kind)} · ${esc(p.slot)}</small><b>${esc(p.title)}</b>${p.keyMessage?`<span class="km">${esc(p.keyMessage)}</span>`:""}${p.editorNote?`<p>${esc(p.editorNote)}</p>`:""}<div class="btns"><button class="go" data-ok="${esc(p.id)}">อนุมัติ</button><button data-open="${esc(p.id)}">เปิดดู / ตีกลับ</button></div></div>`).join(""):'<p class="empty">ตอนนี้ไม่มีอะไรรอคุณ ทีมจะส่งงานใหม่ตอน 8 โมงเช้า</p>';
   const col=Object.fromEntries(CAST.map(c=>[c[0],c[3]])),thn=Object.fromEntries(CAST.map(c=>[c[0],c[1]]));
   const ev=[];
   feedback.forEach(f=>{const p=pieces.find(x=>x.id===f.pieceId);ev.push({at:String(f.at||""),c:"#eabf41",t:"คุณ",x:`${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} ${p?p.title:f.pieceId}${f.handled?" · ทีมรับไปแล้ว":""}`})});
   pieces.filter(p=>p.status==="review").forEach(p=>ev.push({at:String(p.updated||""),c:col.editor,t:"หัวหน้าทีม",x:`ตรวจผ่าน ส่ง ${p.title} มาให้คุณ`}));
+  pieces.filter(p=>p.status==="ready").forEach(p=>ev.push({at:String(p.updated||""),c:col.publisher,t:"คนเตรียมโพสต์",x:`${p.title} พร้อมโพสต์แล้ว รอคุณกดโพสต์`}));
   ev.sort((a,b)=>b.at.localeCompare(a.at));
   const now=CAST.filter(c=>(teamDb[c[0]]||{}).now).map(c=>({c:c[3],t:c[1],x:teamDb[c[0]].now,at:""}));
   const all=[...ev.slice(0,6),...now].slice(0,9);
@@ -406,7 +464,8 @@ function renderSide(){
   const hr=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",hour12:false}).format(d);
   $("date").textContent=th;$("hello").textContent=hr<12?"อรุณสวัสดิ์ครับ":hr<17?"สวัสดีตอนบ่ายครับ":"สวัสดีตอนเย็นครับ";
   const ap=pieces.filter(p=>p.status==="approved").length,sb=pieces.filter(p=>p.status==="sent_back").length;
-  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${ap?` · อนุมัติแล้ว ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 9 คนพร้อมทำงาน งานใหม่จะมาถึงทุก 8 โมงเช้า";
+  const rd=pieces.filter(p=>p.status==="ready").length;
+  $("sum").textContent=pieces.length?`หัวหน้าทีมตรวจงานแล้วส่งมาให้คุณ ${rv.length} ชิ้น${rd?` · พร้อมโพสต์ ${rd}`:""}${ap?` · กำลังเตรียมโพสต์ ${ap}`:""}${sb?` · ทีมกำลังแก้ ${sb}`:""}`:"ทีม 9 คนพร้อมทำงาน สั่งงานได้ที่กล่อง สั่งงานทีม หรือรองานรอบ 8 โมงเช้า";
 }
 function tickClock(){$("clock").textContent=new Intl.DateTimeFormat("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"}).format(new Date())+" น."}
 tickClock();setInterval(tickClock,30000);
@@ -415,16 +474,21 @@ $("asks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
   else if(b.dataset.open){sel=b.dataset.open;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"start"})}});
 $("okall").onclick=async()=>{for(const p of pieces.filter(p=>p.status==="review"))await decide(p.id,"approve","")};
 function renderAll(){renderTally();renderBoard();renderPiece();renderSide();place()}
-async function decide(id,verdict,note){
+async function decide(id,verdict,note,blobs=[]){
   if(!db){say("sys","บันทึกไม่ได้ตอนนี้ (ยังไม่ได้เชื่อมฐานข้อมูล)");return "error: no db"}
   if(!pieces.find(x=>x.id===id))return "error: piece not found";
   const at=new Date().toISOString();
-  try{const fref=await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
+  let images=[];if(blobs.length){const m=$("actmsg");if(m)m.textContent="กำลังอัปโหลดภาพ...";for(const b of blobs){if(!assets)break;try{const a=await assets.upload(b);images.push({assetId:a.id})}catch(e){}}}
+  try{const fref=await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||"",...(images.length?{images}:{})});
     await db.doc("pieces/"+id).update({status:verdict==="approve"?"approved":"sent_back",updated:at});
     const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว หัวหน้าทีมกำลังแก้ให้...";
-    if(verdict==="send_back")autoFix(id,note,fref&&fref.id);return "ok"}
+    if(verdict==="send_back")autoFix(id,note,fref&&fref.id,blobs);else prepPost(id);return "ok"}
   catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
 }
+$("piece").addEventListener("click",e=>{const b=e.target.closest("#fbimgs [data-rm]");if(!b)return;pend.fb.splice(+b.dataset.rm,1);renderThumbs("fb")});
+$("piece").addEventListener("click",async e=>{const b=e.target.closest("[data-dl]");if(!b||!downloads)return;const p=pieces.find(x=>x.id===sel);
+  try{const r=await fetch("/_blob/"+encodeURIComponent(b.dataset.dl));if(!r.ok)throw 0;const blob=await r.blob(),ext=(blob.type.split("/")[1]||"png").replace("jpeg","jpg");
+    await downloads.save({filename:`${String(p&&p.id||"piece").replace(/[^\w-]+/g,"-")}-evidence-${b.dataset.n}.${ext}`,data:blob})}catch(err){b.textContent="ดาวน์โหลดไม่สำเร็จ"}});
 $("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"nearest"})});
 
 /* ---------- auto fix on send back ---------- */
@@ -434,10 +498,10 @@ const RULES=`แบรนด์ northh.fx: เทรดเดอร์ swing (�
 กฎเหล็ก: ให้ความรู้ ไม่ให้สัญญาณ ไม่อวดกำไร ไม่แต่งตัวเลขหรืองานวิจัยใหม่ (ใช้ได้เฉพาะข้อเท็จจริงที่มีอยู่แล้วในงานเดิม) ไม่เทศนาเรื่องวินัย
 Hook ต้องได้คำตอบในเนื้อหาจริง CTA นุ่มๆ (เซฟ/คอมเมนต์) ไม่ขายของ
 แคปชัน: ห้ามใช้ขีดยาว (em dash, en dash) ต้องมีบรรทัด disclaimer แฮชแท็กไม่เกิน 5
-คลิป/รีล: ส่งแค่ ไอเดีย hook สคริปต์ (บทพูด + ตัวหนังสือบนจอ) CTA แคปชัน ไม่ต้องมีปกหรือ shot list`;
+คลิป/รีล: ส่งแค่ ไอเดีย hook สคริปต์ (บทพูดอย่างเดียว ห้ามมี [จอ: ...] หรือข้อความบนจอ ฝ่ายตัดต่อจัดเอง) CTA แคปชัน ไม่ต้องมีปกหรือ shot list`;
 const fixing=new Set();
 async function setTeam(id,now){try{await db.doc("team/"+id).update({now,state:"working"})}catch(e){}}
-async function autoFix(id,note,fbId){
+async function autoFix(id,note,fbId,blobs=[]){
   const p=pieces.find(x=>x.id===id);if(!p||fixing.has(id))return;
   if(!sample){say("sys","ตีกลับ "+p.title+" แล้ว ทีมจะแก้ให้ในรอบ 8 โมงเช้า");return}
   fixing.add(id);
@@ -445,7 +509,7 @@ async function autoFix(id,note,fbId){
   setTeam("editor","แก้งานที่คุณตีกลับ: "+p.title);setTeam("script-writer","เขียนใหม่ตามโน้ต: "+p.title);
   const prompt=`คุณคือทีมคอนเทนต์ของ northh.fx (คนเขียน + หัวหน้าทีมตรวจ) เจ้าของตีกลับงานชิ้นนี้พร้อมโน้ต ให้แก้ตามโน้ตให้ครบ คงส่วนที่ดีอยู่แล้วไว้ แล้วตรวจกับกฎแบรนด์ก่อนส่ง
 ${RULES}
-
+${lessonsFor("script-writer","hook-writer","editor")}
 งาน: ${p.title} (${p.kind} · ${p.pillar} · ${p.slot})
 โน้ตจากเจ้าของ: ${note}
 เนื้อหาเดิม (JSON): ${JSON.stringify(p.sections||[])}
@@ -454,7 +518,7 @@ ${RULES}
 {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ภาษาไทยว่าแก้อะไรตามโน้ต และมีอะไรที่เจ้าของควรเช็กเอง"}
 ใช้ label ชุดเดิม ข้อความใน text เป็นภาษาไทย`;
   try{
-    const j=await sample.json([{role:"user",content:prompt}],{cache:false,modelTier:"complex"})||{};
+    const j=await sample.json([{role:"user",content:prompt+(blobs.length?`\n\nเจ้าของแนบภาพประกอบโน้ตมา ${blobs.length} ภาพ (แนบอยู่กับข้อความนี้) ดูภาพให้เข้าใจว่าเจ้าของหมายถึงอะไร แล้วแก้ตามนั้น`:"")}],{cache:false,modelTier:"complex",...(blobs.length?{images:blobs}:{})})||{};
     if(!Array.isArray(j.sections)||!j.sections.length)throw {code:"bad_output"};
     const secs=j.sections.map(x=>({label:String(x.label||""),text:String(x.text||"")})).filter(x=>x.text);
     await db.doc("pieces/"+id).update({sections:secs,editorNote:"แก้ตามที่คุณตีกลับแล้ว: "+String(j.editorNote||""),status:"review",updated:new Date().toISOString()});
@@ -468,24 +532,207 @@ ${RULES}
   fixing.delete(id);
 }
 
+/* ---------- brief: team works the piece end to end ---------- */
+const running=new Set();let liveId=null;
+const KINDS={"Carousel":"Carousel 6-8 สไลด์ (ภาพจริง + การ์ด Notes)","Reel":"คลิป/รีลที่เจ้าของถ่ายเอง ส่งแค่ ไอเดีย hook ที่พูด สคริปต์บทพูดอย่างเดียว CTA แคปชัน (ข้อความบนจอเป็นหน้าที่ฝ่ายตัดต่อ)","Single image":"โพสต์ภาพเดี่ยว 1 ภาพ + แคปชัน"};
+const PILLARS="1 Trading Psychology (ความกลัว ลังเล ความผิดพลาดในใจ) / 2 The Simple System (เช็กลิสต์ A+ Setup กระบวนการที่ทำซ้ำได้) / 3 The Identity Shift (เทรดเดอร์ที่นิ่ง ไม่ใช่สายปั่น) / 4 Prop Firm Diary (บันทึกการทำชาเลนจ์ ห้ามโชว์ตัวเลขกำไร)";
+const FUNNEL="TOFU = คนที่ยังไม่รู้จัก North เจ็บกับอาการ ให้ 1 มุมคิด CTA ติดตาม/แชร์ · MOFU = คนตามแล้วแต่ยังไม่มั่นใจ โชว์กระบวนการ ระบบ หลักฐาน CTA เซฟ/คอมเมนต์/คีย์เวิร์ดรับของฟรี · BOFU = คนอุ่นแล้ว อยากได้ความช่วยเหลือ ตอบข้อกังวล ชวน DM (ใช้เมื่อ North มีของให้จริงเท่านั้น) สัดส่วนปกติ TOFU 50% MOFU 40% BOFU 10% ห้ามขายแรง ห้ามสัญญาของที่ยังไม่มี";
+const BRIEFL=["คลิปนี้ทำให้ใคร","ใครดู","เขากำลังคิดว่า","เขาจะได้อะไร","ให้เขารู้สึกว่า","ให้เขาทำอะไรต่อ","ที่มาของไอเดีย","Key message"];
+const briefTxt=b=>BRIEFL.map(k=>`${k}: ${String((b||{})[k]||"").trim()}`).join("\n");
+const briefGaps=b=>BRIEFL.filter(k=>!String((b||{})[k]||"").trim());
+const NOFACT="ขั้นนี้ตรวจแหล่งข้อมูลไม่ได้ ห้ามแต่งตัวเลข ชื่องานวิจัย หรือผู้วิจัยเอง ถ้าเรื่องนี้ควรมีงานวิจัยรองรับ ให้เขียนว่า [งานวิจัย: เรื่องที่ต้องหา] ไว้ ทีมรอบถัดไปจะหาตัวเลข ชื่องาน ผู้วิจัย และลิงก์ต้นฉบับมาใส่";
+const agentOf=id=>agents.find(a=>a.id===id);
+/* lessons the team learned from the owner's feedback */
+const LORD={"HARD RULE":0,"REPEATED":1,"active":2};
+function lessonsFor(...roles){const L=lessons.filter(l=>l.status!=="retired"&&l.rule&&(l.agent==="all"||roles.includes(l.agent))).sort((a,b)=>(LORD[a.status]??3)-(LORD[b.status]??3));
+  return L.length?"บทเรียนจากที่เจ้าของเคยตีกลับ (ต้องทำตาม ข้อ HARD RULE ห้ามพลาดเด็ดขาด):\n"+L.slice(0,20).map(l=>`- [${l.status}] ${l.rule}`).join("\n")+"\n":""}
+function renderLessons(){const L=lessons.filter(l=>l.status!=="retired"&&l.rule).sort((a,b)=>(LORD[a.status]??3)-(LORD[b.status]??3)),th=Object.fromEntries(CAST.map(c=>[c[0],c[1]]));
+  $("lessn").textContent=L.length?L.length+" ข้อ · ใช้ทุกครั้งที่ทีมทำงาน":"ยังไม่มี";
+  $("lessons").innerHTML=L.length?L.map(l=>`<div class="ev"><i style="background:${l.status==="HARD RULE"?"#c2410c":l.status==="REPEATED"?"#eabf41":"#7c4ef0"}">${l.status==="HARD RULE"?"!":l.status==="REPEATED"?"2":"·"}</i><div>${esc(l.rule)}<small>${esc(l.agent==="all"?"ทุกคน":th[l.agent]||l.agent)} · ${esc(l.status==="HARD RULE"?"กฎเหล็ก":l.status==="REPEATED"?"เคยพลาดซ้ำ":"ใหม่")}${l.seen?" · เจอ "+esc(l.seen)+" ครั้ง":""}</small></div></div>`).join(""):'<p class="empty">พอคุณตีกลับงานพร้อมโน้ต ทีมจะสรุปเป็นบทเรียนไว้ที่นี่</p>'}
+/* refs: images + links from the owner */
+const SHIFTS=[[3,17],[10,17],[14,17],[19,17]],SYNCS=[[3,17],[8,47],[10,17],[12,47],[14,17],[16,47],[19,17],[21,47],[23,47]];
+function nextShift(list=SYNCS){const SHIFTS=list;const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,n=h*60+m;
+  const s=SHIFTS.find(([a,b])=>a*60+b>n)||SHIFTS[0];return String(s[0]).padStart(2,"0")+":"+String(s[1]).padStart(2,"0")+" น."+(s===SHIFTS[0]&&n>=SHIFTS[0][0]*60+SHIFTS[0][1]?" (พรุ่งนี้)":"")}
+const pend={brief:[],chat:[],fb:[]},MAXI=4;
+const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
+const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
+function evidenceHtml(ev){ev=(Array.isArray(ev)?ev:[]).filter(e=>e&&e.assetId);if(!ev.length)return"";const K={card:"การ์ดสรุป",screenshot:"ภาพจากต้นฉบับ",figure:"กราฟ/ตาราง"};
+  return `<div class="sec"><h4>หลักฐานงานวิจัย</h4><div class="evs">${ev.map((e,i)=>{const u=blobUrl(e);return `<figure class="evc"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(e.caption||"หลักฐาน "+(i+1))}" loading="lazy"></a><figcaption><small>${esc(K[e.kind]||e.kind||"")}</small>${e.caption?`<span>${esc(e.caption)}</span>`:""}${e.source?`<small>${esc(e.source)}</small>`:""}<span class="evl">${downloads?`<button type="button" class="dl" data-dl="${esc(e.assetId)}" data-n="${i+1}">ดาวน์โหลด</button>`:`<a href="${esc(u)}" target="_blank" rel="noopener">เปิดภาพเต็ม</a>`}${/^https:\/\//.test(e.url||"")?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">ต้นฉบับ</a>`:""}</span></figcaption></figure>`}).join("")}</div></div>`}
+function refsHtml(rs){rs=Array.isArray(rs)?rs:[];if(!rs.length)return"";const im=rs.filter(r=>r.type==="image"&&r.assetId),ln=rs.filter(r=>r.type==="link"&&/^https:\/\//.test(r.url||""));
+  return `<div class="sec"><h4>Ref จากคุณ</h4>${im.length?`<div class="refimgs">${im.map(r=>`<a href="${esc(blobUrl(r))}" target="_blank" rel="noopener"><img src="${esc(blobUrl(r))}" alt="ภาพ ref"></a>`).join("")}</div>`:""}${ln.length?`<div class="reflinks">${ln.map(r=>`<div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>${r.from==="ig_saved"?' <small style="color:var(--mute)">· จากที่คุณ save ใน IG</small>':""}${r.note?`<br><small style="color:var(--mute)">${esc(r.note)}</small>`:""}</div>`).join("")}</div>`:""}</div>`}
+async function shrink(file){try{const bmp=await createImageBitmap(file),k=Math.min(1,1568/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85))}catch(e){return file}}
+async function addImgs(where,files){for(const f of [...files||[]]){if(!/^image\//.test(f.type)||pend[where].length>=MAXI)continue;const blob=await shrink(f);pend[where].push({blob,prev:URL.createObjectURL(blob)})}renderThumbs(where)}
+function renderThumbs(where){const el=$(where==="brief"?"briefimgs":where==="fb"?"fbimgs":"chatimgs");if(!el)return;el.innerHTML=pend[where].map((x,i)=>`<span><img src="${x.prev}" alt="ภาพที่แนบ ${i+1}"><button type="button" data-rm="${i}" aria-label="เอาภาพนี้ออก">×</button></span>`).join("")}
+function takeImgs(where){const a=pend[where];pend[where]=[];renderThumbs(where);return a.map(x=>x.blob)}
+async function saveRefs(blobs,links,from){const out=[],at=new Date().toISOString();
+  for(const b of blobs){if(!assets)break;try{const a=await assets.upload(b);out.push({type:"image",assetId:a.id})}catch(e){}}
+  for(const u of links)out.push({type:"link",url:u});
+  if(db)for(const r of out){try{const d=await db.collection("refs").add({...r,from,at,used:false});r.refId=d&&d.id}catch(e){}}
+  return out}
+async function refBlobs(rs){const out=[];for(const r of rs){if(r.type!=="image"||!r.assetId||out.length>=MAXI)continue;try{const res=await fetch(blobUrl(r));if(res.ok)out.push(await res.blob())}catch(e){}}return out}
+function refTxt(links,nImg){let t="";if(nImg)t+=`เจ้าของแนบภาพ ref มา ${nImg} ภาพ (แนบอยู่กับข้อความนี้) ดูแล้วใช้เป็นแรงบันดาลใจเรื่องมุม โครงเรื่อง จังหวะ หรือสไตล์ ห้ามลอกคำหรือไอเดียตรงๆ\n`;
+  if(links.length)t+=`ลิงก์ ref จากเจ้าของ: ${links.join(" ")}\n(ขั้นนี้ยังเปิดลิงก์ไม่ได้ ห้ามเดาว่าในลิงก์มีอะไร ใช้ได้แค่ข้อมูลที่เห็นในตัวลิงก์และโน้ต ทีมจะเปิดดูลิงก์ในรอบ ${nextShift()} แล้วปรับงานตาม ref ถ้าจำเป็น)\n`;return t}
+function renderRefCount(){const u=refs.filter(r=>!r.used),n=u.length,ig=u.filter(r=>r.from==="ig_saved").length;$("refn").textContent=n?`คลัง ref มี ${n} ชิ้นที่ยังไม่ได้ใช้${ig?` (จาก IG ที่คุณ save ${ig})`:""} ถ้าเว้นหัวข้อว่าง ทีมจะหยิบไปใช้`:""}
+function holdDesk(id){const a=agentOf(id);liveId=id;if(!a||still)return;if(a.mode!=="walk"){const s=seat(id);if(Math.hypot(a.x-s.x,a.y-s.y)<.2){a.mode="sit";a.wait=999}else{a.path=route(a,s,id);a.mode="walk";a.next="home"}}}
+function release(id){const a=agentOf(id);if(a&&a.mode==="sit")a.wait=3+rnd()*4}
+function handTo(from,to){release(from);const a=agentOf(from);if(!a||still)return;const t=seat(to);a.path=route(a,{x:t.x+.7,y:t.y},to);a.mode="walk";a.carry=true;a.next="hand"}
+async function teamSet(id,now,state="working"){try{await db.doc("team/"+id).set({...(teamDb[id]||{}),now,state},{merge:true})}catch(e){try{await db.doc("team/"+id).update({now,state})}catch(_){}}}
+const askJson=async(prompt,images)=>{const o={cache:false,modelTier:"complex"};if(images&&images.length)o.images=images;const j=await sample.json([{role:"user",content:prompt}],o);if(!j||typeof j!=="object")throw {code:"bad_output"};return j};
+const secs=a=>(Array.isArray(a)?a:[]).map(x=>({label:String(x&&x.label||""),text:String(x&&x.text||"")})).filter(x=>x.label&&x.text);
+async function runBrief(topic,kind,blobs=[],links=[]){
+  if(!db){$("briefmsg").textContent="ยังเชื่อมฐานข้อมูลไม่ได้ ลองรีเฟรช";return}
+  if(!sample){$("briefmsg").textContent="หน้านี้ยังเรียกทีมไม่ได้ (ต้องเปิดใน claude.ai และอนุญาตให้ใช้ Claude)";return}
+  const id="brief-"+Date.now().toString(36),now=()=>new Date().toISOString();
+  const order=Math.max(0,...pieces.map(p=>+p.order||0))+1;
+  running.add(id);$("go").disabled=true;$("briefmsg").textContent="ทีมรับงานแล้ว ดูนักวิจัยในออฟฟิศได้เลย";
+  const base={title:topic?("กำลังหาไอเดีย: "+topic.slice(0,40)):"นักวิจัยกำลังเลือกหัวข้อ",kind,pillar:"",slot:"ยังไม่ลงคิว",status:"editor",stage:"research",order,editorNote:"",sections:[],brief:topic||"",source:"office",updated:now()};
+  let step="research";
+  try{
+    let rs=await saveRefs(blobs,links,"brief");
+    if(!topic&&!rs.length){const lib=refs.filter(r=>!r.used).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,3);if(lib.length){rs=lib.map(r=>({type:r.type,assetId:r.assetId,url:r.url,note:r.note,from:r.from,refId:r.id}));blobs=await refBlobs(rs);links=rs.filter(r=>r.type==="link").map(r=>r.url+(r.note?" (โน้ต: "+String(r.note).slice(0,200)+")":""))}}
+    if(rs.some(r=>r.type==="link"))base.refsPending=true;
+    if(rs.length)base.refs=rs.map(r=>({...(r.type==="image"?{type:"image",assetId:r.assetId}:{type:"link",url:r.url}),...(r.note?{note:String(r.note)}:{}),...(r.from?{from:r.from}:{})}));
+    const RT=refTxt(links,blobs.length);
+    await db.doc("pieces/"+id).set(base);sel=id;
+    const existing=pieces.map(p=>p.title).filter(Boolean).slice(-20);
+    // 1 researcher
+    holdDesk("researcher");teamSet("researcher","หามุมให้งานใหม่: "+(topic||"เลือกหัวข้อเอง"));
+    const r=await askJson(`คุณคือ "นักวิจัย" ของทีมคอนเทนต์ northh.fx หน้าที่: เลือกมุมเล่าที่คนดูกลุ่มนี้จะหยุดดู
+${RULES}
+${lessonsFor("researcher","manager")}แกนเนื้อหา: ${PILLARS}
+${topic?"เจ้าของอยากทำเรื่อง: "+topic:"เจ้าของไม่ได้ให้หัวข้อ เลือกมุมที่ดีที่สุดเองจากแกนเนื้อหา"}
+รูปแบบงาน: ${KINDS[kind]}
+${RT}งานที่มีอยู่แล้ว ห้ามซ้ำ: ${JSON.stringify(existing)}
+${NOFACT}
+ตอบเป็น JSON อย่างเดียว: {"title":"ชื่องานสั้นภาษาไทย","pillar":"ชื่อแกนภาษาอังกฤษตามรายการ","angle":"มุมเล่า 1-2 ประโยค","why":"ทำไมคนดูกลุ่มนี้จะสนใจ 1 ประโยค","fromRefs":"ได้อะไรจาก ref มาใช้ 1-2 ประโยค (ว่างไว้ถ้าไม่มี ref)","points":["ประเด็นหลัก 3-5 ข้อ"],"funnel":"TOFU|MOFU|BOFU","dmKeyword":"คีย์เวิร์ด DM สั้นๆ เฉพาะงาน BOFU หรือแจกของฟรี ไม่งั้นว่าง","brief":{${BRIEFL.map(k=>`"${k}":"..."`).join(",")}}}
+Brief ต้องครบทั้ง 8 บรรทัด ห้ามว่าง ("ที่มาของไอเดีย" บอกตรงๆ ว่ามาจากหัวข้อของเจ้าของ ref หรือนักวิจัยเลือกเอง) เลือก funnel ตามนี้: ${FUNNEL}`,blobs);
+    const funnel=["TOFU","MOFU","BOFU"].includes(String(r.funnel).toUpperCase())?String(r.funnel).toUpperCase():"TOFU",dmKeyword=funnel!=="TOFU"?String(r.dmKeyword||"").trim():"";
+    let brief=r.brief||{};
+    const idea=`มุม: ${r.angle||""}\nทำไมคนจะสนใจ: ${r.why||""}${r.fromRefs?"\nจาก ref: "+r.fromRefs:""}\n\nประเด็นหลัก\n${(r.points||[]).map((x,i)=>(i+1)+". "+x).join("\n")}`;
+    const BS=()=>({label:"Brief",text:briefTxt(brief)+`\nFunnel: ${funnel}${dmKeyword?"\nDM keyword: "+dmKeyword:""}`});
+    await db.doc("pieces/"+id).update({title:String(r.title||topic||"งานใหม่"),pillar:String(r.pillar||""),funnel,keyMessage:String(brief["Key message"]||""),...(dmKeyword?{dmKeyword}:{}),stage:"hook",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea}],updated:now()});
+    teamSet("researcher","ส่งไอเดีย "+(r.title||"")+" ให้คนเขียน hook แล้ว");handTo("researcher","hook-writer");
+    // 2 hook writer
+    step="hook";holdDesk("hook-writer");teamSet("hook-writer","เขียน 3 hook ให้: "+(r.title||""));
+    const h=await askJson(`คุณคือ "คนเขียน hook" ของ northh.fx เขียนประโยคเปิดที่หยุดนิ้วโป้งได้ใน 1 วินาที
+${RULES}
+${lessonsFor("hook-writer")}รูปแบบงาน: ${KINDS[kind]}
+ไอเดียจากนักวิจัย: ${idea}
+Brief:\n${briefTxt(brief)}\nFunnel: ${funnel} (${FUNNEL})
+${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวสไตล์ hook ได้ ห้ามลอก\n":""}เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
+${NOFACT}
+ตอบเป็น JSON อย่างเดียว: {"hooks":["...","...","..."],"pick":0,"why":"ทำไมเลือกอันนี้ 1 ประโยค"}`,blobs);
+    const hooks=(h.hooks||[]).map(String).slice(0,3),pick=Math.min(Math.max(+h.pick||0,0),Math.max(hooks.length-1,0));
+    if(!hooks.length)throw {code:"bad_output"};
+    const hookTxt=hooks.map((x,i)=>(i===pick?"★ ":"")+(i+1)+". "+x).join("\n\n")+(h.why?"\n\nเลือกข้อ "+(pick+1)+": "+h.why:"");
+    await db.doc("pieces/"+id).update({stage:"script",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],updated:now()});
+    teamSet("hook-writer","ส่ง 3 hook ให้คนเขียนสคริปต์แล้ว");handTo("hook-writer","script-writer");
+    // 3 script writer
+    step="script";holdDesk("script-writer");teamSet("script-writer","เขียนสคริปต์ + แคปชัน: "+(r.title||""));
+    const labels=kind==="Reel"?'"Script" (บทพูดอย่างเดียว เล่าเป็นเรื่องเดียวต่อเนื่อง ห้ามมี [จอ: ...]), "CTA", "Caption"':kind==="Carousel"?'"Script" (เขียนทีละสไลด์ "สไลด์ 1/8" ...), "CTA", "Caption"':'"Image text" (ข้อความบนภาพ), "Caption"';
+    const sc=await askJson(`คุณคือ "คนเขียนสคริปต์" ของ northh.fx
+${RULES}
+${lessonsFor("script-writer")}รูปแบบงาน: ${KINDS[kind]}
+ไอเดีย: ${idea}
+Brief:\n${briefTxt(brief)}\nFunnel: ${funnel}${dmKeyword?` · CTA ต้องใช้คีย์เวิร์ด DM "${dmKeyword}" ตรงตัว`:""} (CTA ต้องตรงกับ "ให้เขาทำอะไรต่อ" และ funnel)
+Hook ที่เลือก: ${hooks[pick]}
+${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวโครงและจังหวะได้ ห้ามลอก\n":""}เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
+${NOFACT}
+ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}]} ใช้ label ตามลำดับนี้: ${labels}`,blobs);
+    const draft=secs(sc.sections);if(!draft.length)throw {code:"bad_output"};
+    const all=[{label:"Hook",text:hooks[pick]},...draft];
+    await db.doc("pieces/"+id).update({stage:"editor",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt},...draft],updated:now()});
+    teamSet("script-writer","ส่งร่างให้หัวหน้าทีมตรวจแล้ว");handTo("script-writer","editor");
+    // 4 editor
+    step="editor";holdDesk("editor");teamSet("editor","ตรวจงานใหม่: "+(r.title||""));
+    const ed=await askJson(`คุณคือ "หัวหน้าทีม" ของ northh.fx ตรวจทุกชิ้นก่อนถึงมือเจ้าของ เข้มเรื่องกฎแบรนด์
+${RULES}
+${lessonsFor("editor","script-writer","hook-writer")}รูปแบบงาน: ${KINDS[kind]}
+Brief (JSON): ${JSON.stringify(brief)} · Funnel: ${funnel}${dmKeyword?" · DM keyword: "+dmKeyword:""}
+ร่างงาน (JSON): ${JSON.stringify(all)}
+ตรวจ: อ่านออกเสียงทุกบรรทัด ทำตามบทเรียนข้างบนครบไหม hook ได้คำตอบในเนื้อหาจริงไหม เสียงเป็นเพื่อนคุยไหม ไม่มีสัญญาณเทรด ไม่มีตัวเลขหรืองานวิจัยที่แต่งขึ้น แคปชันไม่มีขีดยาว มี disclaimer แฮชแท็กไม่เกิน 5
+Brief ต้องครบ 8 บรรทัด ถ้าบรรทัดไหนว่างหรือไม่ตรงกับงาน ให้แก้ใน "brief" ที่ส่งกลับ และงานต้องพา Key message ไปถึงคนดูจริง CTA ตรงกับ funnel
+แก้ให้เรียบร้อยเองเลย (ไม่ต้องตีกลับ) คงส่วนที่ดีไว้
+ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"brief":{${BRIEFL.map(k=>`"${k}":"..."`).join(",")}},"editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
+    const fin=secs(ed.sections).filter(x=>x.label!=="Brief");if(!fin.length)throw {code:"bad_output"};
+    if(ed.brief&&!briefGaps(ed.brief).length)brief=ed.brief;
+    const gaps=briefGaps(brief);if(gaps.length)throw {code:"brief_incomplete: "+gaps.join(", ")};
+    await db.doc("pieces/"+id).update({status:"review",stage:"review",keyMessage:String(brief["Key message"]||""),sections:[BS(),...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว")+(base.refsPending?` · ลิงก์ ref ทีมจะเปิดดูในรอบ ${nextShift()} แล้วปรับงานถ้าจำเป็น`:""),updated:now()});
+    teamSet("editor","ตรวจผ่าน ส่ง "+(r.title||"")+" ไปที่โต๊ะคุณแล้ว");release("editor");
+    const a=agentOf("editor");if(a&&!still){a.path=route(a,{x:13.2,y:13.1});a.mode="walk";a.carry=true;a.next="drop"}
+    for(const x of rs)if(x.refId)try{await db.doc("refs/"+x.refId).update({used:true,pieceId:id})}catch(e){}
+    $("briefmsg").textContent="เสร็จแล้ว "+(r.title||"")+" อยู่ที่ รอคุณตรวจ";
+  }catch(e){
+    const who={research:"researcher",hook:"hook-writer",script:"script-writer",editor:"editor"}[step];
+    try{await db.doc("pieces/"+id).update({status:"editor",stage:step,editorNote:"ทำในหน้านี้ต่อไม่ได้ตอนขั้น "+step+" ("+(e&&e.code||"error")+") ทีมจะทำต่อในรอบ 8 โมงเช้า",updated:now()})}catch(_){}
+    if(who)teamSet(who,"งานใหม่ค้างที่ขั้นนี้ จะทำต่อรอบ 8 โมงเช้า");
+    $("briefmsg").textContent=e&&e.code==="rate_limited"?"ทีมยุ่งอยู่ ลองใหม่อีกสักครู่":"ทีมทำต่อไม่ได้ตอนนี้ ("+(e&&e.code||"error")+") งานถูกเก็บไว้ในบอร์ด";
+    if(e&&e.code==="not_granted")sample=null;
+  }
+  running.delete(id);liveId=null;$("go").disabled=false;renderAll();
+}
+$("brief").addEventListener("submit",e=>{e.preventDefault();if($("go").disabled)return;const t=$("topic").value.trim(),ln=urlsIn($("links").value+" "+t);$("topic").value="";$("links").value="";runBrief(t,$("kind").value,takeImgs("brief"),ln)});
+$("imgs").addEventListener("change",e=>{addImgs("brief",e.target.files);e.target.value=""});
+$("cimgs").addEventListener("change",e=>{addImgs("chat",e.target.files);e.target.value=""});
+$("topic").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("brief",f)}});
+$("q").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("chat",f)}});
+function dropZone(el,w){let n=0;const on=e=>{if(![...(e.dataTransfer&&e.dataTransfer.types)||[]].some(t=>t==="Files"||t==="text/uri-list"))return;e.preventDefault();el.classList.add("drop")};
+  el.addEventListener("dragenter",e=>{n++;on(e)});el.addEventListener("dragover",on);
+  el.addEventListener("dragleave",()=>{if(--n<=0){n=0;el.classList.remove("drop")}});
+  el.addEventListener("drop",e=>{e.preventDefault();n=0;el.classList.remove("drop");const dt=e.dataTransfer;if(!dt)return;
+    const f=[...dt.files||[]].filter(x=>/^image\//.test(x.type));if(f.length){addImgs(w,f);return}
+    const u=urlsIn(dt.getData("text/uri-list")+" "+dt.getData("text/plain"));if(!u.length)return;
+    const box=$(w==="brief"?"links":w==="fb"?"fbnote":"q");box.value=(box.value?box.value+" ":"")+u.join(" ");box.focus()})}
+dropZone(document.querySelector(".brief"),"brief");dropZone(document.querySelector("aside"),"chat");
+for(const w of ["brief","chat"])$(w==="brief"?"briefimgs":"chatimgs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;pend[w].splice(+b.dataset.rm,1);renderThumbs(w)});
+
+async function prepPost(id){
+  const p=pieces.find(x=>x.id===id);if(!p||running.has(id))return;
+  if(!sample){say("sys","อนุมัติ "+p.title+" แล้ว คนเตรียมโพสต์จะจัดให้ในรอบ 8 โมงเช้า");return}
+  running.add(id);renderPiece();holdDesk("publisher");teamSet("publisher","เตรียมโพสต์: "+p.title);
+  const body=(p.sections||[]).filter(s=>!/ไอเดีย|3 ตัวเลือก|พร้อมโพสต์/.test(s.label));
+  try{
+    const j=await askJson(`คุณคือ "คนเตรียมโพสต์" ของ northh.fx เตรียมทุกอย่างให้เจ้าของกดโพสต์เอง (คุณไม่โพสต์เอง)
+${RULES}
+${lessonsFor("publisher")}แพลตฟอร์ม: IG + Facebook โพสต์พร้อมกัน เวลาปกติวันธรรมดา 19:30 (เวลาไทย)
+งาน: ${p.title} (${p.kind} · ${p.pillar} · คิว: ${p.slot})
+เนื้อหาที่อนุมัติแล้ว (JSON): ${JSON.stringify(body)}
+ตอบเป็น JSON อย่างเดียว: {"slot":"วันและเวลาที่แนะนำ ภาษาไทยสั้นๆ","ig":"แคปชัน IG พร้อมใช้ (มี disclaimer แฮชแท็กไม่เกิน 5 ห้ามขีดยาว)","fb":"แคปชัน Facebook พร้อมใช้ (แฮชแท็ก 0-3)","checklist":["สิ่งที่ต้องเช็กก่อนกดโพสต์ 4-7 ข้อ เช่น ไฟล์ ขนาดภาพ ปก คีย์เวิร์ดที่ต้องตั้ง"]}`);
+    const ready=`เวลาโพสต์: ${j.slot||p.slot}\n\nแคปชัน IG\n${j.ig||""}\n\nแคปชัน Facebook\n${j.fb||""}\n\nเช็กก่อนกดโพสต์\n${(j.checklist||[]).map(x=>"☐ "+x).join("\n")}`;
+    const keep=(p.sections||[]).filter(s=>s.label!=="พร้อมโพสต์ (คนเตรียมโพสต์)");
+    await db.doc("pieces/"+id).update({status:"ready",stage:"ready",slot:String(j.slot||p.slot||""),sections:[{label:"พร้อมโพสต์ (คนเตรียมโพสต์)",text:ready},...keep],updated:new Date().toISOString()});
+    teamSet("publisher",p.title+" พร้อมโพสต์ รอคุณกดโพสต์");say("sys","คนเตรียมโพสต์จัด "+p.title+" เสร็จแล้ว อยู่ที่ พร้อมโพสต์");
+  }catch(e){teamSet("publisher","รอเตรียม "+p.title+" ในรอบ 8 โมงเช้า");say("sys","เตรียมโพสต์ในหน้านี้ไม่สำเร็จ ("+(e&&e.code||"error")+") ทีมจะทำให้รอบ 8 โมงเช้า");if(e&&e.code==="not_granted")sample=null}
+  release("publisher");running.delete(id);liveId=null;renderAll();
+}
+async function markPosted(id){
+  const p=pieces.find(x=>x.id===id);if(!p||!db)return;const at=new Date().toISOString();
+  try{await db.doc("pieces/"+id).update({status:"posted",stage:"posted",postedAt:at,updated:at});teamSet("analyst","รอยอดของ "+p.title+" (โพสต์ "+when(at)+")","rest");say("sys","บันทึกแล้วว่าโพสต์ "+p.title+" นักวิเคราะห์จะดูยอดให้")}
+  catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"))}
+}
+
 /* ---------- secretary chat ---------- */
 function say(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
 let sample=null,busy=false;
 async function ask(q){
-  if(busy||!q)return;say("me",q);
+  const imgs=busy?[]:takeImgs("chat"),links=urlsIn(q);
+  if(busy||(!q&&!imgs.length))return;if(!q)q="ดูภาพ ref นี้หน่อย";say("me",q+(imgs.length?` [แนบภาพ ${imgs.length}]`:""));
+  let briefed=false;
   if(!sample){say("sys","แชทกับเลขายังใช้ไม่ได้ในหน้านี้ ใช้ปุ่มอนุมัติ/ตีกลับบนการ์ดแทนได้");return}
   busy=true;const out=say("ai","กำลังคิด...");
   const ctx=pieces.map(p=>({id:p.id,title:p.title,kind:p.kind,slot:p.slot,status:ST[p.status]||p.status,editorNote:p.editorNote||"",hook:(p.sections||[]).find(s=>/hook/i.test(s.label))?.text||""}));
-  const sys=`คุณคือ "เลขา" ของ northh.fx เทรดเดอร์ swing ที่ทำคอนเทนต์จิตวิทยาการเทรด คุยภาษาไทยแบบเพื่อน สั้น ตรง\nหน้าที่: สรุปงานในบอร์ด ตอบคำถามเรื่องงาน และเมื่อเจ้าของสั่งอนุมัติหรือตีกลับ ให้เรียก tool approve หรือ send_back กับ id ที่ตรงที่สุด (ถามกลับถ้าไม่แน่ใจว่างานไหน) ตอนตีกลับให้เขียนโน้ตถึงทีมให้ชัดว่าต้องแก้อะไรจากคำพูดเจ้าของ\nห้ามแต่งงานหรือสถานะที่ไม่มีในข้อมูล\nงานในบอร์ดตอนนี้ (JSON): ${JSON.stringify(ctx)}`;
-  chat.push({role:"user",content:q});
+  const sys=`คุณคือ "เลขา" ของ northh.fx เทรดเดอร์ swing ที่ทำคอนเทนต์จิตวิทยาการเทรด คุยภาษาไทยแบบเพื่อน สั้น ตรง\nหน้าที่: สรุปงานในบอร์ด ตอบคำถามเรื่องงาน ช่วยดู ref ที่เจ้าของส่งมา (ภาพหรือลิงก์) แล้วเสนอว่าจะเอาไปทำคอนเทนต์ได้ยังไง และถ้าเจ้าของอยากให้ทำเป็นงานเลย ให้เรียก tool start_brief และเมื่อเจ้าของสั่งอนุมัติหรือตีกลับ ให้เรียก tool approve หรือ send_back กับ id ที่ตรงที่สุด (ถามกลับถ้าไม่แน่ใจว่างานไหน) ตอนตีกลับให้เขียนโน้ตถึงทีมให้ชัดว่าต้องแก้อะไรจากคำพูดเจ้าของ\nห้ามแต่งงานหรือสถานะที่ไม่มีในข้อมูล\nงานในบอร์ดตอนนี้ (JSON): ${JSON.stringify(ctx)}`;
+  chat.push({role:"user",content:q+(imgs.length?`\n[เจ้าของแนบภาพ ref ${imgs.length} ภาพมากับข้อความนี้ ดูแล้วบอกว่าเอาไปใช้ทำคอนเทนต์แบบไหนได้]`:"")+(links.length?`\n[ลิงก์ ref ถูกเก็บเข้าคลังแล้ว ตัวคุณ (เลขา) เปิดลิงก์ในหน้านี้ไม่ได้ อย่าเดาเนื้อหา แต่ทีมจะเปิดดูให้ในรอบ ${nextShift()} ด้วยเบราว์เซอร์ที่เจ้าของล็อกอินไว้ ห้ามตอบว่า "เข้าไม่ได้" เฉยๆ ให้บอกว่าเก็บไว้แล้ว ทีมจะดูรอบไหน และถ้าอยากให้ดูตอนนี้ ให้ลากภาพแคปหน้าจอโพสต์มาวางได้เลย]`:"")});
   const msgs=[{role:"user",content:sys+"\n\n---\n"+chat[0].content},...chat.slice(1)].slice(-12);
   if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
   const tools=[
     {name:"approve",description:"อนุมัติงานตาม id",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id"]},execute:async i=>decide(String(i.id),"approve",String(i.note||""))},
-    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))}];
-  try{const r=await sample(msgs,{tools,cache:false,onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
+    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>{briefed=true;return decide(String(i.id),"send_back",String(i.note||""),imgs)}},
+    {name:"start_brief",description:"สั่งทีมเริ่มทำงานใหม่ (นักวิจัย > hook > สคริปต์ > หัวหน้าตรวจ) โดยใช้ภาพและลิงก์ ref ที่เจ้าของแนบมาในข้อความนี้",inputSchema:{type:"object",properties:{topic:{type:"string"},kind:{type:"string",enum:["Carousel","Reel","Single image"]}},required:["topic","kind"]},execute:async i=>{if(running.size&&$("go").disabled)return "busy: team is already running a brief";briefed=true;runBrief(String(i.topic||""),KINDS[i.kind]?i.kind:"Carousel",imgs,links);return "started"}}];
+  try{const r=await sample(msgs,{tools,cache:false,...(imgs.length?{images:imgs}:{}),onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
   catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
   busy=false;
+  if(!briefed&&(imgs.length||links.length))saveRefs(imgs,links,"chat").then(r=>{if(r.length)say("sys",`เก็บ ref ${r.length} ชิ้นเข้าคลังแล้ว${links.length?` ทีมจะเปิดลิงก์ดูในรอบ ${nextShift()}`:""} และจะหยิบไปใช้ตอนคิดงานใหม่`)});
 }
 $("say").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();$("q").value="";ask(q)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.dataset.q)});
@@ -494,12 +741,16 @@ renderAll();
 (async()=>{
   const c=window.claude;if(!c||!c.use){$("board").innerHTML='<p class="empty">เปิดหน้านี้ใน claude.ai เพื่อดูงานของทีม</p>';return}
   c.use("sample").then(s=>{sample=s}).catch(()=>{});
+  c.use("downloads").then(d=>{downloads=d;renderPiece()}).catch(()=>{});
+  c.use("assets").then(a=>{assets=a}).catch(()=>{});
   c.use("user").then(async u=>{try{me=u?await u.id():null}catch(e){}}).catch(()=>{});
   db=await c.use("db").catch(()=>null);
   if(!db){$("board").innerHTML='<p class="empty">ต้องล็อกอิน claude.ai ก่อนถึงจะเห็นงาน</p>';return}
   const t=setTimeout(()=>{if(!pieces.length)$("board").innerHTML='<p class="empty">ยังไม่มีงานในบอร์ด หรือโหลดไม่ขึ้น ลองรีเฟรช</p>'},10000);
   db.collection("pieces").orderBy("order").onSnapshot(s=>{clearTimeout(t);pieces=s.docs.map(d=>({id:d.id,...d.data()}));if(!sel){const r=pieces.find(p=>p.status==="review");sel=r?r.id:null}renderAll()},()=>{clearTimeout(t);$("board").innerHTML='<p class="empty">โหลดงานไม่สำเร็จ</p>'});
   db.collection("team").onSnapshot(s=>{teamDb={};s.docs.forEach(d=>{teamDb[d.id]=d.data()});renderSide();place()},()=>{});
+  db.collection("lessons").onSnapshot(s=>{lessons=s.docs.map(d=>({id:d.id,...d.data()}));renderLessons()},()=>{});
+  db.collection("refs").onSnapshot(s=>{refs=s.docs.map(d=>({id:d.id,...d.data()}));renderRefCount()},()=>{});
   db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece();renderSide()},()=>{});
 })();
 }
