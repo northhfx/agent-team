@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-05-fear-ok",
+  "officeId": "reel-a-calm",
+  "title": "ยังกลัวอยู่ ก็เทรดได้",
+  "pillar": 3,
+  "format": "reel",
+  "keyword": "ความกลัวตอนเทรด / แผน ถ้า-แล้ว",
+  "slot": "2026-12-05T10:00+07:00",
+  "stage": "review",
+  "status": "review",
+  "owner": "owner",
+  "round": 3,
+  "history": [
+    {
+      "at": "2026-12-04T10:12+07:00",
+      "agent": "owner",
+      "did": "ตีกลับใน Office: ใส่ชื่องานวิจัย/ผู้วิจัย"
+    },
+    {
+      "at": "2026-12-04T10:20+07:00",
+      "agent": "script-writer",
+      "did": "แก้ตาม brief: ใส่ Gollwitzer & Sheeran 2006 + 2024, เพิ่ม Sources"
+    },
+    {
+      "at": "2026-12-04T10:25+07:00",
+      "agent": "editor",
+      "did": "ตรวจซ้ำ PASS with notes, แก้คำ 1 จุด"
+    },
+    {
+      "at": "2026-12-04T10:25+07:00",
+      "agent": "editor",
+      "did": "บันทึกลง repo จาก Office, รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-04T10:45+07:00",
+      "agent": "manager",
+      "did": "Office updated to review (round 3 fix), Notion Draft page created with research sources"
+    }
+  ],
+  "notionUrl": "https://app.notion.com/p/42c9aa09dd708100beaac2e5f6d05890"
+}

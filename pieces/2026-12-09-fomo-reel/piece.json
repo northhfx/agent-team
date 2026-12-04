@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-09-fomo-reel",
+  "officeId": "reel-b-fomo",
+  "title": "กลัวตกรถ",
+  "pillar": 1,
+  "format": "reel",
+  "keyword": "กลัวตกรถ FOMO",
+  "slot": "2026-12-09T19:30+07:00",
+  "stage": "review",
+  "status": "review",
+  "owner": "owner",
+  "round": 2,
+  "dependsOn": "2026-12-07-aplus-checklist (CTA อ้างโพสต์วันจันทร์ ตอนนี้ยัง planned)",
+  "history": [
+    {
+      "at": "2026-12-04T07:10+07:00",
+      "agent": "office-auto",
+      "did": "แก้ตามโน้ตเจ้าของใน Office (version 5)"
+    },
+    {
+      "at": "2026-12-04T10:25+07:00",
+      "agent": "editor",
+      "did": "ตรวจซ้ำ PASS with notes (ไม่ได้แก้เนื้อหา)"
+    },
+    {
+      "at": "2026-12-04T10:25+07:00",
+      "agent": "editor",
+      "did": "บันทึกลง repo จาก Office, รอเจ้าของตรวจ"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Brief
+- Pillar:
+- Format: carousel | reel | single
+- Slot (Thai time):
+- Keyword:
+- Audience pain (quote it from brand/niche.md or a real comment):
+- Angle (one sentence, ours and nobody else's):
+- The one promise the hook makes:
+- Proof / source (link or "owner's journal"):
+- What the viewer can do after (one action):
+- CTA (soft: save / comment / share):
+- Out of bounds for this piece:

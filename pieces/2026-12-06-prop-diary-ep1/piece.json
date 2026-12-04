@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-06-prop-diary-ep1",
+  "officeId": "prop-diary-ep1",
+  "title": "Prop Firm Diary EP1: FTMO challenge",
+  "pillar": 4,
+  "format": "single",
+  "keyword": "Prop Firm Diary FTMO",
+  "slot": "2026-12-06T10:00+07:00",
+  "stage": "review",
+  "status": "review",
+  "owner": "owner",
+  "round": 2,
+  "history": [
+    {
+      "at": "2026-12-04T10:08+07:00",
+      "agent": "office-auto",
+      "did": "แก้ตามโน้ตเจ้าของใน Office (version 4)"
+    },
+    {
+      "at": "2026-12-04T10:25+07:00",
+      "agent": "editor",
+      "did": "ตรวจซ้ำ PASS with notes (ไม่ได้แก้เนื้อหา)"
+    },
+    {
+      "at": "2026-12-04T10:25+07:00",
+      "agent": "editor",
+      "did": "บันทึกลง repo จาก Office, รอเจ้าของตรวจ"
+    }
+  ]
+}
