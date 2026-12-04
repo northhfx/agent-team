@@ -140,6 +140,17 @@ form.say input{flex:1}
 .stages li.done{color:var(--grn);border-color:transparent;background:light-dark(#ecfdf3,#0f2a19)}
 .stages li.on{background:var(--pur);color:#fff;border-color:var(--pur)}
 .stages li.you{background:var(--yel);color:#1a1220;border-color:var(--yel)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs:empty{display:none}
+.thumbs span{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer}
+.attach{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:600 14px "Noto Sans Thai",sans-serif;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.attach:focus-within{outline:2px solid var(--lav)}
+.brief input#links{margin-top:8px}
+.refimgs{display:flex;gap:8px;flex-wrap:wrap}
+.refimgs img{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.reflinks a{color:var(--lav);overflow-wrap:anywhere}
 .b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
@@ -157,8 +168,10 @@ form.say input{flex:1}
     <div class="side">
       <section class="brief"><header><div><b>สั่งงานทีม</b><small>ทีมจะส่งงานต่อกันเอง ตั้งแต่ไอเดียจนหัวหน้าตรวจ แล้วส่งมาให้คุณ</small></div></header>
         <form id="brief"><textarea id="topic" aria-label="หัวข้อหรือไอเดีย" placeholder="หัวข้อหรือไอเดีย เช่น ทำไมเลื่อน SL แล้วเจ็บกว่าเดิม (เว้นว่างได้ นักวิจัยจะเลือกให้)"></textarea>
-        <div class="row"><select id="kind" aria-label="รูปแบบงาน"><option value="Carousel">Carousel</option><option value="Reel">คลิป/รีล</option><option value="Single image">โพสต์ภาพเดี่ยว</option></select><button class="b go" type="submit" id="go">ให้ทีมเริ่มทำ</button></div>
-        <small id="briefmsg"></small></form></section>
+        <input id="links" aria-label="ลิงก์ ref" placeholder="ลิงก์ ref เช่น Instagram, TikTok, YouTube (ใส่ได้หลายลิงก์)" autocomplete="off">
+        <div class="thumbs" id="briefimgs"></div>
+        <div class="row"><label class="attach" title="แนบภาพ ref หรือวางภาพลงในช่องหัวข้อ">แนบภาพ<input type="file" id="imgs" accept="image/*" multiple hidden></label><select id="kind" aria-label="รูปแบบงาน"><option value="Carousel">Carousel</option><option value="Reel">คลิป/รีล</option><option value="Single image">โพสต์ภาพเดี่ยว</option></select><button class="b go" type="submit" id="go">ให้ทีมเริ่มทำ</button></div>
+        <small id="briefmsg"></small><small id="refn" style="display:block;color:var(--mute);font-size:12px;margin-top:2px"></small></form></section>
       <section class="asks"><header><div><b>หัวหน้าทีมขอให้คุณตัดสิน</b><small id="askn">0 งานรออยู่</small></div><button class="b sm" id="okall" hidden>อนุมัติทั้งหมด</button></header><div id="asks"></div></section>
       <section class="feed"><header><b>ทีมเพิ่งทำอะไร</b><span class="pill live sm">● Live</span></header><div id="feed"></div></section>
     </div>
@@ -174,7 +187,8 @@ form.say input{flex:1}
       <div class="who"><div class="av">ล</div><div><b>เลขา</b><br><small style="color:var(--mute)">ถามเรื่องงาน หรือสั่งอนุมัติ/ตีกลับในแชทได้</small></div></div>
       <div class="log" id="log"><div class="msg ai">สวัสดีครับ ผมสรุปงานที่รอคุณตรวจให้ได้ หรือพิมพ์ เช่น "ตีกลับคลิป B hook ยังไม่โดน" ผมจะส่งกลับให้หัวหน้าทีมพร้อมโน้ต</div></div>
       <div class="chips" id="chips"><button data-q="วันนี้มีงานอะไรรอฉันตรวจบ้าง">งานที่รอฉันตรวจ</button><button data-q="สรุปสั้นๆ ว่าแต่ละงานอยู่ขั้นไหน">สถานะทั้งหมด</button></div>
-      <form class="say" id="say"><input id="q" placeholder="พิมพ์ถามเลขา..." autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
+      <div class="thumbs" id="chatimgs"></div>
+      <form class="say" id="say"><label class="attach" title="แนบภาพ">ภาพ<input type="file" id="cimgs" accept="image/*" multiple hidden></label><input id="q" placeholder="พิมพ์ถามเลขา วางภาพหรือลิงก์ ref ได้" autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
     </aside>
   </div>
   <p class="foot">กดตีกลับแล้วหัวหน้าทีมจะแก้ตามโน้ตให้ทันที แล้วส่งกลับมาที่ "รอคุณตรวจ" ถ้าแก้ในหน้านี้ไม่ได้ ทีมจะแก้ให้ในรอบ 8 โมงเช้า</p>
@@ -192,7 +206,7 @@ const STAGES=[["research","ไอเดีย"],["hook","ฮุก"],["script","
 const stageOf=p=>p.status==="editor"&&p.stage?p.stage:({editor:"editor",review:"review",sent_back:"editor",approved:"publish",ready:"ready",posted:"posted"})[p.status]||"editor";
 function stagesHtml(p){const cur=stageOf(p),i=STAGES.findIndex(x=>x[0]===cur),end=cur==="posted";
   return `<ol class="stages" aria-label="ขั้นตอนของงานนี้">${STAGES.map((x,j)=>`<li class="${j<i||end?"done":j===i?(x[0]==="review"||x[0]==="ready"?"you":"on"):""}"${j===i?' aria-current="step"':""}>${x[1]}</li>`).join("")}</ol>`}
-let pieces=[],teamDb={},feedback=[],sel=null,db=null,me=null,chat=[];
+let pieces=[],teamDb={},feedback=[],refs=[],sel=null,db=null,me=null,chat=[],assets=null;
 
 /* ---------- iso office ---------- */
 const VW=1200,VH=820,OX=496,OY=150,A=26,B=15,C=26,NS="http://www.w3.org/2000/svg";
@@ -403,6 +417,7 @@ function renderPiece(){
   ${stagesHtml(p)}
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
+  ${refsHtml(p.refs)}
   ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
   <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>`}
   ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}</div>`).join("")}</div>`:""}`;
@@ -499,13 +514,32 @@ const KINDS={"Carousel":"Carousel 6-8 สไลด์ (ภาพจริง + �
 const PILLARS="1 Trading Psychology (ความกลัว ลังเล ความผิดพลาดในใจ) / 2 The Simple System (เช็กลิสต์ A+ Setup กระบวนการที่ทำซ้ำได้) / 3 The Identity Shift (เทรดเดอร์ที่นิ่ง ไม่ใช่สายปั่น) / 4 Prop Firm Diary (บันทึกการทำชาเลนจ์ ห้ามโชว์ตัวเลขกำไร)";
 const NOFACT="ห้ามใส่ตัวเลขสถิติ ชื่องานวิจัย หรือข้อเท็จจริงที่ต้องอ้างแหล่ง ถ้าจำเป็นจริงๆ ให้เขียนว่า [ต้องเช็กแหล่ง] แทน";
 const agentOf=id=>agents.find(a=>a.id===id);
+/* refs: images + links from the owner */
+const pend={brief:[],chat:[]},MAXI=4;
+const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
+const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
+function refsHtml(rs){rs=Array.isArray(rs)?rs:[];if(!rs.length)return"";const im=rs.filter(r=>r.type==="image"&&r.assetId),ln=rs.filter(r=>r.type==="link"&&/^https:\/\//.test(r.url||""));
+  return `<div class="sec"><h4>Ref จากคุณ</h4>${im.length?`<div class="refimgs">${im.map(r=>`<a href="${esc(blobUrl(r))}" target="_blank" rel="noopener"><img src="${esc(blobUrl(r))}" alt="ภาพ ref"></a>`).join("")}</div>`:""}${ln.length?`<div class="reflinks">${ln.map(r=>`<div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></div>`).join("")}</div>`:""}</div>`}
+async function shrink(file){try{const bmp=await createImageBitmap(file),k=Math.min(1,1568/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85))}catch(e){return file}}
+async function addImgs(where,files){for(const f of [...files||[]]){if(!/^image\//.test(f.type)||pend[where].length>=MAXI)continue;const blob=await shrink(f);pend[where].push({blob,prev:URL.createObjectURL(blob)})}renderThumbs(where)}
+function renderThumbs(where){const el=$(where==="brief"?"briefimgs":"chatimgs");el.innerHTML=pend[where].map((x,i)=>`<span><img src="${x.prev}" alt="ภาพที่แนบ ${i+1}"><button type="button" data-rm="${i}" aria-label="เอาภาพนี้ออก">×</button></span>`).join("")}
+function takeImgs(where){const a=pend[where];pend[where]=[];renderThumbs(where);return a.map(x=>x.blob)}
+async function saveRefs(blobs,links,from){const out=[],at=new Date().toISOString();
+  for(const b of blobs){if(!assets)break;try{const a=await assets.upload(b);out.push({type:"image",assetId:a.id})}catch(e){}}
+  for(const u of links)out.push({type:"link",url:u});
+  if(db)for(const r of out){try{const d=await db.collection("refs").add({...r,from,at,used:false});r.refId=d&&d.id}catch(e){}}
+  return out}
+async function refBlobs(rs){const out=[];for(const r of rs){if(r.type!=="image"||!r.assetId||out.length>=MAXI)continue;try{const res=await fetch(blobUrl(r));if(res.ok)out.push(await res.blob())}catch(e){}}return out}
+function refTxt(links,nImg){let t="";if(nImg)t+=`เจ้าของแนบภาพ ref มา ${nImg} ภาพ (แนบอยู่กับข้อความนี้) ดูแล้วใช้เป็นแรงบันดาลใจเรื่องมุม โครงเรื่อง จังหวะ หรือสไตล์ ห้ามลอกคำหรือไอเดียตรงๆ\n`;
+  if(links.length)t+=`ลิงก์ ref จากเจ้าของ: ${links.join(" ")}\n(ขั้นนี้เปิดลิงก์ไม่ได้ ห้ามเดาว่าในลิงก์มีอะไร ใช้ได้แค่ข้อมูลที่เห็นในตัวลิงก์ เช่น ชื่อบัญชี ทีมรอบถัดไปจะเปิดดูให้)\n`;return t}
+function renderRefCount(){const n=refs.filter(r=>!r.used).length;$("refn").textContent=n?`คลัง ref มี ${n} ชิ้นที่ยังไม่ได้ใช้ ถ้าเว้นหัวข้อว่าง ทีมจะหยิบไปใช้`:""}
 function holdDesk(id){const a=agentOf(id);liveId=id;if(!a||still)return;if(a.mode!=="walk"){const s=seat(id);if(Math.hypot(a.x-s.x,a.y-s.y)<.2){a.mode="sit";a.wait=999}else{a.path=route(a,s,id);a.mode="walk";a.next="home"}}}
 function release(id){const a=agentOf(id);if(a&&a.mode==="sit")a.wait=3+rnd()*4}
 function handTo(from,to){release(from);const a=agentOf(from);if(!a||still)return;const t=seat(to);a.path=route(a,{x:t.x+.7,y:t.y},to);a.mode="walk";a.carry=true;a.next="hand"}
 async function teamSet(id,now,state="working"){try{await db.doc("team/"+id).set({...(teamDb[id]||{}),now,state},{merge:true})}catch(e){try{await db.doc("team/"+id).update({now,state})}catch(_){}}}
-const askJson=async(prompt)=>{const j=await sample.json([{role:"user",content:prompt}],{cache:false,modelTier:"complex"});if(!j||typeof j!=="object")throw {code:"bad_output"};return j};
+const askJson=async(prompt,images)=>{const o={cache:false,modelTier:"complex"};if(images&&images.length)o.images=images;const j=await sample.json([{role:"user",content:prompt}],o);if(!j||typeof j!=="object")throw {code:"bad_output"};return j};
 const secs=a=>(Array.isArray(a)?a:[]).map(x=>({label:String(x&&x.label||""),text:String(x&&x.text||"")})).filter(x=>x.label&&x.text);
-async function runBrief(topic,kind){
+async function runBrief(topic,kind,blobs=[],links=[]){
   if(!db){$("briefmsg").textContent="ยังเชื่อมฐานข้อมูลไม่ได้ ลองรีเฟรช";return}
   if(!sample){$("briefmsg").textContent="หน้านี้ยังเรียกทีมไม่ได้ (ต้องเปิดใน claude.ai และอนุญาตให้ใช้ Claude)";return}
   const id="brief-"+Date.now().toString(36),now=()=>new Date().toISOString();
@@ -514,6 +548,10 @@ async function runBrief(topic,kind){
   const base={title:topic?("กำลังหาไอเดีย: "+topic.slice(0,40)):"นักวิจัยกำลังเลือกหัวข้อ",kind,pillar:"",slot:"ยังไม่ลงคิว",status:"editor",stage:"research",order,editorNote:"",sections:[],brief:topic||"",source:"office",updated:now()};
   let step="research";
   try{
+    let rs=await saveRefs(blobs,links,"brief");
+    if(!topic&&!rs.length){const lib=refs.filter(r=>!r.used).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,3);if(lib.length){rs=lib.map(r=>({type:r.type,assetId:r.assetId,url:r.url,refId:r.id}));blobs=await refBlobs(rs);links=rs.filter(r=>r.type==="link").map(r=>r.url)}}
+    if(rs.length)base.refs=rs.map(r=>r.type==="image"?{type:"image",assetId:r.assetId}:{type:"link",url:r.url});
+    const RT=refTxt(links,blobs.length);
     await db.doc("pieces/"+id).set(base);sel=id;
     const existing=pieces.map(p=>p.title).filter(Boolean).slice(-20);
     // 1 researcher
@@ -523,10 +561,10 @@ ${RULES}
 แกนเนื้อหา: ${PILLARS}
 ${topic?"เจ้าของอยากทำเรื่อง: "+topic:"เจ้าของไม่ได้ให้หัวข้อ เลือกมุมที่ดีที่สุดเองจากแกนเนื้อหา"}
 รูปแบบงาน: ${KINDS[kind]}
-งานที่มีอยู่แล้ว ห้ามซ้ำ: ${JSON.stringify(existing)}
+${RT}งานที่มีอยู่แล้ว ห้ามซ้ำ: ${JSON.stringify(existing)}
 ${NOFACT}
-ตอบเป็น JSON อย่างเดียว: {"title":"ชื่องานสั้นภาษาไทย","pillar":"ชื่อแกนภาษาอังกฤษตามรายการ","angle":"มุมเล่า 1-2 ประโยค","why":"ทำไมคนดูกลุ่มนี้จะสนใจ 1 ประโยค","points":["ประเด็นหลัก 3-5 ข้อ"]}`);
-    const idea=`มุม: ${r.angle||""}\nทำไมคนจะสนใจ: ${r.why||""}\n\nประเด็นหลัก\n${(r.points||[]).map((x,i)=>(i+1)+". "+x).join("\n")}`;
+ตอบเป็น JSON อย่างเดียว: {"title":"ชื่องานสั้นภาษาไทย","pillar":"ชื่อแกนภาษาอังกฤษตามรายการ","angle":"มุมเล่า 1-2 ประโยค","why":"ทำไมคนดูกลุ่มนี้จะสนใจ 1 ประโยค","fromRefs":"ได้อะไรจาก ref มาใช้ 1-2 ประโยค (ว่างไว้ถ้าไม่มี ref)","points":["ประเด็นหลัก 3-5 ข้อ"]}`,blobs);
+    const idea=`มุม: ${r.angle||""}\nทำไมคนจะสนใจ: ${r.why||""}${r.fromRefs?"\nจาก ref: "+r.fromRefs:""}\n\nประเด็นหลัก\n${(r.points||[]).map((x,i)=>(i+1)+". "+x).join("\n")}`;
     await db.doc("pieces/"+id).update({title:String(r.title||topic||"งานใหม่"),pillar:String(r.pillar||""),stage:"hook",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea}],updated:now()});
     teamSet("researcher","ส่งไอเดีย "+(r.title||"")+" ให้คนเขียน hook แล้ว");handTo("researcher","hook-writer");
     // 2 hook writer
@@ -535,9 +573,9 @@ ${NOFACT}
 ${RULES}
 รูปแบบงาน: ${KINDS[kind]}
 ไอเดียจากนักวิจัย: ${idea}
-เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
+${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวสไตล์ hook ได้ ห้ามลอก\n":""}เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
 ${NOFACT}
-ตอบเป็น JSON อย่างเดียว: {"hooks":["...","...","..."],"pick":0,"why":"ทำไมเลือกอันนี้ 1 ประโยค"}`);
+ตอบเป็น JSON อย่างเดียว: {"hooks":["...","...","..."],"pick":0,"why":"ทำไมเลือกอันนี้ 1 ประโยค"}`,blobs);
     const hooks=(h.hooks||[]).map(String).slice(0,3),pick=Math.min(Math.max(+h.pick||0,0),Math.max(hooks.length-1,0));
     if(!hooks.length)throw {code:"bad_output"};
     const hookTxt=hooks.map((x,i)=>(i===pick?"★ ":"")+(i+1)+". "+x).join("\n\n")+(h.why?"\n\nเลือกข้อ "+(pick+1)+": "+h.why:"");
@@ -551,9 +589,9 @@ ${RULES}
 รูปแบบงาน: ${KINDS[kind]}
 ไอเดีย: ${idea}
 Hook ที่เลือก: ${hooks[pick]}
-เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
+${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวโครงและจังหวะได้ ห้ามลอก\n":""}เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
 ${NOFACT}
-ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}]} ใช้ label ตามลำดับนี้: ${labels}`);
+ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}]} ใช้ label ตามลำดับนี้: ${labels}`,blobs);
     const draft=secs(sc.sections);if(!draft.length)throw {code:"bad_output"};
     const all=[{label:"Hook",text:hooks[pick]},...draft];
     await db.doc("pieces/"+id).update({stage:"editor",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt},...draft],updated:now()});
@@ -571,6 +609,7 @@ ${RULES}
     await db.doc("pieces/"+id).update({status:"review",stage:"review",sections:[...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว"),updated:now()});
     teamSet("editor","ตรวจผ่าน ส่ง "+(r.title||"")+" ไปที่โต๊ะคุณแล้ว");release("editor");
     const a=agentOf("editor");if(a&&!still){a.path=route(a,{x:13.2,y:13.1});a.mode="walk";a.carry=true;a.next="drop"}
+    for(const x of rs)if(x.refId)try{await db.doc("refs/"+x.refId).update({used:true,pieceId:id})}catch(e){}
     $("briefmsg").textContent="เสร็จแล้ว "+(r.title||"")+" อยู่ที่ รอคุณตรวจ";
   }catch(e){
     const who={research:"researcher",hook:"hook-writer",script:"script-writer",editor:"editor"}[step];
@@ -581,7 +620,12 @@ ${RULES}
   }
   running.delete(id);liveId=null;$("go").disabled=false;renderAll();
 }
-$("brief").addEventListener("submit",e=>{e.preventDefault();if($("go").disabled)return;const t=$("topic").value.trim();$("topic").value="";runBrief(t,$("kind").value)});
+$("brief").addEventListener("submit",e=>{e.preventDefault();if($("go").disabled)return;const t=$("topic").value.trim(),ln=urlsIn($("links").value+" "+t);$("topic").value="";$("links").value="";runBrief(t,$("kind").value,takeImgs("brief"),ln)});
+$("imgs").addEventListener("change",e=>{addImgs("brief",e.target.files);e.target.value=""});
+$("cimgs").addEventListener("change",e=>{addImgs("chat",e.target.files);e.target.value=""});
+$("topic").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("brief",f)}});
+$("q").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("chat",f)}});
+for(const w of ["brief","chat"])$(w==="brief"?"briefimgs":"chatimgs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;pend[w].splice(+b.dataset.rm,1);renderThumbs(w)});
 
 async function prepPost(id){
   const p=pieces.find(x=>x.id===id);if(!p||running.has(id))return;
@@ -612,20 +656,24 @@ async function markPosted(id){
 function say(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("log").appendChild(d);$("log").scrollTop=1e9;return d}
 let sample=null,busy=false;
 async function ask(q){
-  if(busy||!q)return;say("me",q);
+  const imgs=busy?[]:takeImgs("chat"),links=urlsIn(q);
+  if(busy||(!q&&!imgs.length))return;if(!q)q="ดูภาพ ref นี้หน่อย";say("me",q+(imgs.length?` [แนบภาพ ${imgs.length}]`:""));
+  let briefed=false;
   if(!sample){say("sys","แชทกับเลขายังใช้ไม่ได้ในหน้านี้ ใช้ปุ่มอนุมัติ/ตีกลับบนการ์ดแทนได้");return}
   busy=true;const out=say("ai","กำลังคิด...");
   const ctx=pieces.map(p=>({id:p.id,title:p.title,kind:p.kind,slot:p.slot,status:ST[p.status]||p.status,editorNote:p.editorNote||"",hook:(p.sections||[]).find(s=>/hook/i.test(s.label))?.text||""}));
-  const sys=`คุณคือ "เลขา" ของ northh.fx เทรดเดอร์ swing ที่ทำคอนเทนต์จิตวิทยาการเทรด คุยภาษาไทยแบบเพื่อน สั้น ตรง\nหน้าที่: สรุปงานในบอร์ด ตอบคำถามเรื่องงาน และเมื่อเจ้าของสั่งอนุมัติหรือตีกลับ ให้เรียก tool approve หรือ send_back กับ id ที่ตรงที่สุด (ถามกลับถ้าไม่แน่ใจว่างานไหน) ตอนตีกลับให้เขียนโน้ตถึงทีมให้ชัดว่าต้องแก้อะไรจากคำพูดเจ้าของ\nห้ามแต่งงานหรือสถานะที่ไม่มีในข้อมูล\nงานในบอร์ดตอนนี้ (JSON): ${JSON.stringify(ctx)}`;
-  chat.push({role:"user",content:q});
+  const sys=`คุณคือ "เลขา" ของ northh.fx เทรดเดอร์ swing ที่ทำคอนเทนต์จิตวิทยาการเทรด คุยภาษาไทยแบบเพื่อน สั้น ตรง\nหน้าที่: สรุปงานในบอร์ด ตอบคำถามเรื่องงาน ช่วยดู ref ที่เจ้าของส่งมา (ภาพหรือลิงก์) แล้วเสนอว่าจะเอาไปทำคอนเทนต์ได้ยังไง และถ้าเจ้าของอยากให้ทำเป็นงานเลย ให้เรียก tool start_brief และเมื่อเจ้าของสั่งอนุมัติหรือตีกลับ ให้เรียก tool approve หรือ send_back กับ id ที่ตรงที่สุด (ถามกลับถ้าไม่แน่ใจว่างานไหน) ตอนตีกลับให้เขียนโน้ตถึงทีมให้ชัดว่าต้องแก้อะไรจากคำพูดเจ้าของ\nห้ามแต่งงานหรือสถานะที่ไม่มีในข้อมูล\nงานในบอร์ดตอนนี้ (JSON): ${JSON.stringify(ctx)}`;
+  chat.push({role:"user",content:q+(imgs.length?`\n[เจ้าของแนบภาพ ref ${imgs.length} ภาพมากับข้อความนี้ ดูแล้วบอกว่าเอาไปใช้ทำคอนเทนต์แบบไหนได้]`:"")+(links.length?"\n[ลิงก์ ref ถูกเก็บเข้าคลังแล้ว คุณเปิดลิงก์เองไม่ได้ อย่าเดาเนื้อหา]":"")});
   const msgs=[{role:"user",content:sys+"\n\n---\n"+chat[0].content},...chat.slice(1)].slice(-12);
   if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
   const tools=[
     {name:"approve",description:"อนุมัติงานตาม id",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id"]},execute:async i=>decide(String(i.id),"approve",String(i.note||""))},
-    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))}];
-  try{const r=await sample(msgs,{tools,cache:false,onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
+    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))},
+    {name:"start_brief",description:"สั่งทีมเริ่มทำงานใหม่ (นักวิจัย > hook > สคริปต์ > หัวหน้าตรวจ) โดยใช้ภาพและลิงก์ ref ที่เจ้าของแนบมาในข้อความนี้",inputSchema:{type:"object",properties:{topic:{type:"string"},kind:{type:"string",enum:["Carousel","Reel","Single image"]}},required:["topic","kind"]},execute:async i=>{if(running.size&&$("go").disabled)return "busy: team is already running a brief";briefed=true;runBrief(String(i.topic||""),KINDS[i.kind]?i.kind:"Carousel",imgs,links);return "started"}}];
+  try{const r=await sample(msgs,{tools,cache:false,...(imgs.length?{images:imgs}:{}),onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
   catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
   busy=false;
+  if(!briefed&&(imgs.length||links.length))saveRefs(imgs,links,"chat").then(r=>{if(r.length)say("sys",`เก็บ ref ${r.length} ชิ้นเข้าคลังแล้ว ทีมจะหยิบไปใช้ตอนคิดงานใหม่`)});
 }
 $("say").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();$("q").value="";ask(q)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.dataset.q)});
@@ -634,12 +682,14 @@ renderAll();
 (async()=>{
   const c=window.claude;if(!c||!c.use){$("board").innerHTML='<p class="empty">เปิดหน้านี้ใน claude.ai เพื่อดูงานของทีม</p>';return}
   c.use("sample").then(s=>{sample=s}).catch(()=>{});
+  c.use("assets").then(a=>{assets=a}).catch(()=>{});
   c.use("user").then(async u=>{try{me=u?await u.id():null}catch(e){}}).catch(()=>{});
   db=await c.use("db").catch(()=>null);
   if(!db){$("board").innerHTML='<p class="empty">ต้องล็อกอิน claude.ai ก่อนถึงจะเห็นงาน</p>';return}
   const t=setTimeout(()=>{if(!pieces.length)$("board").innerHTML='<p class="empty">ยังไม่มีงานในบอร์ด หรือโหลดไม่ขึ้น ลองรีเฟรช</p>'},10000);
   db.collection("pieces").orderBy("order").onSnapshot(s=>{clearTimeout(t);pieces=s.docs.map(d=>({id:d.id,...d.data()}));if(!sel){const r=pieces.find(p=>p.status==="review");sel=r?r.id:null}renderAll()},()=>{clearTimeout(t);$("board").innerHTML='<p class="empty">โหลดงานไม่สำเร็จ</p>'});
   db.collection("team").onSnapshot(s=>{teamDb={};s.docs.forEach(d=>{teamDb[d.id]=d.data()});renderSide();place()},()=>{});
+  db.collection("refs").onSnapshot(s=>{refs=s.docs.map(d=>({id:d.id,...d.data()}));renderRefCount()},()=>{});
   db.collection("feedback").onSnapshot(s=>{feedback=s.docs.map(d=>({id:d.id,...d.data()}));renderPiece();renderSide()},()=>{});
 })();
 }
