@@ -164,6 +164,10 @@ aside .log{min-height:280px}
 .evl a,.evl .dl{color:var(--lav);font:600 13px "Noto Sans Thai",sans-serif;background:none;border:0;padding:0;cursor:pointer}
 .fun{display:inline-block;font:800 10px/1 "DM Sans",sans-serif;letter-spacing:.06em;padding:3px 6px;border-radius:5px;background:var(--lavbg);color:var(--lav);margin-right:6px;vertical-align:2px}
 .km{display:block;font-size:13px;line-height:1.4;color:var(--ink);opacity:.8;margin:2px 0}
+.slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.slides figure{margin:0;flex:0 0 min(320px,80%);scroll-snap-align:start}
+.slides img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--panel)}
+.slides figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
@@ -434,6 +438,7 @@ function renderPiece(){
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
   ${(p.status==="approved"||p.status==="ready")&&!p.notionUrl?`<p class="note">จะขึ้น Notion ภายในรอบ ${esc(nextShift(SYNCS))}</p>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
+  ${slidesHtml(p.slides)}
   ${evidenceHtml(p.evidence)}
   ${refsHtml(p.refs)}
   ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้ (ลากภาพหรือวางภาพตรงนี้ได้)"></textarea>
@@ -561,6 +566,8 @@ function nextShift(list=SYNCS){const SHIFTS=list;const p=new Intl.DateTimeFormat
 const pend={brief:[],chat:[],fb:[]},MAXI=4;
 const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
 const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
+function slidesHtml(sl){sl=(Array.isArray(sl)?sl:[]).filter(x=>x&&x.assetId).sort((a,b)=>(+a.n||0)-(+b.n||0));if(!sl.length)return"";
+  return `<div class="sec"><h4>Carousel (${sl.length} สไลด์ ปัดดูได้เหมือนใน IG)</h4><div class="slides" tabindex="0" aria-label="สไลด์ carousel">${sl.map((x,i)=>`<figure><img src="${esc(blobUrl(x))}" alt="สไลด์ ${i+1}" loading="lazy"><figcaption>${i+1}/${sl.length}${x.note?" · "+esc(x.note):""}</figcaption></figure>`).join("")}</div></div>`}
 function evidenceHtml(ev){ev=(Array.isArray(ev)?ev:[]).filter(e=>e&&e.assetId);if(!ev.length)return"";const K={card:"การ์ดสรุป",screenshot:"ภาพจากต้นฉบับ",figure:"กราฟ/ตาราง"};
   return `<div class="sec"><h4>หลักฐานงานวิจัย</h4><div class="evs">${ev.map((e,i)=>{const u=blobUrl(e);return `<figure class="evc"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(e.caption||"หลักฐาน "+(i+1))}" loading="lazy"></a><figcaption><small>${esc(K[e.kind]||e.kind||"")}</small>${e.caption?`<span>${esc(e.caption)}</span>`:""}${e.source?`<small>${esc(e.source)}</small>`:""}<span class="evl">${downloads?`<button type="button" class="dl" data-dl="${esc(e.assetId)}" data-n="${i+1}">ดาวน์โหลด</button>`:`<a href="${esc(u)}" target="_blank" rel="noopener">เปิดภาพเต็ม</a>`}${/^https:\/\//.test(e.url||"")?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">ต้นฉบับ</a>`:""}</span></figcaption></figure>`}).join("")}</div></div>`}
 function refsHtml(rs){rs=Array.isArray(rs)?rs:[];if(!rs.length)return"";const im=rs.filter(r=>r.type==="image"&&r.assetId),ln=rs.filter(r=>r.type==="link"&&/^https:\/\//.test(r.url||""));
