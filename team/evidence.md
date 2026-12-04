@@ -5,7 +5,7 @@ Whenever a piece cites research, the team delivers an evidence pack. No pack = t
 ## What goes in the pack (pieces/<id>/assets/evidence/)
 1. **Source screenshot** `evidence-01-source.png`: the paper's title + authors + abstract (or the key table/figure), captured from the primary source page.
    - Try, in order: Playwright in the cloud session (1080 wide, deviceScaleFactor 2, crop to title/abstract or the figure); the built-in browser on North's Mac (`Claude_Browser` tools) when the cloud can't reach the site; if neither can open it, skip the screenshot and say so.
-2. **Evidence card** `evidence-02-card.png` (always, designer): a clean 1080x1920 (reel) or 1080x1440 (carousel) card in brand/style.md: the finding in North's spoken Thai, the one number, study name, authors, year, sample size, and a small source line. Built from the researcher's verified facts only. This is the image the video-editor drops into the clip.
+2. **Evidence card** `evidence-02-card.png` (always, designer; template in tools/evidence-card.html, also export a transparent version for overlay): a clean 1080x1920 (reel) or 1080x1440 (carousel) card in brand/style.md: the finding in North's spoken Thai, the one number, study name, authors, year, sample size, and a small source line. Built from the researcher's verified facts only. This is the image the video-editor drops into the clip.
 3. **Optional figure** `evidence-03-figure.png`: the paper's own chart, cropped, only if it is readable on a phone.
 4. `evidence.md`: for each image: caption (Thai), what it proves, study, authors, year, sample size, strength (strong / ok / weak, L-402), primary link, DOI, and where it was captured from.
 
