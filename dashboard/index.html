@@ -152,6 +152,12 @@ form.say input{flex:1}
 .refimgs img{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .reflinks a{color:var(--lav);overflow-wrap:anywhere}
 .drop{outline:2px dashed var(--lav)!important;outline-offset:2px;background:var(--lavbg)!important}
+.evs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.evc{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.evc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--panel)}
+.evc figcaption{padding:8px 10px;display:grid;gap:2px;font-size:13px;line-height:1.4}
+.evc small{color:var(--mute);font-size:12px}
+.evl a,.evl .dl{color:var(--lav);font:600 13px "Noto Sans Thai",sans-serif;background:none;border:0;padding:0;cursor:pointer}
 .b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
@@ -208,7 +214,7 @@ const STAGES=[["research","ไอเดีย"],["hook","ฮุก"],["script","
 const stageOf=p=>p.status==="editor"&&p.stage?p.stage:({editor:"editor",review:"review",sent_back:"editor",approved:"publish",ready:"ready",posted:"posted"})[p.status]||"editor";
 function stagesHtml(p){const cur=stageOf(p),i=STAGES.findIndex(x=>x[0]===cur),end=cur==="posted";
   return `<ol class="stages" aria-label="ขั้นตอนของงานนี้">${STAGES.map((x,j)=>`<li class="${j<i||end?"done":j===i?(x[0]==="review"||x[0]==="ready"?"you":"on"):""}"${j===i?' aria-current="step"':""}>${x[1]}</li>`).join("")}</ol>`}
-let pieces=[],teamDb={},feedback=[],refs=[],lessons=[],sel=null,db=null,me=null,chat=[],assets=null;
+let downloads=null,pieces=[],teamDb={},feedback=[],refs=[],lessons=[],sel=null,db=null,me=null,chat=[],assets=null;
 
 /* ---------- iso office ---------- */
 const VW=1200,VH=820,OX=496,OY=150,A=26,B=15,C=26,NS="http://www.w3.org/2000/svg";
@@ -419,6 +425,7 @@ function renderPiece(){
   ${stagesHtml(p)}
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
+  ${evidenceHtml(p.evidence)}
   ${refsHtml(p.refs)}
   ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
   <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>`}
@@ -467,6 +474,9 @@ async function decide(id,verdict,note){
     if(verdict==="send_back")autoFix(id,note,fref&&fref.id);else prepPost(id);return "ok"}
   catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
 }
+$("piece").addEventListener("click",async e=>{const b=e.target.closest("[data-dl]");if(!b||!downloads)return;const p=pieces.find(x=>x.id===sel);
+  try{const r=await fetch("/_blob/"+encodeURIComponent(b.dataset.dl));if(!r.ok)throw 0;const blob=await r.blob(),ext=(blob.type.split("/")[1]||"png").replace("jpeg","jpg");
+    await downloads.save({filename:`${String(p&&p.id||"piece").replace(/[^\w-]+/g,"-")}-evidence-${b.dataset.n}.${ext}`,data:blob})}catch(err){b.textContent="ดาวน์โหลดไม่สำเร็จ"}});
 $("board").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;sel=c.dataset.id;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"nearest"})});
 
 /* ---------- auto fix on send back ---------- */
@@ -530,6 +540,8 @@ function nextShift(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ban
 const pend={brief:[],chat:[]},MAXI=4;
 const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
 const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
+function evidenceHtml(ev){ev=(Array.isArray(ev)?ev:[]).filter(e=>e&&e.assetId);if(!ev.length)return"";const K={card:"การ์ดสรุป",screenshot:"ภาพจากต้นฉบับ",figure:"กราฟ/ตาราง"};
+  return `<div class="sec"><h4>หลักฐานงานวิจัย</h4><div class="evs">${ev.map((e,i)=>{const u=blobUrl(e);return `<figure class="evc"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(e.caption||"หลักฐาน "+(i+1))}" loading="lazy"></a><figcaption><small>${esc(K[e.kind]||e.kind||"")}</small>${e.caption?`<span>${esc(e.caption)}</span>`:""}${e.source?`<small>${esc(e.source)}</small>`:""}<span class="evl">${downloads?`<button type="button" class="dl" data-dl="${esc(e.assetId)}" data-n="${i+1}">ดาวน์โหลด</button>`:`<a href="${esc(u)}" target="_blank" rel="noopener">เปิดภาพเต็ม</a>`}${/^https:\/\//.test(e.url||"")?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">ต้นฉบับ</a>`:""}</span></figcaption></figure>`}).join("")}</div></div>`}
 function refsHtml(rs){rs=Array.isArray(rs)?rs:[];if(!rs.length)return"";const im=rs.filter(r=>r.type==="image"&&r.assetId),ln=rs.filter(r=>r.type==="link"&&/^https:\/\//.test(r.url||""));
   return `<div class="sec"><h4>Ref จากคุณ</h4>${im.length?`<div class="refimgs">${im.map(r=>`<a href="${esc(blobUrl(r))}" target="_blank" rel="noopener"><img src="${esc(blobUrl(r))}" alt="ภาพ ref"></a>`).join("")}</div>`:""}${ln.length?`<div class="reflinks">${ln.map(r=>`<div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>${r.from==="ig_saved"?' <small style="color:var(--mute)">· จากที่คุณ save ใน IG</small>':""}${r.note?`<br><small style="color:var(--mute)">${esc(r.note)}</small>`:""}</div>`).join("")}</div>`:""}</div>`}
 async function shrink(file){try{const bmp=await createImageBitmap(file),k=Math.min(1,1568/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85))}catch(e){return file}}
@@ -703,6 +715,7 @@ renderAll();
 (async()=>{
   const c=window.claude;if(!c||!c.use){$("board").innerHTML='<p class="empty">เปิดหน้านี้ใน claude.ai เพื่อดูงานของทีม</p>';return}
   c.use("sample").then(s=>{sample=s}).catch(()=>{});
+  c.use("downloads").then(d=>{downloads=d;renderPiece()}).catch(()=>{});
   c.use("assets").then(a=>{assets=a}).catch(()=>{});
   c.use("user").then(async u=>{try{me=u?await u.id():null}catch(e){}}).catch(()=>{});
   db=await c.use("db").catch(()=>null);
