@@ -9,7 +9,7 @@
   "stage": "review",
   "status": "review",
   "owner": "owner",
-  "round": 3,
+  "round": 4,
   "slotNote": "slot เดิม พฤ 3 ธ.ค. 19:30 ผ่านไปแล้ว (ยังไม่ได้โพสต์) ต้องหา slot ใหม่ ให้ manager/เจ้าของเลือก",
   "history": [
     {
@@ -41,6 +41,38 @@
       "at": "2026-12-04T14:30+07:00",
       "agent": "editor",
       "did": "ตรวจซ้ำ PASS with notes แก้เอง: ตัดลิสต์ซ้ำสไลด์ 7 ย่อบรรทัดยาวสไลด์ 4-6 ปรับภาษาพูด 2 คำ (Office version 20) บันทึกลง repo รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-04T16:26+07:00",
+      "agent": "owner",
+      "did": "ตีกลับใน Office พร้อมภาพตัวอย่าง 4 ภาพ: ยังไม่โอเค (feedback lkqjmhhvtg2f4fc3cz38)"
+    },
+    {
+      "at": "2026-12-04T16:50+07:00",
+      "agent": "script-writer+editor",
+      "did": "รื้อใหม่ตามภาพตัวอย่าง: บน/ล่าง มันน่า... / จนวันที่... 7 สไลด์ (Office version 31) รอเจ้าของตรวจ"
+    }
+  ],
+  "refs": [
+    {
+      "type": "image",
+      "assetId": "f29fd9d439f5ab45289e783dc994382e",
+      "note": "ตัวอย่าง carousel บน/ล่าง ที่ North ส่งตอนตีกลับ"
+    },
+    {
+      "type": "image",
+      "assetId": "ad6bb3da0130c20c962d9c4dd8b18a05",
+      "note": "ตัวอย่าง carousel บน/ล่าง ที่ North ส่งตอนตีกลับ"
+    },
+    {
+      "type": "image",
+      "assetId": "114f80e8c16efa6422faa2067f943e56",
+      "note": "ตัวอย่าง carousel บน/ล่าง ที่ North ส่งตอนตีกลับ"
+    },
+    {
+      "type": "image",
+      "assetId": "de086943107fa72cae9e0938522665ef",
+      "note": "ตัวอย่าง carousel บน/ล่าง ที่ North ส่งตอนตีกลับ"
     }
   ]
 }
