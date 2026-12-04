@@ -418,8 +418,10 @@ function renderBoard(){
   $("board").innerHTML=TRAYS.map(t=>{const list=pieces.filter(p=>p.status===t);
     return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}${p.notionUrl?" · Notion":""}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
 }
+let fbFor=null,fbDraft="";
 function renderPiece(){
   const p=pieces.find(x=>x.id===sel),el=$("piece");if(!p){el.hidden=true;return}el.hidden=false;
+  if($("fbnote")&&fbFor===p.id)fbDraft=$("fbnote").value;if(fbFor!==p.id){fbFor=p.id;fbDraft="";pend.fb=[]}
   const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span style="display:flex;gap:8px;align-items:center">${/^https:\/\//.test(p.notionUrl||"")?`<a class="tag" href="${esc(p.notionUrl)}" target="_blank" rel="noopener">เปิดใน Notion</a>`:""}<span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></span></header>
   ${stagesHtml(p)}
@@ -427,15 +429,20 @@ function renderPiece(){
   ${(p.sections||[]).map(s=>`<div class="sec"><h4>${esc(s.label)}</h4><pre>${esc(s.text)}</pre></div>`).join("")}
   ${evidenceHtml(p.evidence)}
   ${refsHtml(p.refs)}
-  ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้"></textarea>
-  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button></div><small id="actmsg" style="color:var(--mute)"></small></div>`}
-  ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}</div>`).join("")}</div>`:""}`;
+  ${running.has(p.id)?`<p class="note">ทีมกำลังทำงานชิ้นนี้อยู่ ดูได้ในออฟฟิศด้านบน</p>`:p.status==="approved"?`<div class="act"><div class="btns"><button class="b go" id="prep">ให้คนเตรียมโพสต์ทำต่อ</button></div><small id="actmsg" style="color:var(--mute)">คนเตรียมโพสต์จะจัดแคปชัน แฮชแท็ก และเช็กลิสต์ก่อนโพสต์ให้</small></div>`:p.status==="ready"?`<div class="act"><div class="btns"><button class="b go" id="posted">ฉันโพสต์แล้ว</button><button class="b ghost" id="reprep">ให้เตรียมใหม่</button></div><small id="actmsg" style="color:var(--mute)">ทีมเตรียมให้ครบแล้ว คุณเป็นคนกดโพสต์เองเสมอ</small></div>`:p.status==="posted"?"":`<div class="act"><label for="fbnote" style="font-size:14px;color:var(--mute)">โน้ตถึงทีม (ใส่ตอนตีกลับ บอกว่าต้องแก้อะไร)</label><textarea id="fbnote" placeholder="เช่น hook ยังไม่โดน อยากให้เปิดด้วยความรู้สึกมากกว่านี้ (ลากภาพหรือวางภาพตรงนี้ได้)"></textarea>
+  <div class="thumbs" id="fbimgs"></div>
+  <div class="btns"><button class="b go" id="ok">อนุมัติ</button><button class="b back" id="no">ตีกลับ</button><label class="attach" title="แนบภาพประกอบโน้ต">แนบภาพ<input type="file" id="fbfile" accept="image/*" multiple hidden></label></div><small id="actmsg" style="color:var(--mute)"></small></div>`}
+  ${fb.length?`<div class="hist"><b>ประวัติ</b>${fb.map(f=>`<div>${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} · ${esc(when(f.at))}${f.note?" · "+esc(f.note):""}${f.handled?" · ทีมรับไปแล้ว":""}${(f.images||[]).length?`<div class="thumbs">${f.images.filter(x=>x&&x.assetId).map(x=>`<span><a href="${esc(blobUrl(x))}" target="_blank" rel="noopener"><img src="${esc(blobUrl(x))}" alt="ภาพที่แนบตอน${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"}"></a></span>`).join("")}</div>`:""}</div>`).join("")}</div>`:""}`;
   if($("prep"))$("prep").onclick=()=>prepPost(p.id);
   if($("reprep"))$("reprep").onclick=()=>prepPost(p.id);
   if($("posted"))$("posted").onclick=()=>markPosted(p.id);
   if(!$("ok"))return;
-  $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim());
-  $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}decide(p.id,"send_back",n)};
+  $("fbnote").value=fbDraft;renderThumbs("fb");
+  $("fbfile").onchange=e=>{addImgs("fb",e.target.files);e.target.value=""};
+  $("fbnote").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("fb",f)}});
+  dropZone($("piece").querySelector(".act"),"fb");
+  $("ok").onclick=()=>decide(p.id,"approve",$("fbnote").value.trim(),takeImgs("fb"));
+  $("no").onclick=()=>{const n=$("fbnote").value.trim();if(!n&&pend.fb.length){$("actmsg").textContent="พิมพ์โน้ตสั้นๆ ด้วยว่าภาพนี้อยากให้แก้อะไร";$("fbnote").focus();return}if(!n){$("actmsg").textContent="ใส่โน้ตก่อนตีกลับ ทีมจะได้รู้ว่าต้องแก้อะไร";$("fbnote").focus();return}fbDraft="";decide(p.id,"send_back",n,takeImgs("fb"))};
 }
 function renderSide(){
   const rv=pieces.filter(p=>p.status==="review");
@@ -464,16 +471,18 @@ $("asks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
   else if(b.dataset.open){sel=b.dataset.open;renderBoard();renderPiece();$("piece").scrollIntoView({behavior:"smooth",block:"start"})}});
 $("okall").onclick=async()=>{for(const p of pieces.filter(p=>p.status==="review"))await decide(p.id,"approve","")};
 function renderAll(){renderTally();renderBoard();renderPiece();renderSide();place()}
-async function decide(id,verdict,note){
+async function decide(id,verdict,note,blobs=[]){
   if(!db){say("sys","บันทึกไม่ได้ตอนนี้ (ยังไม่ได้เชื่อมฐานข้อมูล)");return "error: no db"}
   if(!pieces.find(x=>x.id===id))return "error: piece not found";
   const at=new Date().toISOString();
-  try{const fref=await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||""});
+  let images=[];if(blobs.length){const m=$("actmsg");if(m)m.textContent="กำลังอัปโหลดภาพ...";for(const b of blobs){if(!assets)break;try{const a=await assets.upload(b);images.push({assetId:a.id})}catch(e){}}}
+  try{const fref=await db.collection("feedback").add({pieceId:id,verdict,note:note||"",at,handled:false,by:me||"",...(images.length?{images}:{})});
     await db.doc("pieces/"+id).update({status:verdict==="approve"?"approved":"sent_back",updated:at});
     const m=$("actmsg");if(m)m.textContent=verdict==="approve"?"อนุมัติแล้ว":"ตีกลับแล้ว หัวหน้าทีมกำลังแก้ให้...";
-    if(verdict==="send_back")autoFix(id,note,fref&&fref.id);else prepPost(id);return "ok"}
+    if(verdict==="send_back")autoFix(id,note,fref&&fref.id,blobs);else prepPost(id);return "ok"}
   catch(e){say("sys","บันทึกไม่สำเร็จ: "+(e&&e.code||"error"));return "error: "+(e&&e.code)}
 }
+$("piece").addEventListener("click",e=>{const b=e.target.closest("#fbimgs [data-rm]");if(!b)return;pend.fb.splice(+b.dataset.rm,1);renderThumbs("fb")});
 $("piece").addEventListener("click",async e=>{const b=e.target.closest("[data-dl]");if(!b||!downloads)return;const p=pieces.find(x=>x.id===sel);
   try{const r=await fetch("/_blob/"+encodeURIComponent(b.dataset.dl));if(!r.ok)throw 0;const blob=await r.blob(),ext=(blob.type.split("/")[1]||"png").replace("jpeg","jpg");
     await downloads.save({filename:`${String(p&&p.id||"piece").replace(/[^\w-]+/g,"-")}-evidence-${b.dataset.n}.${ext}`,data:blob})}catch(err){b.textContent="ดาวน์โหลดไม่สำเร็จ"}});
@@ -489,7 +498,7 @@ Hook ต้องได้คำตอบในเนื้อหาจริง
 คลิป/รีล: ส่งแค่ ไอเดีย hook สคริปต์ (บทพูดอย่างเดียว ห้ามมี [จอ: ...] หรือข้อความบนจอ ฝ่ายตัดต่อจัดเอง) CTA แคปชัน ไม่ต้องมีปกหรือ shot list`;
 const fixing=new Set();
 async function setTeam(id,now){try{await db.doc("team/"+id).update({now,state:"working"})}catch(e){}}
-async function autoFix(id,note,fbId){
+async function autoFix(id,note,fbId,blobs=[]){
   const p=pieces.find(x=>x.id===id);if(!p||fixing.has(id))return;
   if(!sample){say("sys","ตีกลับ "+p.title+" แล้ว ทีมจะแก้ให้ในรอบ 8 โมงเช้า");return}
   fixing.add(id);
@@ -506,7 +515,7 @@ ${lessonsFor("script-writer","hook-writer","editor")}
 {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ภาษาไทยว่าแก้อะไรตามโน้ต และมีอะไรที่เจ้าของควรเช็กเอง"}
 ใช้ label ชุดเดิม ข้อความใน text เป็นภาษาไทย`;
   try{
-    const j=await sample.json([{role:"user",content:prompt}],{cache:false,modelTier:"complex"})||{};
+    const j=await sample.json([{role:"user",content:prompt+(blobs.length?`\n\nเจ้าของแนบภาพประกอบโน้ตมา ${blobs.length} ภาพ (แนบอยู่กับข้อความนี้) ดูภาพให้เข้าใจว่าเจ้าของหมายถึงอะไร แล้วแก้ตามนั้น`:"")}],{cache:false,modelTier:"complex",...(blobs.length?{images:blobs}:{})})||{};
     if(!Array.isArray(j.sections)||!j.sections.length)throw {code:"bad_output"};
     const secs=j.sections.map(x=>({label:String(x.label||""),text:String(x.text||"")})).filter(x=>x.text);
     await db.doc("pieces/"+id).update({sections:secs,editorNote:"แก้ตามที่คุณตีกลับแล้ว: "+String(j.editorNote||""),status:"review",updated:new Date().toISOString()});
@@ -537,7 +546,7 @@ function renderLessons(){const L=lessons.filter(l=>l.status!=="retired"&&l.rule)
 const SHIFTS=[[3,17],[10,17],[14,17],[19,17]];
 function nextShift(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,n=h*60+m;
   const s=SHIFTS.find(([a,b])=>a*60+b>n)||SHIFTS[0];return String(s[0]).padStart(2,"0")+":"+String(s[1]).padStart(2,"0")+" น."+(s===SHIFTS[0]&&n>=SHIFTS[0][0]*60+SHIFTS[0][1]?" (พรุ่งนี้)":"")}
-const pend={brief:[],chat:[]},MAXI=4;
+const pend={brief:[],chat:[],fb:[]},MAXI=4;
 const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
 const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
 function evidenceHtml(ev){ev=(Array.isArray(ev)?ev:[]).filter(e=>e&&e.assetId);if(!ev.length)return"";const K={card:"การ์ดสรุป",screenshot:"ภาพจากต้นฉบับ",figure:"กราฟ/ตาราง"};
@@ -546,7 +555,7 @@ function refsHtml(rs){rs=Array.isArray(rs)?rs:[];if(!rs.length)return"";const im
   return `<div class="sec"><h4>Ref จากคุณ</h4>${im.length?`<div class="refimgs">${im.map(r=>`<a href="${esc(blobUrl(r))}" target="_blank" rel="noopener"><img src="${esc(blobUrl(r))}" alt="ภาพ ref"></a>`).join("")}</div>`:""}${ln.length?`<div class="reflinks">${ln.map(r=>`<div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>${r.from==="ig_saved"?' <small style="color:var(--mute)">· จากที่คุณ save ใน IG</small>':""}${r.note?`<br><small style="color:var(--mute)">${esc(r.note)}</small>`:""}</div>`).join("")}</div>`:""}</div>`}
 async function shrink(file){try{const bmp=await createImageBitmap(file),k=Math.min(1,1568/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85))}catch(e){return file}}
 async function addImgs(where,files){for(const f of [...files||[]]){if(!/^image\//.test(f.type)||pend[where].length>=MAXI)continue;const blob=await shrink(f);pend[where].push({blob,prev:URL.createObjectURL(blob)})}renderThumbs(where)}
-function renderThumbs(where){const el=$(where==="brief"?"briefimgs":"chatimgs");el.innerHTML=pend[where].map((x,i)=>`<span><img src="${x.prev}" alt="ภาพที่แนบ ${i+1}"><button type="button" data-rm="${i}" aria-label="เอาภาพนี้ออก">×</button></span>`).join("")}
+function renderThumbs(where){const el=$(where==="brief"?"briefimgs":where==="fb"?"fbimgs":"chatimgs");if(!el)return;el.innerHTML=pend[where].map((x,i)=>`<span><img src="${x.prev}" alt="ภาพที่แนบ ${i+1}"><button type="button" data-rm="${i}" aria-label="เอาภาพนี้ออก">×</button></span>`).join("")}
 function takeImgs(where){const a=pend[where];pend[where]=[];renderThumbs(where);return a.map(x=>x.blob)}
 async function saveRefs(blobs,links,from){const out=[],at=new Date().toISOString();
   for(const b of blobs){if(!assets)break;try{const a=await assets.upload(b);out.push({type:"image",assetId:a.id})}catch(e){}}
@@ -656,7 +665,7 @@ function dropZone(el,w){let n=0;const on=e=>{if(![...(e.dataTransfer&&e.dataTran
   el.addEventListener("drop",e=>{e.preventDefault();n=0;el.classList.remove("drop");const dt=e.dataTransfer;if(!dt)return;
     const f=[...dt.files||[]].filter(x=>/^image\//.test(x.type));if(f.length){addImgs(w,f);return}
     const u=urlsIn(dt.getData("text/uri-list")+" "+dt.getData("text/plain"));if(!u.length)return;
-    const box=$(w==="brief"?"links":"q");box.value=(box.value?box.value+" ":"")+u.join(" ");box.focus()})}
+    const box=$(w==="brief"?"links":w==="fb"?"fbnote":"q");box.value=(box.value?box.value+" ":"")+u.join(" ");box.focus()})}
 dropZone(document.querySelector(".brief"),"brief");dropZone(document.querySelector("aside"),"chat");
 for(const w of ["brief","chat"])$(w==="brief"?"briefimgs":"chatimgs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;pend[w].splice(+b.dataset.rm,1);renderThumbs(w)});
 
@@ -701,7 +710,7 @@ async function ask(q){
   if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
   const tools=[
     {name:"approve",description:"อนุมัติงานตาม id",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id"]},execute:async i=>decide(String(i.id),"approve",String(i.note||""))},
-    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>decide(String(i.id),"send_back",String(i.note||""))},
+    {name:"send_back",description:"ตีกลับงานตาม id พร้อมโน้ตว่าต้องแก้อะไร",inputSchema:{type:"object",properties:{id:{type:"string"},note:{type:"string"}},required:["id","note"]},execute:async i=>{briefed=true;return decide(String(i.id),"send_back",String(i.note||""),imgs)}},
     {name:"start_brief",description:"สั่งทีมเริ่มทำงานใหม่ (นักวิจัย > hook > สคริปต์ > หัวหน้าตรวจ) โดยใช้ภาพและลิงก์ ref ที่เจ้าของแนบมาในข้อความนี้",inputSchema:{type:"object",properties:{topic:{type:"string"},kind:{type:"string",enum:["Carousel","Reel","Single image"]}},required:["topic","kind"]},execute:async i=>{if(running.size&&$("go").disabled)return "busy: team is already running a brief";briefed=true;runBrief(String(i.topic||""),KINDS[i.kind]?i.kind:"Carousel",imgs,links);return "started"}}];
   try{const r=await sample(msgs,{tools,cache:false,...(imgs.length?{images:imgs}:{}),onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
   catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
