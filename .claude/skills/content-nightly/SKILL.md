@@ -10,7 +10,8 @@ Check the Thai time (Asia/Bangkok) and do the matching shift.
 
 ## Every run (do first)
 1. Office inbox: read `feedback` where handled=false in the Office artifact db (https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E).
-   - send_back: editor turns the note into a fix brief, the named agent fixes, editor re-reviews, piece back to status review, feedback handled=true.
+   - Feedback may carry images: [{assetId}] (North's screenshots/examples). Load them (asset tools, /_blob/<assetId>) and look at them before fixing or distilling.
+   - send_back: editor turns the note (and what the images show) into a fix brief, the named agent fixes, editor re-reviews, piece back to status review, feedback handled=true.
    - approve: key on the feedback verdict, not on the piece status (the Office runs the publisher on approve, so the piece may already be `ready` with a first section "พร้อมโพสต์ (คนเตรียมโพสต์)"; it may also carry a new slot). Push it to Notion per team/notion.md (reel -> Ready to Record; carousel / single -> Ready to Post, running the publisher first only if that section is missing). Include the พร้อมโพสต์ section in the Notion page if present. Save notionUrl in piece.json. Set feedback handled=true (the Office never does this on approve).
    - send_back already handled=true with fixedBy "office-auto": just re-check the fix and save the piece to its folder.
    - Stuck pieces: a piece (often id brief-*, source "office") at status editor with a stage field and not updated for 30+ min was cut off mid-run. Finish it from that stage.

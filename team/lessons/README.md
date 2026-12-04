@@ -17,7 +17,7 @@ Status: `active` (seen once) · `REPEATED` (seen 2x: editor treats it as a hard 
 
 ## The loop (run by the editor in every shift, see .claude/skills/content-nightly)
 1. **Collect**: every Office `feedback` doc without `distilled: true` (send_back AND approve, including ones the Office auto-fixed), plus edits North made himself in Notion pages the team created.
-2. **Distill**: for each note decide (a) which agent's mistake it was, (b) the general rule behind it (not "change word X in reel A", but "spoken Thai, not written Thai"), (c) whether a lesson already covers it.
+2. **Distill**: for each note (and any `images` attached to it: open them; a lesson can describe what the picture showed and keep the assetId as reference) decide (a) which agent's mistake it was, (b) the general rule behind it (not "change word X in reel A", but "spoken Thai, not written Thai"), (c) whether a lesson already covers it.
 3. **Write**: existing lesson -> add the date/piece and bump Seen + Status. New -> add with the next L-number. A note that is pure taste for one piece ("ไม่ชอบ ขอไอเดียใหม่") still becomes a lesson about what to try instead, if a pattern is visible; otherwise log it under "Open questions" in the agent's file.
 4. **Mark**: set `distilled: true` on the feedback doc. Mirror active lessons to the Office `lessons` collection so in-page agents use them too.
 5. **Escalate**: a lesson reaching HARD RULE goes into the agent's definition and into the shift summary for North. If a piece the editor PASSED is sent back for an existing lesson, add a line to `editor.md` ("missed L-xxx") — the editor is learning too.
