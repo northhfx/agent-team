@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NT;src:url(fonts/noto-sans-thai-thai-400-normal.woff2);font-weight:400}
+@font-face{font-family:NT;src:url(fonts/noto-sans-thai-thai-600-normal.woff2);font-weight:600}
+@font-face{font-family:NT;src:url(fonts/noto-sans-thai-thai-800-normal.woff2);font-weight:800}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-800-normal.woff2);font-weight:800}
+:root{--p:#5e17eb;--lp:#ad7af8;--pl:#efe6ff;--y:#eabf41;--bg:#f6f3ee;--ink:#141414;--g:#6b6b6b;--line:#e2ddd5;--dark:#16121f}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:DM,NT,sans-serif;color:var(--ink)}
+.s{position:relative;width:var(--w);height:var(--h);background:var(--bg);overflow:hidden;padding:84px 88px}
+.s.dark{background:var(--dark);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.tag{display:inline-flex;align-items:center;gap:12px;border:3px solid var(--ink);border-radius:999px;padding:6px 24px;font:800 26px DM,NT;letter-spacing:.04em}
+.tag:before{content:"";width:14px;height:14px;border-radius:50%;border:4px solid var(--p)}
+.dark .tag{border-color:#fff}
+.series{font:600 28px DM,NT;color:var(--g)}
+.dots{display:flex;gap:8px}.dots i{width:18px;height:18px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--p)}
+.dark .dots i{background:#3a3346}.dark .dots i.on{background:var(--y)}
+.foot{position:absolute;left:88px;right:88px;bottom:64px;display:flex;justify-content:space-between;font:700 28px DM,NT}
+.foot .n{font-weight:400;color:var(--g)}.dark .foot .n{color:#aaa}
+.a{color:var(--p)}.dark .a{color:var(--y)}
+.hl{background:var(--p);color:#fff;padding:0 .18em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dark .hl{background:var(--y);color:var(--dark)}
+.u{text-decoration:underline;text-decoration-color:var(--p);text-decoration-thickness:8px;text-underline-offset:10px}
+/* cover */
+.cover .mid{position:absolute;left:88px;right:88px;top:50%;transform:translateY(-52%)}
+.cover h1{font:800 var(--hs,112px)/1.22 NT,DM;margin:0;letter-spacing:-.01em}
+.cover .sub{font:600 44px/1.45 NT,DM;margin:44px 0 0;color:var(--g)}
+.dark.cover .sub{color:#cfcfcf}
+.cover .center{text-align:center}
+/* point */
+.point .body{position:absolute;left:88px;right:88px;top:200px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+.num{font:800 120px/1 DM;color:var(--p);margin:0 0 10px}
+.point h2{font:800 var(--hs,86px)/1.25 NT,DM;margin:0}
+.rule{display:flex;align-items:center;gap:22px;margin:34px 0 40px;font:600 30px NT,DM;color:var(--g)}
+.rule:before,.rule:after{content:"";flex:1;height:2px;background:var(--line)}
+.lines p{font:400 46px/1.55 NT,DM;margin:0 0 18px}
+.lines p b{font-weight:800}
+/* rows: wrong / right / best */
+.row{display:flex;gap:28px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:26px;padding:36px 38px;margin-bottom:26px}
+.row .ic{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px DM}
+.row.best{border:4px solid var(--p);background:#fbf9ff}.row.best .ic{background:var(--p)}
+.row .lab{font:800 28px DM,NT;margin:2px 0 6px;letter-spacing:.03em}.row.best .lab{color:var(--p)}
+.row .tx{font:400 44px/1.5 NT,DM;margin:0}
+/* two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:20px}
+.cols h4{font:800 30px NT,DM;margin:0 0 18px;padding-bottom:14px;border-bottom:3px solid var(--line)}
+.cols h4.a{border-color:var(--p)}
+.cols p{font:400 38px/1.5 NT,DM;margin:0}
+/* list / cheat sheet */
+.list h2{font:800 var(--hs,80px)/1.25 NT,DM;margin:150px 0 60px;text-align:center}
+.li{display:flex;justify-content:space-between;gap:30px;font:400 44px/1.4 NT,DM;padding:34px 0;border-bottom:2px solid var(--line)}
+.li b{font-weight:800;color:var(--p);white-space:nowrap}
+.dark .li{border-color:#3a3346}.dark .li b{color:var(--y)}
+/* box (image slot or mock screen) */
+.box{margin-top:30px;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff}
+.box .bar{display:flex;gap:10px;align-items:center;padding:14px 20px;border-bottom:3px solid var(--ink);font:800 26px NT,DM}
+.box .bar i{width:16px;height:16px;border-radius:50%;background:var(--line)}.box .bar i:first-child{background:var(--p)}
+.box img{display:block;width:100%;height:var(--bh,420px);object-fit:cover}
+.ph{height:var(--bh,420px);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:600 34px/1.4 NT,DM;color:var(--g);background:repeating-linear-gradient(45deg,#f2eee8,#f2eee8 18px,#ebe6de 18px,#ebe6de 36px)}
+/* split photo (L-501) */
+.split{padding:0}.split .half{position:relative;height:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 80px;background:#555 center/cover}
+.split .half:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
+.split .half.darkp:after{background:rgba(20,8,40,.55)}
+.split .half p{position:relative;z-index:1;color:#fff;font:800 60px/1.35 NT,DM;margin:0;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.split .phl{position:absolute;left:24px;top:20px;z-index:1;font:600 24px NT;color:rgba(255,255,255,.75)}
+.split .foot{color:#fff;bottom:28px}.split .foot .n{color:#eee}
+/* cta */
+.cta .mid{position:absolute;left:88px;right:88px;top:50%;transform:translateY(-50%);text-align:center}
+.cta .pre{font:800 50px/1.4 NT,DM;margin:0}
+.cta .kw{font:800 170px/1.15 NT,DM;margin:30px 0}
+.cta .post{font:400 42px/1.5 NT,DM;margin:0;color:#cfcfcf}
+.s:not(.dark).cta .post{color:var(--g)}
+.cta .bar2{width:120px;height:6px;background:var(--p);margin:50px auto 0;border-radius:3px}.dark.cta .bar2{background:var(--y)}
+.swipe{font:800 30px NT,DM;color:var(--p)}
+</style></head><body><div id="root"></div>
+<script>
+const md=s=>(s||'').replace(/==(.+?)==/g,'<span class="hl">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="u">$1</span>').replace(/\[(.+?)\]/g,'<span class="a">$1</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function render(spec,i){
+  const s=spec.slides[i],N=spec.slides.length,W=spec.width||1080,H=spec.height||1350,handle=spec.handle||'@northh.fx';
+  const dots='<div class="dots">'+spec.slides.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')+'</div>';
+  const top=`<div class="top">${s.tag?`<span class="tag">${md(s.tag)}</span>`:`<span class="series">${md(s.series||spec.series||'northh.fx')}</span>`}${dots}</div>`;
+  const foot=`<div class="foot"><span>${handle}</span><span class="n">${i+1}/${N}${i<N-1?' · ปัดต่อ →':''}</span></div>`;
+  const box=b=>b?`<div class="box" style="${b.height?`--bh:${b.height}px`:''}"><div class="bar"><i></i><i></i><i></i>&nbsp;${md(b.title||'')}</div>${b.src?`<img src="${b.src}">`:`<div class="ph">${md(b.placeholder||'ภาพประกอบ')}</div>`}</div>`:'';
+  const hs=s.size?`--hs:${s.size}px`:'';
+  let h='';
+  const L=s.layout||'point';
+  if(L=='cover'){h=`${top}<div class="mid ${s.center?'center':''}"><h1>${md(s.title)}</h1>${s.sub?`<p class="sub">${md(s.sub)}</p>`:''}</div>${foot}`}
+  else if(L=='point'){h=`${top}<div class="body">${s.num?`<p class="num">${s.num}</p>`:''}<h2>${md(s.title)}</h2>${s.rule?`<div class="rule">${md(s.rule)}</div>`:'<div style="height:40px"></div>'}
+    ${(s.rows||[]).map(r=>`<div class="row ${r.kind||''}"><div class="ic">${r.kind=='best'?'★':r.kind=='good'?'✓':'✕'}</div><div><p class="lab">${md(r.label||'')}</p><p class="tx">${md(r.text)}</p></div></div>`).join('')}
+    ${s.lines?`<div class="lines">${s.lines.map(l=>`<p>${md(l)}</p>`).join('')}</div>`:''}
+    ${s.cols?`<div class="cols">${s.cols.map((c,k)=>`<div><h4 class="${k==0?'a':''}">${md(c.head)}</h4><p>${md(c.text)}</p></div>`).join('')}</div>`:''}
+    ${box(s.box)}</div>${foot}`}
+  else if(L=='list'){h=`${top}<h2>${md(s.title)}</h2>${(s.items||[]).map(it=>`<div class="li"><span>${md(it[0])}</span>${it[1]?`<b>→ ${md(it[1])}</b>`:''}</div>`).join('')}${s.sub?`<p class="sub" style="font:600 40px/1.5 NT;text-align:center;margin-top:50px">${md(s.sub)}</p>`:''}${foot}`}
+  else if(L=='split'){const half=(x,d)=>`<div class="half ${d?'darkp':''}" style="${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':`<span class="phl">รูป: ${x.photoNote||'รูป North'}</span>`}<p>${md(x.text)}</p></div>`;
+    h=`${half(s.top||{},false)}${half(s.bottom||{},true)}${foot}`}
+  else if(L=='cta'){h=`${top}<div class="mid">${s.pre?`<p class="pre">${md(s.pre)}</p>`:''}<p class="kw ${s.dark===false?'a':'a'}">${md(s.keyword||s.title)}</p>${s.post?`<p class="post">${md(s.post)}</p>`:''}<div class="bar2"></div></div>${foot}`}
+  const cls=['s',L,(s.dark||(L=='cta'&&s.dark!==false))?'dark':''].join(' ');
+  document.getElementById('root').innerHTML=`<div class="${cls}" style="--w:${W}px;--h:${H}px;${hs}">${h}</div>`;
+}
+</script></body></html>
