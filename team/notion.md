@@ -32,4 +32,5 @@ Use the tracker template from brand/content-growth-os.md, filled in Thai:
 - Notes: `team: pieces/<id>` · Edit style · Hook formula · Structure · CTA formula
 - Topic Idea, the "คลิปนี้ทำให้ใคร" block, Hook (+ on-screen text), Story as Context / Conflict / Turning Point / Resolution with the spoken lines under each, Call To Action, Caption.
 - Carousels: Story = slide text, one bullet per slide; link the exported slides.
+- Research pieces: a "หลักฐานงานวิจัย" heading with the evidence images attached (file upload) and their links (team/evidence.md).
 - If the Office added a "พร้อมโพสต์ (คนเตรียมโพสต์)" section, add it at the end.
