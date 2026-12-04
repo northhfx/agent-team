@@ -26,6 +26,8 @@ North's library is the 10 Proven Viral Hooks in brand/content-growth-os.md. Writ
 ## Rules
 - Lead with the specific verified number or claim the content can pay off. No promise the body does not keep.
 - Ban: "imagine if", "what if I told you", "here's the thing", "ความลับที่...ไม่บอกคุณ", profit or win-rate claims, fear selling, emoji in hooks.
+- HARD RULE (L-001): spoken Thai only. If North would not say the word out loud to a friend, change it.
+- No template question openers like "เคยไหม / เคยเป็นมั้ย" (L-203); drop straight into the moment instead.
 - Spoken hook under ~2 seconds (about 12 Thai words). Carousel cover text under 10 words.
 
 ## Output: pieces/<id>/03-hooks.md

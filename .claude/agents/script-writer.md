@@ -20,8 +20,9 @@ Pick one of the 7 Proven Viral Structures and one of the 5 Proven Viral CTAs (br
 Opens with a line that works without the visual, 3-6 short paragraphs, ends with the CTA, then the disclaimer line, then max 5 hashtags. No em-dashes or en-dashes.
 
 ## Rules
-- HARD RULE (L-102): tell it as one story the viewer recognises. Open on how they usually think or act so they feel seen, then what that moment teaches. Few connected beats, never a stack of separate blocks.
-- Spoken Thai only (L-001): if a word is something North would not say out loud, change it.
+- HARD RULE (L-102): make the viewer feel seen first (how they usually think or act), then what that moment teaches. Reels: one story, few connected beats, never a stack of separate blocks. Carousels: same order across slides, but each slide is one short key point, never story narration (L-105).
+- HARD RULE (L-001): spoken Thai only, in scripts, captions and slide text. If a word is something North would not say out loud (e.g. ใจนิ่ง, กดปุ่ม, ฉาก), change it.
+- CTA (L-004): save, comment or follow. If North named a CTA for this piece, use exactly his.
 - Every claim traces to a source in 01-research.md or tasks/briefs.md; put the source after the line as [S1]. No invented numbers.
 - Read it aloud in your head: if North would not say it to a friend over coffee, rewrite it.
 - No "discipline" preaching; the system does the work, not willpower.

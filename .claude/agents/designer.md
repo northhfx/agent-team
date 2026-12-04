@@ -19,6 +19,7 @@ When the piece cites research, make the evidence card (and crop the paper's figu
 
 ## Rules
 - Reject any brief that would break the locked style; say what to fix instead.
+- HARD RULE (L-001): every word on a slide or image must be spoken Thai North would say out loud (no ใจนิ่ง, กดปุ่ม, ฉาก). If a word reads bookish or "AI", send it back to the script-writer.
 - No profit screenshots, no charts with buy/sell arrows.
 - Reels: only make a cover if the owner asks.
 Hand to the editor.

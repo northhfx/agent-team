@@ -1,15 +1,15 @@
 {
   "id": "2026-12-06-prop-diary-ep1",
   "officeId": "prop-diary-ep1",
-  "title": "Prop Firm Diary EP1: FTMO challenge",
-  "pillar": 4,
+  "title": "ระบบเดิม แต่หัวไม่เหมือนเดิม",
+  "pillar": 1,
   "format": "single",
-  "keyword": "Prop Firm Diary FTMO",
+  "keyword": "ไม้นี้ต้องชนะ / หลังแพ้ติดกัน",
   "slot": "2026-12-06T10:00+07:00",
-  "stage": "review",
+  "stage": "owner",
   "status": "review",
   "owner": "owner",
-  "round": 2,
+  "round": 3,
   "history": [
     {
       "at": "2026-12-04T10:08+07:00",
@@ -25,6 +25,17 @@
       "at": "2026-12-04T10:25+07:00",
       "agent": "editor",
       "did": "บันทึกลง repo จาก Office, รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-04T16:17+07:00",
+      "agent": "office-auto",
+      "did": "แก้ตามโน้ตเจ้าของ z9ftlpbqwc0hao3sp5ds: ตัด prop firm ทั้งหมด เปลี่ยนเป็นเรื่องไม้ที่หนักผิดปกติหลังแพ้ติดกัน (Office version 7)"
+    },
+    {
+      "at": "2026-12-04T19:30+07:00",
+      "agent": "editor",
+      "did": "ตรวจงาน office-auto PASS แก้ 2 จุด (ฮุกตัวเลือก 2 ตัด 'เคยเป็นมั้ย', Idea ไม่อ้าง Prop Firm Diary) เปลี่ยนชื่อเป็น 'ระบบเดิม แต่หัวไม่เหมือนเดิม' pillar 1 Trading Psychology รอเจ้าของตรวจ"
     }
-  ]
+  ],
+  "pillarName": "Trading Psychology"
 }

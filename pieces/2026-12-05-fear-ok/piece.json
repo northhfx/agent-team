@@ -6,8 +6,8 @@
   "format": "reel",
   "keyword": "ความกลัวตอนเทรด / แผน ถ้า-แล้ว",
   "slot": "2026-12-05T10:00+07:00",
-  "stage": "review",
-  "status": "review",
+  "stage": "owner",
+  "status": "ready",
   "owner": "owner",
   "round": 4,
   "history": [
@@ -50,6 +50,21 @@
       "at": "2026-12-04T14:30+07:00",
       "agent": "editor",
       "did": "ตรวจซ้ำ PASS ไม่ได้แก้เพิ่ม บันทึก Office version 20 ลง 04-script.md รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-04T16:29+07:00",
+      "agent": "owner",
+      "did": "อนุมัติใน Office (feedback 9mop2s11m93oohf8ikoe)"
+    },
+    {
+      "at": "2026-12-04T16:45+07:00",
+      "agent": "publisher",
+      "did": "เตรียมแพ็กโพสต์ Notion สถานะ Ready to Record"
+    },
+    {
+      "at": "2026-12-04T19:30+07:00",
+      "agent": "editor",
+      "did": "sync จาก Office: status ready, รอ North ถ่าย"
     }
   ],
   "notionUrl": "https://app.notion.com/p/42c9aa09dd708100beaac2e5f6d05890"

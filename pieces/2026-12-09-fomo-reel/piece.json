@@ -6,10 +6,10 @@
   "format": "reel",
   "keyword": "กลัวตกรถ FOMO",
   "slot": "2026-12-09T19:30+07:00",
-  "stage": "review",
+  "stage": "owner",
   "status": "review",
   "owner": "owner",
-  "round": 3,
+  "round": 4,
   "dependsOn": "2026-12-07-aplus-checklist (CTA อ้างโพสต์วันจันทร์ ตอนนี้ยัง planned)",
   "history": [
     {
@@ -31,6 +31,16 @@
       "at": "2026-12-04T14:30+07:00",
       "agent": "editor",
       "did": "ตัดช่วงเวลาและบรรทัด [บนจอ:] ออกจากสคริปต์ตาม L-101/L-104 เนื้อหาไม่เปลี่ยน (Office version 12) บันทึกลง repo รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-04T16:16+07:00",
+      "agent": "office-auto",
+      "did": "แก้ตามโน้ตเจ้าของ edy4vvbrko0qn5cevc3i: ตัดบรรทัดแปลว่า/รอที่ป้าย ตอบกรณี A+ แต่ไม่ทัน (Office version 15)"
+    },
+    {
+      "at": "2026-12-04T19:30+07:00",
+      "agent": "editor",
+      "did": "ตรวจงาน office-auto PASS แก้คำ 2 จุด (ตัด 'เคยเป็นมั้ย' จากฮุก L-203, 'ลองนึกดูนะ' เป็น 'คือ') บันทึก 04-script.md รอบ 4 รอเจ้าของตรวจ"
     }
   ]
 }
