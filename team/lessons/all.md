@@ -17,6 +17,9 @@ Last distilled: 2026-12-04 19:30 (24 Office feedback notes, 3-4 Dec)
 - **L-005** Build for retention. The hook opens a loop, and every loop closes (the main one last, with the Key message). Re-hook every 8-12s. Link pieces into series and cross-references so viewers stay on the profile. Place the one CTA early or mid as well as at the end (never only at the end), plus a pinned comment. Playbook: brand/retention.md.
   - Why: North's direct instruction (2026-12-04): "open loop / close loop ให้ดูน่าสงสัย คนอยากฟังจนจบ ... การเชื่อมโยงระหว่างคอนเทนท์ ให้ผู้ติดตามอยากอยู่ในหน้าไอจีเรานานๆ ... การเลือกจุดวาง CTA ให้เหมาะสม ไม่ใช่อยู่ท้ายสุดอย่างเดียว เพราะบางคนดูไม่จบ"
   - Seen: North rule · Status: HARD RULE
+- **L-006** Carousels are information people save, not a story: a hook cover of 3-8 words with a proof or stake line, one repeated frame (ladder / ranked / problem-fix / myth-fact / checklist), one concrete usable point per slide, a cheat sheet second to last, the CTA last. Every carousel is delivered as rendered slide images (tools/carousel/), shown in the Office and Notion, never only as a script. Playbook: brand/carousel.md.
+  - Why: North (2026-12-04): "วิธีการทำ carousel แบบการคิด script รู้สึกยังไม่ค่อยชอบเลย มันแปลกๆ ... ชอบคือ มันมีความมี hook มีให้ข้อมูลชัดเจนดี ... ถ้าเป็น carousel จะดีมากถ้าทำเป็น carousel มาให้ดูเลยด้วยที่ไม่ใช่แค่ script เพราะบางทีมันไม่เหมือนกับเวลาดูในภาพจริง" + 3 ref carousels (brand/refs/carousel/)
+  - Seen: North rule · Status: HARD RULE
 
 ## Keep doing
 - Research proof cards: North liked the clean research card the team made for reel-a-calm ("จริงๆที่คุณทำมาฉันก็ชอบ", 2026-12-04). Keep making it, and add a real screenshot from the source next to it (researcher L-403).

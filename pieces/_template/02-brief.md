@@ -21,6 +21,7 @@
 - Funnel stage: TOFU | MOFU | BOFU   (see brand/funnel.md; mode: normal | launch | lead-magnet)
 - Pillar (Notion 6):
 - Format:
+- Carousel frame (carousels only, brand/carousel.md): ladder | ranked | problem-fix | myth-fact | checklist | split photo, plus the concrete material it needs:
 - Hook formula (10 hooks) / Structure (7) / CTA formula (5):
 - DM keyword (lead-magnet or BOFU only, from tasks/lead-magnets.md):
 - Slot (Thai time):

@@ -25,7 +25,7 @@ Check the Thai time (Asia/Bangkok) and do the matching shift.
 4. If the Office db or Notion is unreachable, say so in the run summary and continue with what works. Never guess approvals.
 
 ## Every run, last step before the summary: learn
-Editor runs the lesson loop in team/lessons/README.md over every feedback doc without `distilled: true` (send_back and approve, Office auto-fixed ones too): distill into team/lessons/*.md, bump repeats, promote 3x lessons to HARD RULE in the agent file, mirror active lessons to the Office `lessons` collection {id, agent, rule, why, seen, status, updated}, set distilled=true. Name new or escalated lessons in the summary.
+Editor runs the lesson loop in team/lessons/README.md over every feedback doc without `distilled: true` (send_back and approve, Office auto-fixed ones too): distill into team/lessons/*.md, bump repeats, promote 3x lessons to HARD RULE in the agent file, mirror active lessons to the Office `lessons` collection {id, agent, rule, why, seen, status, updated}, set distilled=true. Name new or escalated lessons in the summary. Also keep lessons North gave the Office secretary in chat: Office `lessons/L-O*` docs (source "owner-chat", status HARD RULE). Copy each one into team/lessons/ (all.md or the agent's file) with its L-O id, and never delete or downgrade it. The secretary's chat (Office doc `secretary/chat`) shows what North asked it. Pieces whose editorNote starts "เลขาแก้" were edited by the secretary on North's order: keep that change, check it against HARD RULE lessons, and save it to the piece folder.
 
 ## Night shift (01:00-05:59 Thai): produce
 - First read the Notion tracker: count Ready to Record. If 6+ reels are waiting to be filmed, tonight's pieces are carousels, single posts or text reels only (no filming). Mention the backlog in the summary.
@@ -40,3 +40,6 @@ Only the "every run" steps. Do not start new pieces.
 
 ## End of every run
 Commit and push the piece folders to content-bank. Write a 3-line summary: pieces produced (titles), approvals moved to Notion (with links), anything blocked and what North must do. Never post anything to social platforms.
+
+## Carousels (every shift, L-006)
+Every carousel piece must have rendered slides. The designer builds pieces/<id>/carousel.json and runs `node tools/carousel/render.js pieces/<id>/carousel.json`. Upload slide-01... as artifact assets and set the Office piece `slides` = [{assetId, n, note?}] (n = slide number, note = e.g. "ใส่รูป North" for placeholder photo slides). Attach the same images to the Notion page. A carousel at status review without `slides` is unfinished: render it this shift. Office-made carousels (source "office") arrive as text only, so render them too.

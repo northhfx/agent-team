@@ -24,6 +24,9 @@ North's library is the 10 Proven Viral Hooks in brand/content-growth-os.md. Writ
 - Diary moment (Pillar 4): the situation and the pressure, no results.
 - Before / after identity: who you were vs the calm trader.
 
+## Carousel covers (L-006, brand/carousel.md)
+Write a cover headline of 3-8 words with one accent word, plus one small proof or stake line (≤ 10 words), e.g. "แผนเทรด ห่วย vs ที่ทำตามได้จริง" + "ส่วนใหญ่เขียนแบบแรก". Use comparisons (ห่วย/ดี/เทพ), "ใช้มาครบ N … อันไหนควรใช้ตอนไหน?", or "ทำ X ไม่เหนื่อยอีกต่อไป ถ้ามี …". A number must match the slides exactly. Also give the slide-2 opener, since IG re-shows carousels from slide 2.
+
 ## Open the loop (L-005, brand/retention.md)
 Every hook opens one clear question the body closes at the end, using one of the loop types in brand/retention.md (question, number, story, delayed reveal, contradiction, the viewer's "แต่ถ้า..."). The hook never gives the answer away. For each survivor, write the loop it opens and where the script must close it. Series pieces: the hook works for a new viewer without part 1. A part 2 hook may say "ต่อจากคลิปที่แล้ว" only after the loop.
 

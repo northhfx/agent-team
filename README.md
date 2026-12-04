@@ -19,6 +19,7 @@ researcher -> manager (brief) -> hook-writer -> script-writer -> designer | (ree
 ## Structure
 - `.claude/agents/` : the 9 roles: manager, researcher, hook-writer, script-writer, designer, video-editor, editor (head of team), publisher, analyst
 - `team/lessons/` : rules learned from North's feedback, per agent; read before every task, escalated when repeated (README inside)
+- `brand/carousel.md` : how to write and design carousels (from North's refs in brand/refs/carousel/); every carousel is rendered to images with `tools/carousel/`
 - `brand/retention.md` : open/closed loops, series and cross-links to keep people on the profile, CTA placement (early/mid/end + pinned comment); series register `tasks/series.md`
 - `brand/funnel.md` : TOFU/MOFU/BOFU strategy, course-launch mode, lead-magnet + DM keyword mode (`tasks/lead-magnets.md`)
 - `team/evidence.md` : research evidence pack (source screenshot, evidence card, links) for clips, Office and Notion

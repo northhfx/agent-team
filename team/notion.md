@@ -30,7 +30,7 @@ One page per piece. Before creating, query the tracker for the piece title; if i
 Use the tracker template from brand/content-growth-os.md, filled in Thai:
 - Reference: sources from 01-research.md
 - Notes: `team: pieces/<id>` · Edit style · Hook formula · Structure · CTA formula
-- Topic Idea, the full Content brief block (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, **Key message**), funnel stage and DM keyword if any, the Retention plan (main loop, CTA spots, pinned comment text, series + which piece it links to), Hook (+ on-screen text), Story as Context / Conflict / Turning Point / Resolution with the spoken lines under each, Call To Action, Caption.
+- Topic Idea, the full Content brief block (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, **Key message**), funnel stage and DM keyword if any, carousel slide images (upload slide-01… with the Notion file-upload tools and put them in order at the top of the page body; if upload isn't possible, link the Office piece), the Retention plan (main loop, CTA spots, pinned comment text, series + which piece it links to), Hook (+ on-screen text), Story as Context / Conflict / Turning Point / Resolution with the spoken lines under each, Call To Action, Caption.
 - Carousels: Story = slide text, one bullet per slide; link the exported slides.
 - Research pieces: a "หลักฐานงานวิจัย" heading with the evidence images attached (file upload) and their links (team/evidence.md).
 - If the Office added a "พร้อมโพสต์ (คนเตรียมโพสต์)" section, add it at the end.

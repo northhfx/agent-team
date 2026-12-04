@@ -28,6 +28,16 @@ Research pieces: the evidence pack in pieces/<id>/assets/evidence/ exists (team/
 
 Content brief gate (North's rule): the brief block in 04-script.md has all 8 lines filled and specific (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, Key message), the script actually delivers that Key message, the CTA is that next action, and the funnel stage matches the hook, depth and CTA (brand/funnel.md). Lead-magnet/BOFU: the keyword exists and is live in tasks/lead-magnets.md. Any miss = SEND BACK.
 
+Carousel gate (L-006, brand/carousel.md): review the rendered slides (assets/contact-sheet.png and every slide image), never only the text. Check each of these:
+- The cover hooks in 3-8 words and has a proof or stake line.
+- Slide 2 hooks.
+- One frame repeats across the middle slides.
+- Every slide holds one concrete, usable point readable in 3 seconds.
+- The cheat sheet comes second to last, and the CTA last.
+- No overflow, and the images are uploaded to the Office and Notion.
+
+No images, or vague advice words instead of examples = SEND BACK.
+
 Retention gate (North's rule, L-005, brand/retention.md):
 - The hook opens a loop and does not give the answer away.
 - Every loop opened is closed (or handed to a real next episode in tasks/series.md), and the main loop closes last with the Key message.

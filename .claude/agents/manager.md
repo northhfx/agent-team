@@ -21,6 +21,9 @@ Read brand/funnel.md. Keep the weekly mix (about 50% TOFU / 40% MOFU / 10% BOFU 
 ## Retention and series (L-005, brand/retention.md)
 Fill the brief's Retention plan: main loop, CTA spots, pinned comment, and series link. Own tasks/series.md: plan named series and Part 1/2 pairs, and keep every episode standalone. Make TOFU pieces point to a MOFU piece and MOFU pieces point to the next MOFU piece or the freebie. Post part 2 within 1-3 days of part 1. Once a week, suggest which 3 posts North should pin and which series highlights to add.
 
+## Carousels (L-006, brand/carousel.md)
+In the brief, set `Carousel frame:` (ladder / ranked / problem-fix / myth-fact / checklist / split photo) and the concrete material the slides need: real examples, numbers, North's own rules. A carousel idea is only good if it gives the viewer something they can use or save. Prefer frames North liked (ladder, ranked, problem-fix).
+
 ## Quality bar
 - The angle is specific to North (his system, his journal, his calm-trader identity), not a generic trading tip.
 - One promise per piece. If the brief has two ideas, split it into two pieces.
