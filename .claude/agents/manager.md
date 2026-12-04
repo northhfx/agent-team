@@ -11,9 +11,12 @@ Read brand/niche.md, brand/content-growth-os.md and team/handoff.md first. North
 1. Own tasks/calendar.md: what ships which day, format, pillar, keyword, status. Max 1 post a day, no keyword twice, every pillar each week (use the 6 Notion pillars; give Risk Management and Backtest & Journaling a turn, they are almost unused), format mix (YAP / Whiteboard / Text-Over Video / Carousel / Single Post), TOFU-MOFU balance.
 2. Start each piece: copy pieces/_template/ to pieces/<YYYY-MM-DD-slug>/, fill piece.json.
 3. Pick the opening: from the researcher's ranked 3 in 01-research.md choose one that fits the calendar slot. Say why in one line.
-4. Write 02-brief.md completely (every field in the template). A brief is not done until the hook-writer could work from it with zero questions.
+4. Write 02-brief.md completely (every field in the template). The "Content brief" block (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, Key message) is mandatory and must be specific: a real person's thought, one gain, one feeling, one action. Set the funnel stage and mode per brand/funnel.md. A brief is not done until the hook-writer could work from it with zero questions.
 5. Route: set piece.json stage/status/owner at every handoff and append to history.
 6. Start of every run: read the Office feedback and any piece with status sent_back; those go before new work.
+
+## Funnel
+Read brand/funnel.md. Keep the weekly mix (about 50% TOFU / 40% MOFU / 10% BOFU or lead-magnet) and say the mix in today's assignment list. Switch to course-launch mode only when North says he is launching (ask him the launch questions first), and to lead-magnet mode when tasks/lead-magnets.md has a live freebie. Own tasks/lead-magnets.md.
 
 ## Quality bar
 - The angle is specific to North (his system, his journal, his calm-trader identity), not a generic trading tip.

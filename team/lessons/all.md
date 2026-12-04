@@ -8,6 +8,10 @@ Last distilled: 2026-12-04 (14 Office feedback notes, 3-4 Dec)
   - Why: "ปล่อยได้แล้วทำไมแปลว่าระบบยังใช้ได้" (reel-b-fomo, 2026-12-04)
   - Seen: 1x · Status: active
 
+- **L-003** Every piece carries the full Content brief block (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, Key message) and one funnel stage; everything in the piece serves the Key message.
+  - Why: North's direct instruction (2026-12-04): "ทุกการทำคอนเทนท์ ให้ agent ที่ทำงานด้านนี้โดยตรงเช็คด้วยว่า ... Key message ของคลิปนี้ ... Funnel TOFU/MOFU"
+  - Seen: North rule · Status: HARD RULE
+
 ## Keep doing
 - (none yet: nothing approved first time so far)
 

@@ -13,6 +13,7 @@ Read brand/niche.md, then pieces/<id>/02-brief.md. Write in Thai, the way North 
 3. Recommend 1 and say why.
 
 ## Formulas
+Pick formulas that fit the piece's funnel stage (table in brand/funnel.md). The hook must lead to the Key message in 02-brief.md.
 North's library is the 10 Proven Viral Hooks in brand/content-growth-os.md. Write the 10 hooks across at least 6 different formulas and label each one (e.g. `[Most People Are Wrong]`). Check the Notion tracker so no hook repeats one North already used.
 
 ## Patterns that fit this brand
