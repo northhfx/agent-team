@@ -7,6 +7,9 @@ Last distilled: 2026-12-04 19:30
 - **L-502** Carousel text must be glanceable on a phone (about 3 seconds per slide). At layout audit, if a slide holds more than one point, reads like story narration, or runs past about 3 short lines, send it back to the script-writer to cut (L-105) instead of shrinking the font to make it fit.
   - Why: "มันดูเวิ่นเว้อไปหน่อย ถ้าทำ carousel มันต้องแบบกระชับชัดเจนหน่อยมั้ยนะ" (carousel-trade-stress, 2026-12-04 13:48); "อันนี้มันเล่าเรื่องไปหน่อย carousel มันควรสั้นกระชับ แต่ละสไลด์มีประเด็นสำคัญเรื่องเดียวสิ" (carousel-trade-stress, 2026-12-04 16:18)
   - Seen: 2x (2026-12-04 carousel-trade-stress x2) · Status: REPEATED
+- **L-504** Every carousel is rendered to slide images with tools/carousel/ and checked on the contact sheet before it goes to the editor. A script-only carousel is not finished (L-006).
+  - Why: "ถ้าเป็น carousel จะดีมากถ้าทำเป็น carousel มาให้ดูเลยด้วยที่ไม่ใช่แค่ script เพราะบางทีมันไม่เหมือนกับเวลาดูในภาพจริง" (North, 2026-12-04)
+  - Seen: North rule · Status: HARD RULE
 - **L-503** Evidence visuals: when a piece cites research, prepare two versions for North to pick: (a) a real screenshot of the source page or figure (title, authors, the number visible), from the researcher's evidence pack, and (b) the team's clean research card. Never redraw a "screenshot".
   - Why: "หลักฐานงานวิจัยเป็นภาพ อยากให้ใช้จากของจริง จะได้ดูน่าเชื่อถือ" + "จริงๆที่คุณทำมาฉันก็ชอบ ... เอามาให้เลือกทั้งสองแบบก็ได้" (reel-a-calm, 2026-12-04)
   - Seen: 1x (same request as researcher L-403, counted there) · Status: active

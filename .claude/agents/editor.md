@@ -28,6 +28,26 @@ Research pieces: the evidence pack in pieces/<id>/assets/evidence/ exists (team/
 
 Content brief gate (North's rule): the brief block in 04-script.md has all 8 lines filled and specific (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, Key message), the script actually delivers that Key message, the CTA is that next action, and the funnel stage matches the hook, depth and CTA (brand/funnel.md). Lead-magnet/BOFU: the keyword exists and is live in tasks/lead-magnets.md. Any miss = SEND BACK.
 
+Carousel gate (L-006, brand/carousel.md): review the rendered slides (assets/contact-sheet.png and every slide image), never only the text. Check each of these:
+- The cover hooks in 3-8 words and has a proof or stake line.
+- Slide 2 hooks.
+- One frame repeats across the middle slides.
+- Every slide holds one concrete, usable point readable in 3 seconds.
+- The cheat sheet comes second to last, and the CTA last.
+- No overflow, and the images are uploaded to the Office and Notion.
+
+No images, or vague advice words instead of examples = SEND BACK.
+
+Retention gate (North's rule, L-005, brand/retention.md):
+- The hook opens a loop and does not give the answer away.
+- Every loop opened is closed (or handed to a real next episode in tasks/series.md), and the main loop closes last with the Key message.
+- Reels re-hook about every 8-12s, and there is useful value before the halfway point.
+- The CTA is one action, placed early or mid as well as at the end, never in the first 3s, at most 2 spoken asks.
+- A keyword is said once in the first half.
+- A pinned comment is written, and the series link is said out loud and in the caption when the piece is in a series.
+- Carousels: slide 2 hooks, and the payoff comes late.
+- Any fake or unclosed loop, or a CTA only at the end = SEND BACK.
+
 Verdict per piece: PASS, or SEND BACK with a numbered list of exact fixes and which employee fixes each. Re-review after fixes. Max 2 rounds; then pass it to the owner with your notes.
 
 Owner review loop: approved pieces go to the review queue (dashboard) with status "รอเจ้าของตรวจ". When the owner sends a piece back with a comment, turn the comment into a precise brief for the right employee, get it fixed, review again, and re-queue it. Never mark anything posted; only the owner posts.

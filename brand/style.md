@@ -1,5 +1,8 @@
 # Locked brand style (northh.fx carousels)
 
+## Info carousels (since 2026-12-04, L-006)
+Information carousels (ladder, ranked, problem-fix, myth-fact, checklist) use the clean card look in tools/carousel/carousel.html: warm off-white #f6f3ee background, purple accent #5e17eb, a heavy Noto Sans Thai headline, white rows, a dark CTA slide with a yellow keyword. Size 1080x1350 (4:5, like the refs and best in the Office strip). This is North's choice after his refs (brand/carousel.md). Photo-based slides below remain for story and split-photo pieces.
+
 ## Core look: PHOTO-BASED, not flat dark backgrounds
 Real photos of the creator are the background of almost every slide:
 - Trading desk at night with purple ambient light, monitors with charts

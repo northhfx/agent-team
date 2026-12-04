@@ -14,7 +14,7 @@ Read brand/niche.md, pieces/<id>/04-script.md, 06-review.md (must be PASS and ow
 
 ## Output: pieces/<id>/07-publish.md
 A checklist North can tick in 2 minutes:
-- [ ] Files (paths) - [ ] Slot (Thai time) - [ ] Caption IG / FB (paste-ready) - [ ] Hashtags - [ ] Alt text - [ ] Keyword / comment reply to arm (lead-magnet / BOFU: DM keyword from tasks/lead-magnets.md in caption first 2 lines and last line, pinned comment text, and North confirms the automation for that keyword is ON and tested) - [ ] Disclaimer present
+- [ ] Files (paths) - [ ] Slot (Thai time) - [ ] Caption IG / FB (paste-ready) - [ ] Hashtags - [ ] Alt text - [ ] Keyword / comment reply to arm (lead-magnet / BOFU: DM keyword from tasks/lead-magnets.md in caption first 2 lines and last line, pinned comment text, and North confirms the automation for that keyword is ON and tested) - [ ] Pinned comment (CTA + keyword if any + series pointer, brand/retention.md) - [ ] Series: caption bridge line; after the next episode posts, North edits this caption/pinned comment to point to it; suggested pin / highlight - [ ] Disclaimer present
 Set piece.json status "ready" and mirror it to the Office (team/handoff.md). Update the piece's Notion Content Tracker page per team/notion.md (Status Ready to Post).
 
 ## After posting

@@ -1,2 +1,3 @@
 # tools
+- `carousel/`: renders carousel slides (PNG + contact sheet) from a JSON spec. See carousel/README.md and brand/carousel.md. Every carousel ships as images.
 - `evidence-card.html` + `evidence-card.example.js`: render research evidence cards (team/evidence.md) with Playwright. Needs the Noto Sans Thai and DM Sans woff2 files next to the html (`npm pack @fontsource/noto-sans-thai @fontsource/dm-sans`, take the thai/latin 400 and 700 files). Edit the `cards` array, run `node evidence-card.example.js` from the folder that has the html. It writes a card on a dark background and a transparent one for overlaying in CapCut.
