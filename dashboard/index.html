@@ -545,7 +545,7 @@ function renderLessons(){const L=lessons.filter(l=>l.status!=="retired"&&l.rule)
   $("lessons").innerHTML=L.length?L.map(l=>`<div class="ev"><i style="background:${l.status==="HARD RULE"?"#c2410c":l.status==="REPEATED"?"#eabf41":"#7c4ef0"}">${l.status==="HARD RULE"?"!":l.status==="REPEATED"?"2":"·"}</i><div>${esc(l.rule)}<small>${esc(l.agent==="all"?"ทุกคน":th[l.agent]||l.agent)} · ${esc(l.status==="HARD RULE"?"กฎเหล็ก":l.status==="REPEATED"?"เคยพลาดซ้ำ":"ใหม่")}${l.seen?" · เจอ "+esc(l.seen)+" ครั้ง":""}</small></div></div>`).join(""):'<p class="empty">พอคุณตีกลับงานพร้อมโน้ต ทีมจะสรุปเป็นบทเรียนไว้ที่นี่</p>'}
 /* refs: images + links from the owner */
 const SHIFTS=[[3,17],[10,17],[14,17],[19,17]],SYNCS=[[3,17],[8,47],[10,17],[12,47],[14,17],[16,47],[19,17],[21,47],[23,47]];
-function nextShift(list=SHIFTS){const SHIFTS=list;const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,n=h*60+m;
+function nextShift(list=SYNCS){const SHIFTS=list;const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,n=h*60+m;
   const s=SHIFTS.find(([a,b])=>a*60+b>n)||SHIFTS[0];return String(s[0]).padStart(2,"0")+":"+String(s[1]).padStart(2,"0")+" น."+(s===SHIFTS[0]&&n>=SHIFTS[0][0]*60+SHIFTS[0][1]?" (พรุ่งนี้)":"")}
 const pend={brief:[],chat:[],fb:[]},MAXI=4;
 const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
