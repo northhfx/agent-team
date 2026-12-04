@@ -9,7 +9,7 @@
   "stage": "review",
   "status": "review",
   "owner": "owner",
-  "round": 3,
+  "round": 4,
   "history": [
     {
       "at": "2026-12-04T10:12+07:00",
@@ -35,6 +35,21 @@
       "at": "2026-12-04T10:45+07:00",
       "agent": "manager",
       "did": "Office updated to review (round 3 fix), Notion Draft page created with research sources"
+    },
+    {
+      "at": "2026-12-04T13:49+07:00",
+      "agent": "owner",
+      "did": "ตีกลับใน Office: ไม่ต้องมี พูด: และไม่ต้องมีช่วงเวลาในสคริปต์ (feedback r76rlvlsumvv8uuqm7qr)"
+    },
+    {
+      "at": "2026-12-04T13:50+07:00",
+      "agent": "office-auto",
+      "did": "เอา พูด: กับช่วงเวลาออก เหลือบทพูดเป็นย่อหน้า ใส่ชื่อผู้วิจัยในประโยคปี 2024 (Office version 20)"
+    },
+    {
+      "at": "2026-12-04T14:30+07:00",
+      "agent": "editor",
+      "did": "ตรวจซ้ำ PASS ไม่ได้แก้เพิ่ม บันทึก Office version 20 ลง 04-script.md รอเจ้าของตรวจ"
     }
   ],
   "notionUrl": "https://app.notion.com/p/42c9aa09dd708100beaac2e5f6d05890"

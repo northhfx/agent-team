@@ -9,7 +9,7 @@
   "stage": "review",
   "status": "review",
   "owner": "owner",
-  "round": 2,
+  "round": 3,
   "slotNote": "slot เดิม พฤ 3 ธ.ค. 19:30 ผ่านไปแล้ว (ยังไม่ได้โพสต์) ต้องหา slot ใหม่ ให้ manager/เจ้าของเลือก",
   "history": [
     {
@@ -26,6 +26,21 @@
       "at": "2026-12-04T10:25+07:00",
       "agent": "editor",
       "did": "บันทึกลง repo จาก Office, รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-04T13:48+07:00",
+      "agent": "owner",
+      "did": "ตีกลับใน Office: ดูเวิ่นเว้อ carousel ต้องกระชับชัดเจน (feedback u6lpbjul43t9tsq9lstg)"
+    },
+    {
+      "at": "2026-12-04T13:49+07:00",
+      "agent": "office-auto",
+      "did": "ตัดทุกสไลด์เหลือ 3 บรรทัด ย่อ CTA และแคปชัน (Office version 19)"
+    },
+    {
+      "at": "2026-12-04T14:30+07:00",
+      "agent": "editor",
+      "did": "ตรวจซ้ำ PASS with notes แก้เอง: ตัดลิสต์ซ้ำสไลด์ 7 ย่อบรรทัดยาวสไลด์ 4-6 ปรับภาษาพูด 2 คำ (Office version 20) บันทึกลง repo รอเจ้าของตรวจ"
     }
   ]
 }

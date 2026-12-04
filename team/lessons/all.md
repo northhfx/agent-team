@@ -1,5 +1,5 @@
 # Lessons for everyone
-Last distilled: 2026-12-04 (14 Office feedback notes, 3-4 Dec)
+Last distilled: 2026-12-04 14:30 (16 Office feedback notes, 3-4 Dec)
 
 - **L-001** Write Thai the way North talks out loud, not written or translated Thai. Read every line as if North is saying it to a friend; replace bookish or "AI" words (e.g. ใจนิ่ง, กดปุ่ม) with what he would actually say.
   - Why: "บางคำมันดูไม่เหมือนคนไทยที่เป็นคนพูด ดูติด AI ไปหน่อย เช่นใจนิ่ง กดปุ่ม" (reel-a-calm, 2026-12-03); "คำพูดดูไม่เหมือนมนุษย์ ดูAI ไปหน่อย" (reel-b-fomo, 2026-12-03)
