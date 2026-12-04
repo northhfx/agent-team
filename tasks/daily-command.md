@@ -12,8 +12,8 @@ For clips the owner shoots and edits himself. Deliver only: idea, hook, script (
 No covers, no shot lists, no mockups, no designer step unless asked.
 
 ## Editing department (video-editor)
-- Runs on the owner's Mac (Claude desktop app or `claude` in a terminal there), because CapCut and the owner's CapCut editing skill live there. A cloud session cannot see CapCut.
-- Trigger: the owner says "ตัดเบื้องต้นเสร็จแล้ว" (optionally naming the project), or sends the rough cut in chat. Then: video-editor finishes the edit with the owner's CapCut skill against the piece's 04-script.md, editor checks it, result goes to the Office as kind "ตัดต่อ", status "review".
+- Runs on the owner's Mac (Claude desktop app or `claude` started in ~/Desktop/ii23-edit-kit), because CapCut and the ii23 Edit Kit live there. A cloud session cannot see CapCut.
+- Trigger: the owner says "ตัดเบื้องต้นเสร็จแล้ว" (optionally naming the project), or sends the rough cut in chat. Then: video-editor finishes the edit with the ii23 Edit Kit style named in the script (~/Desktop/ii23-edit-kit) against the piece's 04-script.md, editor checks it, result goes to the Office as kind "ตัดต่อ", status "review".
 - Never post, never overwrite the original project.
 
 ## Office dashboard (review board)

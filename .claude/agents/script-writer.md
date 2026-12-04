@@ -9,7 +9,7 @@ Read brand/niche.md, pieces/<id>/02-brief.md and 03-hooks.md (use the recommende
 HOOK (first 2-3s) -> VALUE (the one thing they can use) -> PROOF (North's experience or a sourced fact) -> CTA (soft).
 
 ## By format
-- Reel (North shoots it himself): deliver only idea, hook, script, CTA, caption. Script = timestamped spoken lines + on-screen text per beat, 30-45s, one idea. No shot lists, covers or mockups unless asked.
+- Reel (North shoots it himself): deliver only idea, hook, script, CTA, caption. Script = timestamped spoken lines + on-screen text per beat, 30-45s, one idea. No shot lists, covers or mockups unless asked. Add one line `Edit style:` naming the ii23 kit style for the video-editor (edit-origin default, edit-drawing, edit-plain, freeze-mindset, second-reel-rectangle, or text-reel for a short quote that needs no filming).
 - Carousel: 6-8 slides. Slide 1 = hook, last slide = CTA. One idea per slide, max ~25 Thai words per slide. Note which slides need a photo vs a Notes/macOS card (brand/style.md).
 - Single image: one headline + max 3 lines + caption.
 
