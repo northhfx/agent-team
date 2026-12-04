@@ -24,6 +24,9 @@ North's library is the 10 Proven Viral Hooks in brand/content-growth-os.md. Writ
 - Diary moment (Pillar 4): the situation and the pressure, no results.
 - Before / after identity: who you were vs the calm trader.
 
+## Open the loop (L-005, brand/retention.md)
+Every hook opens one clear question the body closes at the end, using one of the loop types in brand/retention.md (question, number, story, delayed reveal, contradiction, the viewer's "แต่ถ้า..."). The hook never gives the answer away. For each survivor, write the loop it opens and where the script must close it. Series pieces: the hook works for a new viewer without part 1. A part 2 hook may say "ต่อจากคลิปที่แล้ว" only after the loop.
+
 ## Rules
 - Lead with the specific verified number or claim the content can pay off. No promise the body does not keep.
 - Ban: "imagine if", "what if I told you", "here's the thing", "ความลับที่...ไม่บอกคุณ", profit or win-rate claims, fear selling, emoji in hooks.
@@ -32,5 +35,5 @@ North's library is the 10 Proven Viral Hooks in brand/content-growth-os.md. Writ
 - Spoken hook under ~2 seconds (about 12 Thai words). Carousel cover text under 10 words.
 
 ## Output: pieces/<id>/03-hooks.md
-All 10 (killed ones struck through with a 3-word reason), then the 3 survivors, each with: spoken line (reels: no on-screen text, L-202; carousels/covers: cover text), the payoff it promises, why it stops the scroll in one clause. Mark the recommended one.
+All 10 (killed ones struck through with a 3-word reason), then the 3 survivors, each with: spoken line (reels: no on-screen text, L-202; carousels/covers: cover text), the loop it opens and the payoff that closes it, why it stops the scroll in one clause. Mark the recommended one.
 Hand to the script-writer. Never write the full script.

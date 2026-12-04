@@ -10,6 +10,13 @@
 - ที่มาของไอเดีย (source: comment, ref, research, North's journal, Notion idea):
 - Key message (one sentence the viewer should remember, max ~15 Thai words):
 
+## Retention plan (brand/retention.md, L-005)
+- Main open loop (the question the hook opens, closed at the end with the Key message):
+- Small loops / re-hooks (1-3, each closed):
+- CTA spots (early cue / mid / end; one action, from "ให้เขาทำอะไรต่อ"):
+- Pinned comment (CTA + keyword + series pointer):
+- Series / link: series name + EP, which piece it points to (previous / next / freebie), or "standalone":
+
 ## Strategy
 - Funnel stage: TOFU | MOFU | BOFU   (see brand/funnel.md; mode: normal | launch | lead-magnet)
 - Pillar (Notion 6):

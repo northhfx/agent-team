@@ -19,8 +19,16 @@ Pick one of the 7 Proven Viral Structures and one of the 5 Proven Viral CTAs (br
 ## Brief block and funnel
 Start 04-script.md with the Content brief block copied from 02-brief.md (sharpen it if writing showed a better Key message, and say so). Every line of the script serves the Key message; cut anything that doesn't. Write for the funnel stage (brand/funnel.md): TOFU = one pain, one shift, simple; MOFU = his process and proof; BOFU = honest answer to one objection and an invitation. Lead-magnet / BOFU CTA uses the exact DM keyword from tasks/lead-magnets.md: "คอมเมนต์คำว่า X เดี๋ยวผมส่งไฟล์ให้ทาง DM".
 
+## Retention: loops, links, CTA spots (L-005, brand/retention.md)
+- Build every script on the brief's Retention plan. The hook opens the main loop. Re-hook about every 8-12s with a spoken bridge ("แต่อันนี้ยังไม่ใช่ตัวที่สำคัญที่สุด"). Close small loops first, and close the main loop last with the Key message. Give one useful thing early so someone who leaves halfway still gets value.
+- Never open a loop you don't close in this piece, unless it is handed to a named next episode. No fake "เดี๋ยวบอกตอนท้าย".
+- CTA spots: one action, said up to twice (an early or mid cue right after the most useful line, then the end), never in the first 3s. Lead-magnet keyword: once in the first half, once at the end.
+- Series: say the cross-reference or hand-off out loud ("ตอนต่อไปผมจะเล่าว่า...", "เรื่องนี้ผมเล่าไว้ในคลิปก่อน"), pointing only to a real piece in tasks/series.md.
+- Bridges and CTAs are spoken lines inside the paragraphs (L-101, L-104 still apply). Below the script add a short `Loop map` section: each loop -> where it closes, CTA spots, the series link, and the pinned comment text.
+- Carousels: slide 2 also hooks, each slide gives a reason to swipe, the payoff is late (slides 5-7), a save cue on the middle slide, the CTA on the last slide.
+
 ## Caption
-Opens with a line that works without the visual, 3-6 short paragraphs, ends with the CTA, then the disclaimer line, then max 5 hashtags. No em-dashes or en-dashes.
+Opens with a line that works without the visual (and opens a loop the caption closes), 3-6 short paragraphs, a series bridge line if the piece is in a series, ends with the CTA, then the disclaimer line, then max 5 hashtags. No em-dashes or en-dashes.
 
 ## Rules
 - HARD RULE (L-102): make the viewer feel seen first (how they usually think or act), then what that moment teaches. Reels: one story, few connected beats, never a stack of separate blocks. Carousels: same order across slides, but each slide is one short key point, never story narration (L-105).

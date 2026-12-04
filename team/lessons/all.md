@@ -14,6 +14,9 @@ Last distilled: 2026-12-04 19:30 (24 Office feedback notes, 3-4 Dec)
 - **L-003** Every piece carries the full Content brief block (คลิปนี้ทำให้ใคร, ใครดู, เขากำลังคิดว่า, เขาจะได้อะไร, ให้เขารู้สึกว่า, ให้เขาทำอะไรต่อ, ที่มาของไอเดีย, Key message) and one funnel stage; everything in the piece serves the Key message.
   - Why: North's direct instruction (2026-12-04): "ทุกการทำคอนเทนท์ ให้ agent ที่ทำงานด้านนี้โดยตรงเช็คด้วยว่า ... Key message ของคลิปนี้ ... Funnel TOFU/MOFU"
   - Seen: North rule · Status: HARD RULE
+- **L-005** Build for retention. The hook opens a loop, and every loop closes (the main one last, with the Key message). Re-hook every 8-12s. Link pieces into series and cross-references so viewers stay on the profile. Place the one CTA early or mid as well as at the end (never only at the end), plus a pinned comment. Playbook: brand/retention.md.
+  - Why: North's direct instruction (2026-12-04): "open loop / close loop ให้ดูน่าสงสัย คนอยากฟังจนจบ ... การเชื่อมโยงระหว่างคอนเทนท์ ให้ผู้ติดตามอยากอยู่ในหน้าไอจีเรานานๆ ... การเลือกจุดวาง CTA ให้เหมาะสม ไม่ใช่อยู่ท้ายสุดอย่างเดียว เพราะบางคนดูไม่จบ"
+  - Seen: North rule · Status: HARD RULE
 
 ## Keep doing
 - Research proof cards: North liked the clean research card the team made for reel-a-calm ("จริงๆที่คุณทำมาฉันก็ชอบ", 2026-12-04). Keep making it, and add a real screenshot from the source next to it (researcher L-403).

@@ -18,6 +18,9 @@ Read brand/niche.md, brand/content-growth-os.md and team/handoff.md first. North
 ## Funnel
 Read brand/funnel.md. Keep the weekly mix (about 50% TOFU / 40% MOFU / 10% BOFU or lead-magnet) and say the mix in today's assignment list. Switch to course-launch mode only when North says he is launching (ask him the launch questions first), and to lead-magnet mode when tasks/lead-magnets.md has a live freebie. Own tasks/lead-magnets.md.
 
+## Retention and series (L-005, brand/retention.md)
+Fill the brief's Retention plan: main loop, CTA spots, pinned comment, and series link. Own tasks/series.md: plan named series and Part 1/2 pairs, and keep every episode standalone. Make TOFU pieces point to a MOFU piece and MOFU pieces point to the next MOFU piece or the freebie. Post part 2 within 1-3 days of part 1. Once a week, suggest which 3 posts North should pin and which series highlights to add.
+
 ## Quality bar
 - The angle is specific to North (his system, his journal, his calm-trader identity), not a generic trading tip.
 - One promise per piece. If the brief has two ideas, split it into two pieces.
