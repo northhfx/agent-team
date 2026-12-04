@@ -158,6 +158,8 @@ form.say input{flex:1}
 .evc figcaption{padding:8px 10px;display:grid;gap:2px;font-size:13px;line-height:1.4}
 .evc small{color:var(--mute);font-size:12px}
 .evl a,.evl .dl{color:var(--lav);font:600 13px "Noto Sans Thai",sans-serif;background:none;border:0;padding:0;cursor:pointer}
+.fun{display:inline-block;font:800 10px/1 "DM Sans",sans-serif;letter-spacing:.06em;padding:3px 6px;border-radius:5px;background:var(--lavbg);color:var(--lav);margin-right:6px;vertical-align:2px}
+.km{display:block;font-size:13px;line-height:1.4;color:var(--ink);opacity:.8;margin:2px 0}
 .b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
@@ -416,14 +418,14 @@ function renderTally(){
 }
 function renderBoard(){
   $("board").innerHTML=TRAYS.map(t=>{const list=pieces.filter(p=>p.status===t);
-    return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${esc(p.title)}</b><small>${esc(p.kind)} · ${esc(p.slot)}${p.notionUrl?" · Notion":""}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
+    return `<div class="tray ${t==="review"||t==="ready"?"you":""}"><h3><span>${ST[t]}</span><span>${list.length}</span></h3>${list.length?list.map(p=>`<button class="card" data-id="${esc(p.id)}" aria-current="${p.id===sel}"><b>${p.funnel?`<span class="fun">${esc(p.funnel)}</span>`:""}${esc(p.title)}</b>${p.keyMessage?`<span class="km">${esc(p.keyMessage)}</span>`:""}<small>${esc(p.kind)} · ${esc(p.slot)}${p.notionUrl?" · Notion":""}</small></button>`).join(""):`<p class="empty">ว่าง</p>`}</div>`}).join("");
 }
 let fbFor=null,fbDraft="";
 function renderPiece(){
   const p=pieces.find(x=>x.id===sel),el=$("piece");if(!p){el.hidden=true;return}el.hidden=false;
   if($("fbnote")&&fbFor===p.id)fbDraft=$("fbnote").value;if(fbFor!==p.id){fbFor=p.id;fbDraft="";pend.fb=[]}
   const fb=feedback.filter(f=>f.pieceId===p.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}</small></div><span style="display:flex;gap:8px;align-items:center">${/^https:\/\//.test(p.notionUrl||"")?`<a class="tag" href="${esc(p.notionUrl)}" target="_blank" rel="noopener">เปิดใน Notion</a>`:""}<span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></span></header>
+  el.innerHTML=`<header><div><h2 style="margin:0">${esc(p.title)}</h2><small style="color:var(--mute)">${p.funnel?esc(p.funnel)+" · ":""}${esc(p.kind)} · ${esc(p.pillar)} · ${esc(p.slot)}${p.dmKeyword?" · DM: "+esc(p.dmKeyword):""}</small>${p.keyMessage?`<div class="km" style="font-size:15px;margin-top:4px">Key message: ${esc(p.keyMessage)}</div>`:""}</div><span style="display:flex;gap:8px;align-items:center">${/^https:\/\//.test(p.notionUrl||"")?`<a class="tag" href="${esc(p.notionUrl)}" target="_blank" rel="noopener">เปิดใน Notion</a>`:""}<span class="tag ${TAGC[p.status]||""}">${esc(ST[p.status]||p.status)}</span></span></header>
   ${stagesHtml(p)}
   ${p.editorNote?`<div class="note"><b>หัวหน้าทีม:</b> ${esc(p.editorNote)}</div>`:""}
   ${(p.status==="approved"||p.status==="ready")&&!p.notionUrl?`<p class="note">จะขึ้น Notion ภายในรอบ ${esc(nextShift(SYNCS))}</p>`:""}
@@ -448,7 +450,7 @@ function renderPiece(){
 function renderSide(){
   const rv=pieces.filter(p=>p.status==="review");
   $("askn").textContent=rv.length?rv.length+" งานรออยู่":"ไม่มีงานค้าง";$("okall").hidden=rv.length<2;
-  $("asks").innerHTML=rv.length?rv.map(p=>`<div class="ask"><small>${esc(p.kind)} · ${esc(p.slot)}</small><b>${esc(p.title)}</b>${p.editorNote?`<p>${esc(p.editorNote)}</p>`:""}<div class="btns"><button class="go" data-ok="${esc(p.id)}">อนุมัติ</button><button data-open="${esc(p.id)}">เปิดดู / ตีกลับ</button></div></div>`).join(""):'<p class="empty">ตอนนี้ไม่มีอะไรรอคุณ ทีมจะส่งงานใหม่ตอน 8 โมงเช้า</p>';
+  $("asks").innerHTML=rv.length?rv.map(p=>`<div class="ask"><small>${p.funnel?esc(p.funnel)+" · ":""}${esc(p.kind)} · ${esc(p.slot)}</small><b>${esc(p.title)}</b>${p.keyMessage?`<span class="km">${esc(p.keyMessage)}</span>`:""}${p.editorNote?`<p>${esc(p.editorNote)}</p>`:""}<div class="btns"><button class="go" data-ok="${esc(p.id)}">อนุมัติ</button><button data-open="${esc(p.id)}">เปิดดู / ตีกลับ</button></div></div>`).join(""):'<p class="empty">ตอนนี้ไม่มีอะไรรอคุณ ทีมจะส่งงานใหม่ตอน 8 โมงเช้า</p>';
   const col=Object.fromEntries(CAST.map(c=>[c[0],c[3]])),thn=Object.fromEntries(CAST.map(c=>[c[0],c[1]]));
   const ev=[];
   feedback.forEach(f=>{const p=pieces.find(x=>x.id===f.pieceId);ev.push({at:String(f.at||""),c:"#eabf41",t:"คุณ",x:`${f.verdict==="approve"?"อนุมัติ":"ตีกลับ"} ${p?p.title:f.pieceId}${f.handled?" · ทีมรับไปแล้ว":""}`})});
@@ -534,6 +536,10 @@ ${lessonsFor("script-writer","hook-writer","editor")}
 const running=new Set();let liveId=null;
 const KINDS={"Carousel":"Carousel 6-8 สไลด์ (ภาพจริง + การ์ด Notes)","Reel":"คลิป/รีลที่เจ้าของถ่ายเอง ส่งแค่ ไอเดีย hook ที่พูด สคริปต์บทพูดอย่างเดียว CTA แคปชัน (ข้อความบนจอเป็นหน้าที่ฝ่ายตัดต่อ)","Single image":"โพสต์ภาพเดี่ยว 1 ภาพ + แคปชัน"};
 const PILLARS="1 Trading Psychology (ความกลัว ลังเล ความผิดพลาดในใจ) / 2 The Simple System (เช็กลิสต์ A+ Setup กระบวนการที่ทำซ้ำได้) / 3 The Identity Shift (เทรดเดอร์ที่นิ่ง ไม่ใช่สายปั่น) / 4 Prop Firm Diary (บันทึกการทำชาเลนจ์ ห้ามโชว์ตัวเลขกำไร)";
+const FUNNEL="TOFU = คนที่ยังไม่รู้จัก North เจ็บกับอาการ ให้ 1 มุมคิด CTA ติดตาม/แชร์ · MOFU = คนตามแล้วแต่ยังไม่มั่นใจ โชว์กระบวนการ ระบบ หลักฐาน CTA เซฟ/คอมเมนต์/คีย์เวิร์ดรับของฟรี · BOFU = คนอุ่นแล้ว อยากได้ความช่วยเหลือ ตอบข้อกังวล ชวน DM (ใช้เมื่อ North มีของให้จริงเท่านั้น) สัดส่วนปกติ TOFU 50% MOFU 40% BOFU 10% ห้ามขายแรง ห้ามสัญญาของที่ยังไม่มี";
+const BRIEFL=["คลิปนี้ทำให้ใคร","ใครดู","เขากำลังคิดว่า","เขาจะได้อะไร","ให้เขารู้สึกว่า","ให้เขาทำอะไรต่อ","ที่มาของไอเดีย","Key message"];
+const briefTxt=b=>BRIEFL.map(k=>`${k}: ${String((b||{})[k]||"").trim()}`).join("\n");
+const briefGaps=b=>BRIEFL.filter(k=>!String((b||{})[k]||"").trim());
 const NOFACT="ขั้นนี้ตรวจแหล่งข้อมูลไม่ได้ ห้ามแต่งตัวเลข ชื่องานวิจัย หรือผู้วิจัยเอง ถ้าเรื่องนี้ควรมีงานวิจัยรองรับ ให้เขียนว่า [งานวิจัย: เรื่องที่ต้องหา] ไว้ ทีมรอบถัดไปจะหาตัวเลข ชื่องาน ผู้วิจัย และลิงก์ต้นฉบับมาใส่";
 const agentOf=id=>agents.find(a=>a.id===id);
 /* lessons the team learned from the owner's feedback */
@@ -598,9 +604,13 @@ ${topic?"เจ้าของอยากทำเรื่อง: "+topic:"เ
 รูปแบบงาน: ${KINDS[kind]}
 ${RT}งานที่มีอยู่แล้ว ห้ามซ้ำ: ${JSON.stringify(existing)}
 ${NOFACT}
-ตอบเป็น JSON อย่างเดียว: {"title":"ชื่องานสั้นภาษาไทย","pillar":"ชื่อแกนภาษาอังกฤษตามรายการ","angle":"มุมเล่า 1-2 ประโยค","why":"ทำไมคนดูกลุ่มนี้จะสนใจ 1 ประโยค","fromRefs":"ได้อะไรจาก ref มาใช้ 1-2 ประโยค (ว่างไว้ถ้าไม่มี ref)","points":["ประเด็นหลัก 3-5 ข้อ"]}`,blobs);
+ตอบเป็น JSON อย่างเดียว: {"title":"ชื่องานสั้นภาษาไทย","pillar":"ชื่อแกนภาษาอังกฤษตามรายการ","angle":"มุมเล่า 1-2 ประโยค","why":"ทำไมคนดูกลุ่มนี้จะสนใจ 1 ประโยค","fromRefs":"ได้อะไรจาก ref มาใช้ 1-2 ประโยค (ว่างไว้ถ้าไม่มี ref)","points":["ประเด็นหลัก 3-5 ข้อ"],"funnel":"TOFU|MOFU|BOFU","dmKeyword":"คีย์เวิร์ด DM สั้นๆ เฉพาะงาน BOFU หรือแจกของฟรี ไม่งั้นว่าง","brief":{${BRIEFL.map(k=>`"${k}":"..."`).join(",")}}}
+Brief ต้องครบทั้ง 8 บรรทัด ห้ามว่าง ("ที่มาของไอเดีย" บอกตรงๆ ว่ามาจากหัวข้อของเจ้าของ ref หรือนักวิจัยเลือกเอง) เลือก funnel ตามนี้: ${FUNNEL}`,blobs);
+    const funnel=["TOFU","MOFU","BOFU"].includes(String(r.funnel).toUpperCase())?String(r.funnel).toUpperCase():"TOFU",dmKeyword=funnel!=="TOFU"?String(r.dmKeyword||"").trim():"";
+    let brief=r.brief||{};
     const idea=`มุม: ${r.angle||""}\nทำไมคนจะสนใจ: ${r.why||""}${r.fromRefs?"\nจาก ref: "+r.fromRefs:""}\n\nประเด็นหลัก\n${(r.points||[]).map((x,i)=>(i+1)+". "+x).join("\n")}`;
-    await db.doc("pieces/"+id).update({title:String(r.title||topic||"งานใหม่"),pillar:String(r.pillar||""),stage:"hook",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea}],updated:now()});
+    const BS=()=>({label:"Brief",text:briefTxt(brief)+`\nFunnel: ${funnel}${dmKeyword?"\nDM keyword: "+dmKeyword:""}`});
+    await db.doc("pieces/"+id).update({title:String(r.title||topic||"งานใหม่"),pillar:String(r.pillar||""),funnel,keyMessage:String(brief["Key message"]||""),...(dmKeyword?{dmKeyword}:{}),stage:"hook",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea}],updated:now()});
     teamSet("researcher","ส่งไอเดีย "+(r.title||"")+" ให้คนเขียน hook แล้ว");handTo("researcher","hook-writer");
     // 2 hook writer
     step="hook";holdDesk("hook-writer");teamSet("hook-writer","เขียน 3 hook ให้: "+(r.title||""));
@@ -608,13 +618,14 @@ ${NOFACT}
 ${RULES}
 ${lessonsFor("hook-writer")}รูปแบบงาน: ${KINDS[kind]}
 ไอเดียจากนักวิจัย: ${idea}
+Brief:\n${briefTxt(brief)}\nFunnel: ${funnel} (${FUNNEL})
 ${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวสไตล์ hook ได้ ห้ามลอก\n":""}เขียน 3 hook ที่ต่างกันจริง (เช่น ความรู้สึก / ความเชื่อผิด / สถานการณ์) แต่ละอันต้องได้คำตอบในเนื้อหาจริง แล้วเลือก 1 อันที่ดีที่สุด
 ${NOFACT}
 ตอบเป็น JSON อย่างเดียว: {"hooks":["...","...","..."],"pick":0,"why":"ทำไมเลือกอันนี้ 1 ประโยค"}`,blobs);
     const hooks=(h.hooks||[]).map(String).slice(0,3),pick=Math.min(Math.max(+h.pick||0,0),Math.max(hooks.length-1,0));
     if(!hooks.length)throw {code:"bad_output"};
     const hookTxt=hooks.map((x,i)=>(i===pick?"★ ":"")+(i+1)+". "+x).join("\n\n")+(h.why?"\n\nเลือกข้อ "+(pick+1)+": "+h.why:"");
-    await db.doc("pieces/"+id).update({stage:"script",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],updated:now()});
+    await db.doc("pieces/"+id).update({stage:"script",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],updated:now()});
     teamSet("hook-writer","ส่ง 3 hook ให้คนเขียนสคริปต์แล้ว");handTo("hook-writer","script-writer");
     // 3 script writer
     step="script";holdDesk("script-writer");teamSet("script-writer","เขียนสคริปต์ + แคปชัน: "+(r.title||""));
@@ -623,25 +634,30 @@ ${NOFACT}
 ${RULES}
 ${lessonsFor("script-writer")}รูปแบบงาน: ${KINDS[kind]}
 ไอเดีย: ${idea}
+Brief:\n${briefTxt(brief)}\nFunnel: ${funnel}${dmKeyword?` · CTA ต้องใช้คีย์เวิร์ด DM "${dmKeyword}" ตรงตัว`:""} (CTA ต้องตรงกับ "ให้เขาทำอะไรต่อ" และ funnel)
 Hook ที่เลือก: ${hooks[pick]}
 ${blobs.length?"ภาพ ref ของเจ้าของแนบมาด้วย ใช้เป็นแนวโครงและจังหวะได้ ห้ามลอก\n":""}เขียนงานให้จบในตัว จ่ายสิ่งที่ hook สัญญาไว้ให้ครบ ภาษาพูด อ่านออกเสียงแล้วลื่น
 ${NOFACT}
 ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}]} ใช้ label ตามลำดับนี้: ${labels}`,blobs);
     const draft=secs(sc.sections);if(!draft.length)throw {code:"bad_output"};
     const all=[{label:"Hook",text:hooks[pick]},...draft];
-    await db.doc("pieces/"+id).update({stage:"editor",sections:[{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt},...draft],updated:now()});
+    await db.doc("pieces/"+id).update({stage:"editor",sections:[BS(),{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt},...draft],updated:now()});
     teamSet("script-writer","ส่งร่างให้หัวหน้าทีมตรวจแล้ว");handTo("script-writer","editor");
     // 4 editor
     step="editor";holdDesk("editor");teamSet("editor","ตรวจงานใหม่: "+(r.title||""));
     const ed=await askJson(`คุณคือ "หัวหน้าทีม" ของ northh.fx ตรวจทุกชิ้นก่อนถึงมือเจ้าของ เข้มเรื่องกฎแบรนด์
 ${RULES}
 ${lessonsFor("editor","script-writer","hook-writer")}รูปแบบงาน: ${KINDS[kind]}
+Brief (JSON): ${JSON.stringify(brief)} · Funnel: ${funnel}${dmKeyword?" · DM keyword: "+dmKeyword:""}
 ร่างงาน (JSON): ${JSON.stringify(all)}
 ตรวจ: อ่านออกเสียงทุกบรรทัด ทำตามบทเรียนข้างบนครบไหม hook ได้คำตอบในเนื้อหาจริงไหม เสียงเป็นเพื่อนคุยไหม ไม่มีสัญญาณเทรด ไม่มีตัวเลขหรืองานวิจัยที่แต่งขึ้น แคปชันไม่มีขีดยาว มี disclaimer แฮชแท็กไม่เกิน 5
+Brief ต้องครบ 8 บรรทัด ถ้าบรรทัดไหนว่างหรือไม่ตรงกับงาน ให้แก้ใน "brief" ที่ส่งกลับ และงานต้องพา Key message ไปถึงคนดูจริง CTA ตรงกับ funnel
 แก้ให้เรียบร้อยเองเลย (ไม่ต้องตีกลับ) คงส่วนที่ดีไว้
-ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
-    const fin=secs(ed.sections);if(!fin.length)throw {code:"bad_output"};
-    await db.doc("pieces/"+id).update({status:"review",stage:"review",sections:[...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว")+(base.refsPending?` · ลิงก์ ref ทีมจะเปิดดูในรอบ ${nextShift()} แล้วปรับงานถ้าจำเป็น`:""),updated:now()});
+ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"brief":{${BRIEFL.map(k=>`"${k}":"..."`).join(",")}},"editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
+    const fin=secs(ed.sections).filter(x=>x.label!=="Brief");if(!fin.length)throw {code:"bad_output"};
+    if(ed.brief&&!briefGaps(ed.brief).length)brief=ed.brief;
+    const gaps=briefGaps(brief);if(gaps.length)throw {code:"brief_incomplete: "+gaps.join(", ")};
+    await db.doc("pieces/"+id).update({status:"review",stage:"review",keyMessage:String(brief["Key message"]||""),sections:[BS(),...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว")+(base.refsPending?` · ลิงก์ ref ทีมจะเปิดดูในรอบ ${nextShift()} แล้วปรับงานถ้าจำเป็น`:""),updated:now()});
     teamSet("editor","ตรวจผ่าน ส่ง "+(r.title||"")+" ไปที่โต๊ะคุณแล้ว");release("editor");
     const a=agentOf("editor");if(a&&!still){a.path=route(a,{x:13.2,y:13.1});a.mode="walk";a.carry=true;a.next="drop"}
     for(const x of rs)if(x.refId)try{await db.doc("refs/"+x.refId).update({used:true,pieceId:id})}catch(e){}
