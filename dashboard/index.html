@@ -151,6 +151,7 @@ form.say input{flex:1}
 .refimgs{display:flex;gap:8px;flex-wrap:wrap}
 .refimgs img{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .reflinks a{color:var(--lav);overflow-wrap:anywhere}
+.drop{outline:2px dashed var(--lav)!important;outline-offset:2px;background:var(--lavbg)!important}
 .b.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 </style>
 
@@ -167,7 +168,7 @@ form.say input{flex:1}
     </div>
     <div class="side">
       <section class="brief"><header><div><b>สั่งงานทีม</b><small>ทีมจะส่งงานต่อกันเอง ตั้งแต่ไอเดียจนหัวหน้าตรวจ แล้วส่งมาให้คุณ</small></div></header>
-        <form id="brief"><textarea id="topic" aria-label="หัวข้อหรือไอเดีย" placeholder="หัวข้อหรือไอเดีย เช่น ทำไมเลื่อน SL แล้วเจ็บกว่าเดิม (เว้นว่างได้ นักวิจัยจะเลือกให้)"></textarea>
+        <form id="brief"><textarea id="topic" aria-label="หัวข้อหรือไอเดีย" placeholder="หัวข้อหรือไอเดีย เช่น ทำไมเลื่อน SL แล้วเจ็บกว่าเดิม (เว้นว่างได้) ลากภาพมาวางตรงนี้ได้"></textarea>
         <input id="links" aria-label="ลิงก์ ref" placeholder="ลิงก์ ref เช่น Instagram, TikTok, YouTube (ใส่ได้หลายลิงก์)" autocomplete="off">
         <div class="thumbs" id="briefimgs"></div>
         <div class="row"><label class="attach" title="แนบภาพ ref หรือวางภาพลงในช่องหัวข้อ">แนบภาพ<input type="file" id="imgs" accept="image/*" multiple hidden></label><select id="kind" aria-label="รูปแบบงาน"><option value="Carousel">Carousel</option><option value="Reel">คลิป/รีล</option><option value="Single image">โพสต์ภาพเดี่ยว</option></select><button class="b go" type="submit" id="go">ให้ทีมเริ่มทำ</button></div>
@@ -188,7 +189,7 @@ form.say input{flex:1}
       <div class="log" id="log"><div class="msg ai">สวัสดีครับ ผมสรุปงานที่รอคุณตรวจให้ได้ หรือพิมพ์ เช่น "ตีกลับคลิป B hook ยังไม่โดน" ผมจะส่งกลับให้หัวหน้าทีมพร้อมโน้ต</div></div>
       <div class="chips" id="chips"><button data-q="วันนี้มีงานอะไรรอฉันตรวจบ้าง">งานที่รอฉันตรวจ</button><button data-q="สรุปสั้นๆ ว่าแต่ละงานอยู่ขั้นไหน">สถานะทั้งหมด</button></div>
       <div class="thumbs" id="chatimgs"></div>
-      <form class="say" id="say"><label class="attach" title="แนบภาพ">ภาพ<input type="file" id="cimgs" accept="image/*" multiple hidden></label><input id="q" placeholder="พิมพ์ถามเลขา วางภาพหรือลิงก์ ref ได้" autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
+      <form class="say" id="say"><label class="attach" title="แนบภาพ">ภาพ<input type="file" id="cimgs" accept="image/*" multiple hidden></label><input id="q" placeholder="พิมพ์ถามเลขา ลากภาพหรือลิงก์มาวางได้" autocomplete="off"><button class="b go" type="submit">ส่ง</button></form>
     </aside>
   </div>
   <p class="foot">กดตีกลับแล้วหัวหน้าทีมจะแก้ตามโน้ตให้ทันที แล้วส่งกลับมาที่ "รอคุณตรวจ" ถ้าแก้ในหน้านี้ไม่ได้ ทีมจะแก้ให้ในรอบ 8 โมงเช้า</p>
@@ -515,6 +516,9 @@ const PILLARS="1 Trading Psychology (ความกลัว ลังเล �
 const NOFACT="ห้ามใส่ตัวเลขสถิติ ชื่องานวิจัย หรือข้อเท็จจริงที่ต้องอ้างแหล่ง ถ้าจำเป็นจริงๆ ให้เขียนว่า [ต้องเช็กแหล่ง] แทน";
 const agentOf=id=>agents.find(a=>a.id===id);
 /* refs: images + links from the owner */
+const SHIFTS=[[3,17],[10,17],[14,17],[19,17]];
+function nextShift(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,n=h*60+m;
+  const s=SHIFTS.find(([a,b])=>a*60+b>n)||SHIFTS[0];return String(s[0]).padStart(2,"0")+":"+String(s[1]).padStart(2,"0")+" น."+(s===SHIFTS[0]&&n>=SHIFTS[0][0]*60+SHIFTS[0][1]?" (พรุ่งนี้)":"")}
 const pend={brief:[],chat:[]},MAXI=4;
 const urlsIn=t=>[...new Set((String(t||"").match(/https:\/\/[^\s<>"']+/g)||[]))].slice(0,6);
 const blobUrl=r=>r&&r.assetId?"/_blob/"+encodeURIComponent(r.assetId):"";
@@ -531,7 +535,7 @@ async function saveRefs(blobs,links,from){const out=[],at=new Date().toISOString
   return out}
 async function refBlobs(rs){const out=[];for(const r of rs){if(r.type!=="image"||!r.assetId||out.length>=MAXI)continue;try{const res=await fetch(blobUrl(r));if(res.ok)out.push(await res.blob())}catch(e){}}return out}
 function refTxt(links,nImg){let t="";if(nImg)t+=`เจ้าของแนบภาพ ref มา ${nImg} ภาพ (แนบอยู่กับข้อความนี้) ดูแล้วใช้เป็นแรงบันดาลใจเรื่องมุม โครงเรื่อง จังหวะ หรือสไตล์ ห้ามลอกคำหรือไอเดียตรงๆ\n`;
-  if(links.length)t+=`ลิงก์ ref จากเจ้าของ: ${links.join(" ")}\n(ขั้นนี้เปิดลิงก์ไม่ได้ ห้ามเดาว่าในลิงก์มีอะไร ใช้ได้แค่ข้อมูลที่เห็นในตัวลิงก์ เช่น ชื่อบัญชี ทีมรอบถัดไปจะเปิดดูให้)\n`;return t}
+  if(links.length)t+=`ลิงก์ ref จากเจ้าของ: ${links.join(" ")}\n(ขั้นนี้ยังเปิดลิงก์ไม่ได้ ห้ามเดาว่าในลิงก์มีอะไร ใช้ได้แค่ข้อมูลที่เห็นในตัวลิงก์และโน้ต ทีมจะเปิดดูลิงก์ในรอบ ${nextShift()} แล้วปรับงานตาม ref ถ้าจำเป็น)\n`;return t}
 function renderRefCount(){const u=refs.filter(r=>!r.used),n=u.length,ig=u.filter(r=>r.from==="ig_saved").length;$("refn").textContent=n?`คลัง ref มี ${n} ชิ้นที่ยังไม่ได้ใช้${ig?` (จาก IG ที่คุณ save ${ig})`:""} ถ้าเว้นหัวข้อว่าง ทีมจะหยิบไปใช้`:""}
 function holdDesk(id){const a=agentOf(id);liveId=id;if(!a||still)return;if(a.mode!=="walk"){const s=seat(id);if(Math.hypot(a.x-s.x,a.y-s.y)<.2){a.mode="sit";a.wait=999}else{a.path=route(a,s,id);a.mode="walk";a.next="home"}}}
 function release(id){const a=agentOf(id);if(a&&a.mode==="sit")a.wait=3+rnd()*4}
@@ -550,6 +554,7 @@ async function runBrief(topic,kind,blobs=[],links=[]){
   try{
     let rs=await saveRefs(blobs,links,"brief");
     if(!topic&&!rs.length){const lib=refs.filter(r=>!r.used).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,3);if(lib.length){rs=lib.map(r=>({type:r.type,assetId:r.assetId,url:r.url,note:r.note,from:r.from,refId:r.id}));blobs=await refBlobs(rs);links=rs.filter(r=>r.type==="link").map(r=>r.url+(r.note?" (โน้ต: "+String(r.note).slice(0,200)+")":""))}}
+    if(rs.some(r=>r.type==="link"))base.refsPending=true;
     if(rs.length)base.refs=rs.map(r=>({...(r.type==="image"?{type:"image",assetId:r.assetId}:{type:"link",url:r.url}),...(r.note?{note:String(r.note)}:{}),...(r.from?{from:r.from}:{})}));
     const RT=refTxt(links,blobs.length);
     await db.doc("pieces/"+id).set(base);sel=id;
@@ -606,7 +611,7 @@ ${RULES}
 แก้ให้เรียบร้อยเองเลย (ไม่ต้องตีกลับ) คงส่วนที่ดีไว้
 ตอบเป็น JSON อย่างเดียว: {"sections":[{"label":"...","text":"..."}],"editorNote":"สรุปสั้นๆ ว่าผ่านเพราะอะไร แก้อะไรไป และมีอะไรที่เจ้าของควรเช็กเอง"} ใช้ label ชุดเดิม`);
     const fin=secs(ed.sections);if(!fin.length)throw {code:"bad_output"};
-    await db.doc("pieces/"+id).update({status:"review",stage:"review",sections:[...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว"),updated:now()});
+    await db.doc("pieces/"+id).update({status:"review",stage:"review",sections:[...fin,{label:"ไอเดีย (นักวิจัย)",text:idea},{label:"Hook (3 ตัวเลือก)",text:hookTxt}],editorNote:String(ed.editorNote||"ตรวจแล้ว")+(base.refsPending?` · ลิงก์ ref ทีมจะเปิดดูในรอบ ${nextShift()} แล้วปรับงานถ้าจำเป็น`:""),updated:now()});
     teamSet("editor","ตรวจผ่าน ส่ง "+(r.title||"")+" ไปที่โต๊ะคุณแล้ว");release("editor");
     const a=agentOf("editor");if(a&&!still){a.path=route(a,{x:13.2,y:13.1});a.mode="walk";a.carry=true;a.next="drop"}
     for(const x of rs)if(x.refId)try{await db.doc("refs/"+x.refId).update({used:true,pieceId:id})}catch(e){}
@@ -625,6 +630,14 @@ $("imgs").addEventListener("change",e=>{addImgs("brief",e.target.files);e.target
 $("cimgs").addEventListener("change",e=>{addImgs("chat",e.target.files);e.target.value=""});
 $("topic").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("brief",f)}});
 $("q").addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files)||[]];if(f.length){e.preventDefault();addImgs("chat",f)}});
+function dropZone(el,w){let n=0;const on=e=>{if(![...(e.dataTransfer&&e.dataTransfer.types)||[]].some(t=>t==="Files"||t==="text/uri-list"))return;e.preventDefault();el.classList.add("drop")};
+  el.addEventListener("dragenter",e=>{n++;on(e)});el.addEventListener("dragover",on);
+  el.addEventListener("dragleave",()=>{if(--n<=0){n=0;el.classList.remove("drop")}});
+  el.addEventListener("drop",e=>{e.preventDefault();n=0;el.classList.remove("drop");const dt=e.dataTransfer;if(!dt)return;
+    const f=[...dt.files||[]].filter(x=>/^image\//.test(x.type));if(f.length){addImgs(w,f);return}
+    const u=urlsIn(dt.getData("text/uri-list")+" "+dt.getData("text/plain"));if(!u.length)return;
+    const box=$(w==="brief"?"links":"q");box.value=(box.value?box.value+" ":"")+u.join(" ");box.focus()})}
+dropZone(document.querySelector(".brief"),"brief");dropZone(document.querySelector("aside"),"chat");
 for(const w of ["brief","chat"])$(w==="brief"?"briefimgs":"chatimgs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;pend[w].splice(+b.dataset.rm,1);renderThumbs(w)});
 
 async function prepPost(id){
@@ -663,7 +676,7 @@ async function ask(q){
   busy=true;const out=say("ai","กำลังคิด...");
   const ctx=pieces.map(p=>({id:p.id,title:p.title,kind:p.kind,slot:p.slot,status:ST[p.status]||p.status,editorNote:p.editorNote||"",hook:(p.sections||[]).find(s=>/hook/i.test(s.label))?.text||""}));
   const sys=`คุณคือ "เลขา" ของ northh.fx เทรดเดอร์ swing ที่ทำคอนเทนต์จิตวิทยาการเทรด คุยภาษาไทยแบบเพื่อน สั้น ตรง\nหน้าที่: สรุปงานในบอร์ด ตอบคำถามเรื่องงาน ช่วยดู ref ที่เจ้าของส่งมา (ภาพหรือลิงก์) แล้วเสนอว่าจะเอาไปทำคอนเทนต์ได้ยังไง และถ้าเจ้าของอยากให้ทำเป็นงานเลย ให้เรียก tool start_brief และเมื่อเจ้าของสั่งอนุมัติหรือตีกลับ ให้เรียก tool approve หรือ send_back กับ id ที่ตรงที่สุด (ถามกลับถ้าไม่แน่ใจว่างานไหน) ตอนตีกลับให้เขียนโน้ตถึงทีมให้ชัดว่าต้องแก้อะไรจากคำพูดเจ้าของ\nห้ามแต่งงานหรือสถานะที่ไม่มีในข้อมูล\nงานในบอร์ดตอนนี้ (JSON): ${JSON.stringify(ctx)}`;
-  chat.push({role:"user",content:q+(imgs.length?`\n[เจ้าของแนบภาพ ref ${imgs.length} ภาพมากับข้อความนี้ ดูแล้วบอกว่าเอาไปใช้ทำคอนเทนต์แบบไหนได้]`:"")+(links.length?"\n[ลิงก์ ref ถูกเก็บเข้าคลังแล้ว คุณเปิดลิงก์เองไม่ได้ อย่าเดาเนื้อหา]":"")});
+  chat.push({role:"user",content:q+(imgs.length?`\n[เจ้าของแนบภาพ ref ${imgs.length} ภาพมากับข้อความนี้ ดูแล้วบอกว่าเอาไปใช้ทำคอนเทนต์แบบไหนได้]`:"")+(links.length?`\n[ลิงก์ ref ถูกเก็บเข้าคลังแล้ว ตัวคุณ (เลขา) เปิดลิงก์ในหน้านี้ไม่ได้ อย่าเดาเนื้อหา แต่ทีมจะเปิดดูให้ในรอบ ${nextShift()} ด้วยเบราว์เซอร์ที่เจ้าของล็อกอินไว้ ห้ามตอบว่า "เข้าไม่ได้" เฉยๆ ให้บอกว่าเก็บไว้แล้ว ทีมจะดูรอบไหน และถ้าอยากให้ดูตอนนี้ ให้ลากภาพแคปหน้าจอโพสต์มาวางได้เลย]`:"")});
   const msgs=[{role:"user",content:sys+"\n\n---\n"+chat[0].content},...chat.slice(1)].slice(-12);
   if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
   const tools=[
@@ -673,7 +686,7 @@ async function ask(q){
   try{const r=await sample(msgs,{tools,cache:false,...(imgs.length?{images:imgs}:{}),onText:({text})=>{out.textContent=text||"กำลังคิด..."}});out.textContent=r.text;chat.push({role:"assistant",content:r.text})}
   catch(e){out.textContent=e&&e.code==="rate_limited"?"ขอพักแป๊บนึงนะ ลองใหม่อีกสักครู่":"ตอบไม่ได้ตอนนี้ ("+(e&&e.code||"error")+")";chat.pop();if(e&&e.code==="not_granted")sample=null}
   busy=false;
-  if(!briefed&&(imgs.length||links.length))saveRefs(imgs,links,"chat").then(r=>{if(r.length)say("sys",`เก็บ ref ${r.length} ชิ้นเข้าคลังแล้ว ทีมจะหยิบไปใช้ตอนคิดงานใหม่`)});
+  if(!briefed&&(imgs.length||links.length))saveRefs(imgs,links,"chat").then(r=>{if(r.length)say("sys",`เก็บ ref ${r.length} ชิ้นเข้าคลังแล้ว${links.length?` ทีมจะเปิดลิงก์ดูในรอบ ${nextShift()}`:""} และจะหยิบไปใช้ตอนคิดงานใหม่`)});
 }
 $("say").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();$("q").value="";ask(q)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.dataset.q)});
