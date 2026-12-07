@@ -7,6 +7,9 @@ Last distilled: 2026-12-04 19:30
 - **L-502** Carousel text must be glanceable on a phone (about 3 seconds per slide). At layout audit, if a slide holds more than one point, reads like story narration, or runs past about 3 short lines, send it back to the script-writer to cut (L-105) instead of shrinking the font to make it fit.
   - Why: "มันดูเวิ่นเว้อไปหน่อย ถ้าทำ carousel มันต้องแบบกระชับชัดเจนหน่อยมั้ยนะ" (carousel-trade-stress, 2026-12-04 13:48); "อันนี้มันเล่าเรื่องไปหน่อย carousel มันควรสั้นกระชับ แต่ละสไลด์มีประเด็นสำคัญเรื่องเดียวสิ" (carousel-trade-stress, 2026-12-04 16:18)
   - Seen: 2x (2026-12-04 carousel-trade-stress x2) · Status: REPEATED
+- **L-505** Carousels must look polished and human, not AI-made. Use the v2 look and pass the Not-AI checklist in brand/style.md on every rendered slide. Leave the character slot for North's pixel character on the cover or CTA.
+  - Why: "ทำให้ดูดีและมีความไม่เป็น AI ด้วยสิ ... character pixel ที่ขยับได้ด้วยใน carousel ดูน่าสนใจมาก อยากสร้างเป็นตัวฉันขึ้นมา" (North, 2026-12-04)
+  - Seen: North rule · Status: HARD RULE
 - **L-504** Every carousel is rendered to slide images with tools/carousel/ and checked on the contact sheet before it goes to the editor. A script-only carousel is not finished (L-006).
   - Why: "ถ้าเป็น carousel จะดีมากถ้าทำเป็น carousel มาให้ดูเลยด้วยที่ไม่ใช่แค่ script เพราะบางทีมันไม่เหมือนกับเวลาดูในภาพจริง" (North, 2026-12-04)
   - Seen: North rule · Status: HARD RULE
