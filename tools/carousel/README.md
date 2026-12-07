@@ -29,5 +29,13 @@ Layouts:
 - `split`: `top` / `bottom`: {text, photo | photoNote}. This is North's top/bottom photo frame (L-501). Without `photo`, it renders a labelled placeholder.
 - `cta`: `pre`, `keyword`, `post`. Dark by default; set `dark:false` for a light one.
 
+Extras on any slide:
+- `kicker` (cover): a small handwritten line above the title.
+- `note`: {text, at:{right,top|left,bottom…px}, arrow: down|left|right|up, arrowAt (css), rot (deg), size}. A handwritten note in Mali with a drawn arrow.
+- `character`: true or {src, at, width, height, placeholder}. North's pixel character. Set `character` once at the spec level (e.g. {"src": "../../brand/character/north.png"}); slides then use `"character": true`. Without src it shows a dashed placeholder.
+- `pixels: false`: hides the pixel-stair corners on the cover or CTA.
+
+Look: v2 (Kanit / Anuphan / Mali, paper grain, hard shadows). See the Not-AI checklist in brand/style.md.
+
 Every slide gets progress dots, the handle, "n/N · ปัดต่อ →" and the series name (or its `tag` pill).
 Image paths are relative to the spec file. `example.json` is a full 6-slide ladder carousel.

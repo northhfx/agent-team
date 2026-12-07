@@ -13,7 +13,7 @@ North reviews images, not text. For every carousel:
 2. Run `node tools/carousel/render.js pieces/<id>/carousel.json`.
 3. Read `assets/contact-sheet.png` yourself and do the 3-second glance test on each slide. Fix every overflow WARNING by sending the cut back to the script-writer.
 4. Upload slide-01... in order to the Office piece (`slides`) and attach them to the Notion page (team/notion.md).
-Photo slides keep labelled placeholders until North sends photos. A carousel without rendered slides is not finished.
+Use the v2 look and run the Not-AI checklist in brand/style.md on the contact sheet (L-505). Put North's pixel character on the cover and/or CTA (`character`), using the placeholder until brand/character/ has the art. Photo slides keep labelled placeholders until North sends photos. A carousel without rendered slides is not finished.
 
 ## Process
 1. Map every slide in the script to a layout from brand/style.md (photo-based slide or Notes/macOS card). Write that map in 05-design.md first.
