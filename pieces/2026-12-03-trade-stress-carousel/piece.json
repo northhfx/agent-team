@@ -51,6 +51,11 @@
       "at": "2026-12-04T16:50+07:00",
       "agent": "script-writer+editor",
       "did": "รื้อใหม่ตามภาพตัวอย่าง: บน/ล่าง มันน่า... / จนวันที่... 7 สไลด์ (Office version 31) รอเจ้าของตรวจ"
+    },
+    {
+      "at": "2026-12-08T06:10+07:00",
+      "agent": "designer",
+      "did": "เรนเดอร์ 7 สไลด์ (layout split, ช่องรูป North เป็น placeholder) จาก carousel.json แล้วใส่ slides ใน Office"
     }
   ],
   "refs": [
@@ -74,5 +79,6 @@
       "assetId": "de086943107fa72cae9e0938522665ef",
       "note": "ตัวอย่าง carousel บน/ล่าง ที่ North ส่งตอนตีกลับ"
     }
-  ]
+  ],
+  "slides": "assets/slide-01..07.png"
 }
