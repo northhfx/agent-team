@@ -10,7 +10,7 @@
 - `tasks/briefs.md` — shared briefs and hooks
 - `tasks/daily-command.md` — the prompt that runs the team for a day
 - `tasks/review-day.md` — the weekly review prompt
-- `dashboard/` — the Office review board (published at https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E)
+- `dashboard/` — the Office: pixel office of the team, brief box (team runs idea > hook > script > editor live), review, publisher prep, posted tracking (published at https://claude.ai/artifact/U3C5dRE2Km7xP7GRWqQT5E)
 - `.claude/agents/editor.md` — head of team, reviews everything before the owner sees it
 - `.claude/agents/video-editor.md` — editing department: finishes the owner's CapCut rough cut with his CapCut skill (runs on his Mac)
 
