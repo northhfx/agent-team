@@ -23,10 +23,10 @@ Ranked 3 openings with real pains and verified sources -> 01-research.md.
 Pick 1 opening for the slot -> 02-brief.md, every field filled.
 
 ## 4. Hook (hook-writer)
-10 -> 3 survivors -> 1 recommended -> 03-hooks.md.
+10 -> 3 survivors (each with stakes + one big question, 3 different questions; story-loop skill) -> 1 recommended -> 03-hooks.md.
 
 ## 5. Script (script-writer)
-04-script.md in the format of the brief. Reels: idea, hook, script, CTA, caption only.
+04-script.md in the format of the brief. Reels: idea, hook, script, CTA, caption only. Write with the story loop and run its checklist and skip-risk pass before handing in (.claude/skills/story-loop, L-007).
 
 ## 6. Produce
 - Carousel / single image: designer -> 05-design.md + assets/.

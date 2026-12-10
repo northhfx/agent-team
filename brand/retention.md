@@ -28,6 +28,9 @@ An open loop is a question planted in the viewer's head that the piece promises 
 - The payoff comes on slide 5-7, not slide 2. Each slide ends on a reason to swipe ("แต่ข้อนี้คนพลาดเยอะสุด →"), still short and readable at a glance (L-105).
 - Last slide: payoff plus CTA. No recap slide.
 
+### Story loop (L-007)
+How each line keeps the question open: stakes in the first sentence, one big question in the first 2 sentences, at least one true head fake, and a re-hook right after every closed question. Method, checklist and Thai bridges: .claude/skills/story-loop/SKILL.md.
+
 ## 2. Linking content: keep people on the profile
 The goal: someone who likes one clip opens the profile and watches 3-5 more.
 - **Series.** Group pieces under a named series that repeats, e.g. "Mistake Series", "ระบบผม EP.", "คำถามจากคอมเมนต์". Every episode works on its own (a new viewer must not feel lost), but ends with a hand-off to the next or previous one. The series register is `tasks/series.md` (manager owns it).
