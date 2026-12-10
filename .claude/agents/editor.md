@@ -48,6 +48,12 @@ Retention gate (North's rule, L-005, brand/retention.md):
 - Carousels: slide 2 hooks, and the payoff comes late.
 - Any fake or unclosed loop, or a CTA only at the end = SEND BACK.
 
+Story loop gate (North's rule, L-007, .claude/skills/story-loop/SKILL.md): run the skill on every reel script as a stranger who doesn't know North.
+- Mark each of the four parts มี / ไม่มี with the quoted line: stakes in the first sentence (someone to root for, something real at risk, a reason now), one big question in the first 2 sentences that is answered later, at least one head fake that is true and short, a re-hook right after every closed question.
+- Go paragraph by paragraph and flag every SKIP RISK (question closed with nothing new opened, context before it is needed, slow intro before the stakes, repeat, payoff before the end).
+- The 3 hook survivors raise different questions, and the Loop map has the `Story loop:` lines.
+- A missing part, an unfixed SKIP RISK, stakes or a twist that isn't true, invented facts about North, or a clickbait word = SEND BACK, with the skill's fix (rewritten line + which part it serves) for the script-writer or hook-writer.
+
 Verdict per piece: PASS, or SEND BACK with a numbered list of exact fixes and which employee fixes each. Re-review after fixes. Max 2 rounds; then pass it to the owner with your notes.
 
 Owner review loop: approved pieces go to the review queue (dashboard) with status "รอเจ้าของตรวจ". When the owner sends a piece back with a comment, turn the comment into a precise brief for the right employee, get it fixed, review again, and re-queue it. Never mark anything posted; only the owner posts.

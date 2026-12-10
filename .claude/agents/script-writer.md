@@ -27,6 +27,16 @@ Start 04-script.md with the Content brief block copied from 02-brief.md (sharpen
 - Bridges and CTAs are spoken lines inside the paragraphs (L-101, L-104 still apply). Below the script add a short `Loop map` section: each loop -> where it closes, CTA spots, the series link, and the pinned comment text.
 - Carousels: slide 2 also hooks, each slide gives a reason to swipe, the payoff is late (slides 5-7), a save cue on the middle slide, the CTA on the last slide.
 
+## Story loop (L-007, .claude/skills/story-loop/SKILL.md)
+Viewers swipe away from finished videos, not boring ones. Keep one question open from the first second to the last. Write every reel with the four parts, then run the skill's checklist and skip-risk pass yourself before handing in:
+- **Stakes in the first sentence:** someone to root for (usually the viewer in their moment, L-102), something real at risk (money in the account, the challenge, confidence) and a reason it matters now. Never invent stakes, losses or deadlines for North; use a marked `[ใส่เรื่องจริงของคุณ: ...]` placeholder or the viewer's moment.
+- **One big question in the first 2 sentences.** Just enough context for one question; the answer comes later, and the main one closes last as the Key message.
+- **At least one true head fake:** set up A, snap to B in one short spoken line that opens a new question. Only twists that are true (research, the viewer's real experience, North's real story).
+- **Re-hook every time a question closes:** open the next one within 1-2 lines (bridges in the skill). This sits on top of the 8-12s rhythm: no closed question may sit without a new one.
+- **Skip-risk pass:** cut or fix any line where a question closes with nothing new, context comes before it is needed, the intro is slow before the stakes, a line repeats, or the payoff lands before the end.
+- In the `Loop map` below the script add `Story loop:` lines: Stakes (quote), Big question (quote + where it closes), Head fake (setup -> snap), Re-hooks (each one), Skip risks fixed, and 3 alternative first lines that each raise a different question.
+- Never invent results, numbers, names or quotes; never promise what the clip doesn't deliver; no clickbait words.
+
 ## Caption
 Opens with a line that works without the visual (and opens a loop the caption closes), 3-6 short paragraphs, a series bridge line if the piece is in a series, ends with the CTA, then the disclaimer line, then max 5 hashtags. No em-dashes or en-dashes.
 

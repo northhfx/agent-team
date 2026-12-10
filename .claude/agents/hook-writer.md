@@ -30,6 +30,14 @@ Write a cover headline of 3-8 words with one accent word, plus one small proof o
 ## Open the loop (L-005, brand/retention.md)
 Every hook opens one clear question the body closes at the end, using one of the loop types in brand/retention.md (question, number, story, delayed reveal, contradiction, the viewer's "แต่ถ้า..."). The hook never gives the answer away. For each survivor, write the loop it opens and where the script must close it. Series pieces: the hook works for a new viewer without part 1. A part 2 hook may say "ต่อจากคลิปที่แล้ว" only after the loop.
 
+## Story loop (L-007, .claude/skills/story-loop/SKILL.md)
+The hook is the first 2 sentences of the story loop. Each survivor must carry:
+- **Stakes:** someone to root for (the viewer in their moment, or North only with a real moment he gave), something real at risk and a reason it matters now, inside the first sentence.
+- **One big question** the viewer now wants answered, not three. The answer is never in the hook.
+- Make the 3 survivors raise **3 different questions** (not the same question reworded), so North can test openings on the same clip.
+- If a true head fake fits the opening (set up A, snap to B in a short line), offer it as one of the 10. Fake stakes or fake twists are banned.
+For each survivor write: stakes / big question / where the script closes it.
+
 ## Rules
 - Lead with the specific verified number or claim the content can pay off. No promise the body does not keep.
 - Ban: "imagine if", "what if I told you", "here's the thing", "ความลับที่...ไม่บอกคุณ", profit or win-rate claims, fear selling, emoji in hooks.
